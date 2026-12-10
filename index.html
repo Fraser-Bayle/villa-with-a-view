@@ -17,6 +17,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="stylesheet" href="styles/main.css">
   <link rel="stylesheet" href="styles/map3d.css">
+  <link rel="stylesheet" href="styles/villa3d.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -97,6 +98,7 @@
 
   <nav id="menu" aria-label="Menu" hidden>
     <a class="arrow" href="#villa"><span data-it="La villa" data-fr="La villa" data-de="Die Villa">The villa</span> <span aria-hidden="true">→</span></a>
+    <a class="arrow" href="#villa-3d"><span data-it="Modello 3D della villa" data-fr="Maquette 3D de la villa" data-de="3D-Modell der Villa">3D villa mockup</span> <span aria-hidden="true">→</span></a>
     <a class="arrow" href="#gallery"><span data-it="Galleria fotografica" data-fr="Galerie photos" data-de="Fotogalerie">Photo gallery</span> <span aria-hidden="true">→</span></a>
     <a class="arrow" href="#book"><span data-it="Disponibilità e prenotazione" data-fr="Disponibilités et réservation" data-de="Verfügbarkeit &amp; Buchen">Availability &amp; booking</span> <span aria-hidden="true">→</span></a>
     <a class="arrow" href="#seasons"><span data-it="Le quattro stagioni" data-fr="Les quatre saisons" data-de="Vier Jahreszeiten">Four seasons</span> <span aria-hidden="true">→</span></a>
@@ -254,6 +256,20 @@
           <div class="bedroom-tags"><span data-it="Fino a 16+ ospiti" data-fr="Jusqu’à 16+ pers." data-de="Bis 16+ Gäste">Up to 16+ total</span><span data-it="Biancheria inclusa" data-fr="Linge inclus" data-de="Bettwäsche inkl.">Linens included</span></div>
         </article>
       </div>
+    </section>
+
+    <!-- ================================================================
+         3C. EXTERNAL 3D ARCHITECTURAL VILLA MOCKUP
+         ================================================================ -->
+    <section id="villa-3d" class="villa3d-section" aria-labelledby="villa3d-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-it="Modello architettonico 3D · Esterni" data-fr="Maquette architecturale 3D · Extérieur" data-de="3D-Architekturmodell · Außenansicht">3D architectural mockup · Exterior</p>
+          <h2 id="villa3d-title" data-it="Esplorate la villa<br><em>da vicino.</em>" data-fr="Explorez la villa<br><em>de près.</em>" data-de="Die Villa aus<br><em>der Nähe.</em>">Inspect the villa<br><em>up close.</em></h2>
+        </div>
+        <p class="lead" data-it="Un modello 3D interattivo costruito dal materiale disponibile: gli elementi verificati sono renderizzati in pieno, mentre le parti in attesa di fotografie esterne sono mostrate in wireframe architettonico." data-fr="Une maquette 3D interactive construite à partir des visuels disponibles : les éléments confirmés sont pleins, les zones en attente de photos restent en fil de fer." data-de="Ein interaktives 3D-Modell aus vorhandenem Material: bestätigte Bereiche sind massiv dargestellt, noch nicht fotografierte Teile ehrlich als Architektur-Wireframe.">An interactive 3D studio study built from available photography and the villa guide. Verified terrace, pool and facade elements are rendered solid; unphotographed elevations and annex zones are honestly left as architectural wireframe.</p>
+      </div>
+      <div id="villa3d-root" class="villa3d-root"></div>
     </section>
 
     <!-- ================================================================

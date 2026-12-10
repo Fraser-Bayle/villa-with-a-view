@@ -1,0 +1,637 @@
+/* ==========================================================================
+   Villa with a View — External 3D Architectural Mockup Studio Viewer
+   Hybrid Solid (Verified) + CAD Wireframe (Pending Photography)
+   ========================================================================== */
+
+.villa3d-section {
+  padding: clamp(56px, 7vw, 112px) var(--g, clamp(20px, 5.2vw, 96px));
+}
+
+.villa3d-root {
+  --v3d-paper: #f6f2e7;
+  --v3d-paper-deep: #ebe3cf;
+  --v3d-card: rgba(251, 249, 242, 0.92);
+  --v3d-ink: #142e2a;
+  --v3d-ink-soft: #314b46;
+  --v3d-ink-muted: #5b6e69;
+  --v3d-terracotta: #a0432b;
+  --v3d-terracotta-deep: #7f311d;
+  --v3d-water: #2e92a8;
+  --v3d-olive: #5d7350;
+  --v3d-rule: rgba(20, 46, 42, 0.16);
+  --v3d-rule-strong: rgba(20, 46, 42, 0.3);
+  --v3d-shadow: 0 14px 36px rgba(20, 46, 42, 0.14), 0 2px 8px rgba(20, 46, 42, 0.08);
+  --v3d-shadow-sm: 0 4px 14px rgba(20, 46, 42, 0.12);
+  --v3d-serif: var(--serif, "Iowan Old Style", Baskerville, Georgia, serif);
+  --v3d-sans: var(--sans, "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif);
+
+  position: relative;
+  width: 100%;
+  height: clamp(520px, 68vh, 720px);
+  min-height: 480px;
+  margin-top: clamp(24px, 3.2vw, 40px);
+  border-radius: var(--radius-lg, 24px);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 44%, #fbf8ef 0%, #f1ead9 58%, #e4d9c0 100%);
+  border: 1px solid var(--v3d-rule-strong);
+  box-shadow:
+    inset 0 0 0 4px rgba(251, 249, 242, 0.78),
+    inset 0 0 0 5px rgba(20, 46, 42, 0.1),
+    0 22px 54px rgba(20, 46, 42, 0.12);
+  font-family: var(--v3d-sans);
+  color: var(--v3d-ink);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.villa3d-root.is-wireframe-mode {
+  background:
+    radial-gradient(circle at 50% 44%, #f7f4ec 0%, #ece6d8 62%, #e0d7c3 100%);
+}
+
+/* Canvas Stage */
+.villa3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.villa3d-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+/* Architectural Drafting Vignette */
+.villa3d-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 82% 78% at 50% 50%,
+    rgba(246, 242, 231, 0) 60%,
+    rgba(232, 222, 198, 0.36) 86%,
+    rgba(214, 200, 170, 0.68) 100%
+  );
+  box-shadow:
+    inset 0 0 0 5px rgba(251, 249, 242, 0.7),
+    inset 0 0 0 6px rgba(20, 46, 42, 0.12);
+}
+
+/* ==========================================================================
+   3D-Projected Hotspot Pins
+   ========================================================================== */
+.villa3d-hotspots {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.villa3d-pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px 5px 7px;
+  border-radius: 999px;
+  background: rgba(251, 249, 242, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(20, 46, 42, 0.28);
+  box-shadow: var(--v3d-shadow-sm);
+  color: var(--v3d-ink);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease;
+}
+
+.villa3d-pin:hover,
+.villa3d-pin:focus-visible {
+  background: var(--v3d-ink);
+  color: var(--v3d-paper);
+  border-color: var(--v3d-ink);
+  box-shadow: 0 8px 22px rgba(20, 46, 42, 0.24);
+  z-index: 9;
+}
+
+.villa3d-pin.is-active {
+  background: var(--v3d-terracotta);
+  color: #fffaf2;
+  border-color: var(--v3d-terracotta-deep);
+  box-shadow: 0 8px 24px rgba(160, 67, 43, 0.34);
+  z-index: 10;
+}
+
+.villa3d-pin.is-wireframe {
+  border-style: dashed;
+  border-color: rgba(160, 67, 43, 0.65);
+  background: rgba(251, 249, 242, 0.86);
+}
+
+.villa3d-pin.is-wireframe:hover,
+.villa3d-pin.is-wireframe:focus-visible {
+  background: var(--v3d-ink);
+  border-style: solid;
+  border-color: var(--v3d-ink);
+  color: var(--v3d-paper);
+}
+
+.villa3d-pin.is-wireframe.is-active {
+  background: var(--v3d-terracotta);
+  border-style: solid;
+  border-color: var(--v3d-terracotta-deep);
+  color: #fffaf2;
+}
+
+.villa3d-pin.is-occluded {
+  opacity: 0.42;
+}
+
+.villa3d-pin.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.villa3d-pin-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--v3d-terracotta);
+  box-shadow: 0 0 0 2px rgba(160, 67, 43, 0.22);
+}
+
+.villa3d-pin.is-wireframe .villa3d-pin-dot {
+  background: transparent;
+  border: 1.8px dashed var(--v3d-terracotta);
+  box-shadow: none;
+}
+
+.villa3d-pin:hover .villa3d-pin-dot,
+.villa3d-pin.is-active .villa3d-pin-dot {
+  background: #fffaf2;
+  border-color: #fffaf2;
+  box-shadow: 0 0 0 2px rgba(255, 250, 242, 0.28);
+}
+
+.villa3d-pin-label {
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   HUD Overlays (Top-Left Legend, Top-Right Mode, Bottom Presets & Controls)
+   ========================================================================== */
+.villa3d-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.villa3d-hud-top,
+.villa3d-hud-bottom {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.villa3d-hud-bottom {
+  align-items: flex-end;
+}
+
+/* Architectural Legend Card (Top-Left) */
+.villa3d-legend {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--v3d-card);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--v3d-rule);
+  box-shadow: var(--v3d-shadow-sm);
+  max-width: 340px;
+}
+
+.villa3d-legend-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(20, 46, 42, 0.1);
+}
+
+.villa3d-legend-title {
+  font-family: var(--v3d-serif);
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--v3d-ink);
+}
+
+.villa3d-legend-scale {
+  font-size: 0.65rem;
+  font-weight: 650;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--v3d-ink-muted);
+}
+
+.villa3d-legend-items {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.villa3d-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  color: var(--v3d-ink-soft);
+}
+
+.villa3d-swatch {
+  width: 20px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.villa3d-swatch--solid {
+  background: linear-gradient(135deg, #efe7d6 0%, #e5dac4 52%, #a0432b 54%, #b45438 100%);
+  border: 1px solid rgba(20, 46, 42, 0.35);
+}
+
+.villa3d-swatch--wireframe {
+  background: rgba(251, 249, 242, 0.65);
+  border: 1.5px dashed rgba(160, 67, 43, 0.85);
+}
+
+/* Render Mode Segmented Toggle (Top-Right) */
+.villa3d-mode-toggle {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--v3d-card);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--v3d-rule);
+  box-shadow: var(--v3d-shadow-sm);
+  gap: 3px;
+}
+
+.villa3d-mode-btn {
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  color: var(--v3d-ink-soft);
+  transition: background-color 160ms ease, color 160ms ease;
+  white-space: nowrap;
+}
+
+.villa3d-mode-btn:hover {
+  color: var(--v3d-ink);
+  background: rgba(20, 46, 42, 0.06);
+}
+
+.villa3d-mode-btn[aria-pressed="true"] {
+  background: var(--v3d-ink);
+  color: var(--v3d-paper);
+}
+
+/* Camera Viewpoint Presets (Bottom-Left) */
+.villa3d-presets {
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--v3d-card);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--v3d-rule);
+  box-shadow: var(--v3d-shadow-sm);
+}
+
+.villa3d-preset-btn {
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--v3d-ink-soft);
+  transition: background-color 160ms ease, color 160ms ease;
+  white-space: nowrap;
+}
+
+.villa3d-preset-btn:hover {
+  background: rgba(20, 46, 42, 0.07);
+  color: var(--v3d-ink);
+}
+
+.villa3d-preset-btn[aria-pressed="true"] {
+  background: var(--v3d-terracotta);
+  color: #fffaf2;
+}
+
+/* Camera Zoom & Orbit Controls (Bottom-Right) */
+.villa3d-controls {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--v3d-card);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--v3d-rule);
+  box-shadow: var(--v3d-shadow-sm);
+}
+
+.villa3d-ctrl-btn {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 0.74rem;
+  font-weight: 650;
+  color: var(--v3d-ink);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.villa3d-ctrl-btn--icon {
+  padding: 0;
+  width: 32px;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.villa3d-ctrl-btn:hover {
+  background: rgba(20, 46, 42, 0.09);
+}
+
+.villa3d-ctrl-btn[aria-pressed="true"] {
+  background: var(--v3d-ink);
+  color: var(--v3d-paper);
+}
+
+.villa3d-ctrl-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--v3d-rule);
+  margin: 0 1px;
+}
+
+/* Interaction Hint Pill (Bottom-Center) */
+.villa3d-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 72px;
+  transform: translateX(-50%);
+  z-index: 5;
+  pointer-events: none;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(20, 46, 42, 0.76);
+  color: var(--v3d-paper);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: opacity 400ms ease, transform 400ms ease;
+}
+
+.villa3d-hint.is-dismissed {
+  opacity: 0;
+  transform: translate(-50%, 6px);
+}
+
+/* ==========================================================================
+   Floating Hotspot Callout Card
+   ========================================================================== */
+.villa3d-callout {
+  position: absolute;
+  right: 16px;
+  top: 72px;
+  z-index: 12;
+  width: min(330px, calc(100% - 32px));
+  padding: 15px 16px 16px;
+  border-radius: 16px;
+  background: rgba(251, 249, 242, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--v3d-rule-strong);
+  box-shadow: var(--v3d-shadow);
+  pointer-events: auto;
+  animation: villa3d-callout-in 200ms ease-out;
+}
+
+.villa3d-callout[hidden] {
+  display: none;
+}
+
+@keyframes villa3d-callout-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.villa3d-callout-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.villa3d-callout-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.villa3d-callout-badge--verified {
+  background: rgba(93, 115, 80, 0.16);
+  color: #2f4b28;
+  border: 1px solid rgba(93, 115, 80, 0.34);
+}
+
+.villa3d-callout-badge--wireframe {
+  background: rgba(160, 67, 43, 0.1);
+  color: var(--v3d-terracotta-deep);
+  border: 1px dashed rgba(160, 67, 43, 0.6);
+}
+
+.villa3d-callout-close {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  line-height: 1;
+  color: var(--v3d-ink-muted);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.villa3d-callout-close:hover {
+  background: rgba(20, 46, 42, 0.08);
+  color: var(--v3d-ink);
+}
+
+.villa3d-callout-title {
+  font-family: var(--v3d-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--v3d-ink);
+  margin-bottom: 6px;
+}
+
+.villa3d-callout-body {
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--v3d-ink-soft);
+}
+
+.villa3d-callout-meta {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(20, 46, 42, 0.1);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--v3d-ink-muted);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 820px) {
+  .villa3d-root {
+    height: 540px;
+    border-radius: 18px;
+  }
+
+  .villa3d-hud {
+    padding: 12px;
+  }
+
+  .villa3d-legend {
+    max-width: 260px;
+    padding: 9px 11px;
+  }
+
+  .villa3d-legend-scale {
+    display: none;
+  }
+
+  .villa3d-presets {
+    border-radius: 14px;
+    max-width: 100%;
+  }
+
+  .villa3d-preset-btn {
+    padding: 6px 10px;
+    font-size: 0.7rem;
+  }
+
+  .villa3d-callout {
+    top: auto;
+    bottom: 66px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+
+  .villa3d-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .villa3d-root {
+    height: 500px;
+  }
+
+  .villa3d-hud-top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .villa3d-legend {
+    max-width: none;
+  }
+
+  .villa3d-mode-toggle {
+    align-self: flex-start;
+  }
+
+  .villa3d-pin-label {
+    max-width: 115px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .villa3d-callout {
+    animation: none;
+  }
+  .villa3d-pin,
+  .villa3d-hint {
+    transition: none;
+  }
+}

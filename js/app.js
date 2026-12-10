@@ -1,4 +1,5 @@
 import { initLakeComoMap } from './map3d.js';
+import { initVilla3D } from './villa3d.js';
 import { initBookingSystem } from './booking.js';
 import { initSections } from './sections.js';
 
@@ -46,6 +47,7 @@ const LOCALES = {
 
 let currentLocale = 'en';
 let mapController = null;
+let villa3dController = null;
 let bookingController = null;
 let sectionsController = null;
 let returnTarget = null;
@@ -77,7 +79,7 @@ document.addEventListener('keydown', (event) => {
     menuButton?.focus();
   }
 });
-matchMedia('(min-width: 941px)').addEventListener('change', (event) => {
+matchMedia('(min-width: 1121px)').addEventListener('change', (event) => {
   if (event.matches) showMenu(false);
 });
 
@@ -131,6 +133,7 @@ function setLocale(code) {
   bookingController?.setLocale?.(safeCode);
   sectionsController?.setLocale?.(safeCode);
   mapController?.setLocale?.(safeCode);
+  villa3dController?.setLocale?.(safeCode);
 }
 
 function initialLocale() {
@@ -215,6 +218,21 @@ function updateScroll() {
     plates.forEach((plate) => plate.classList.toggle('active', plate.dataset.plate === current));
     ticks.forEach((tick) => tick.classList.toggle('on', tick.dataset.tick === current));
   }
+
+  // Highlight active section in top navigation
+  const navLinks = $$('.wide-nav a[href^="#"]');
+  let activeHash = '';
+  const offset = (mast?.offsetHeight || 74) + 80;
+  for (const link of navLinks) {
+    const target = document.getElementById(link.hash.slice(1));
+    if (target && target.getBoundingClientRect().top <= offset) {
+      activeHash = link.hash;
+    }
+  }
+  navLinks.forEach((link) => {
+    if (link.hash === activeHash) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
 }
 
 function scheduleScroll() {
@@ -240,7 +258,22 @@ function revealGuide(hash) {
 
 document.addEventListener('click', (event) => {
   const link = event.target.closest('a[href^="#"]');
-  if (link) revealGuide(link.hash);
+  if (!link || link.hasAttribute('data-map-place')) return;
+  const hash = link.getAttribute('href');
+  if (!hash || hash.length < 2) return;
+  const target = document.getElementById(hash.slice(1));
+  if (!target) return;
+
+  event.preventDefault();
+  revealGuide(hash);
+  if (hash === '#terrain') ensureMap();
+  if (hash === '#villa-3d') ensureVilla3D();
+  if (menu && !menu.hidden) showMenu(false);
+
+  const barHeight = mast?.offsetHeight || 74;
+  const top = target.getBoundingClientRect().top + window.scrollY - barHeight - 8;
+  window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  history.replaceState(history.state, '', hash);
 });
 window.addEventListener('hashchange', () => revealGuide(location.hash));
 revealGuide(location.hash);
@@ -298,6 +331,28 @@ sectionsController = initSections({
   instagramEl: $('#whats-on-root'),
   getLocale,
 });
+
+// Lazy-init 3D architectural villa mockup when scrolled into view
+const villa3dRoot = $('#villa3d-root');
+function ensureVilla3D() {
+  if (villa3dController || !villa3dRoot) return villa3dController;
+  villa3dController = initVilla3D({ containerEl: villa3dRoot, getLocale });
+  return villa3dController;
+}
+if (villa3dRoot && 'IntersectionObserver' in window) {
+  const villaObserver = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        ensureVilla3D();
+        villaObserver.disconnect();
+      }
+    },
+    { rootMargin: '220px' }
+  );
+  villaObserver.observe(villa3dRoot);
+} else {
+  ensureVilla3D();
+}
 
 // Lazy-init 3D map when scrolled into view
 const terrainSection = $('#terrain');
