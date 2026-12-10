@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#142e2a">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Booking Confirmed — Villa with a View · Lake Como</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles/main.css">
+  <style>
+    .confirm-shell {
+      padding: calc(var(--bar) + clamp(28px, 5vw, 56px)) var(--g) clamp(64px, 8vw, 112px);
+      background: var(--paper);
+      min-height: calc(100svh - 140px);
+    }
+    .confirm-container {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: grid;
+      gap: clamp(22px, 3.2vw, 36px);
+    }
+    .confirm-hero {
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: var(--radius-lg);
+      padding: clamp(28px, 4.5vw, 52px);
+      display: grid;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .confirm-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--ink);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .confirm-hero h1 {
+      font-size: clamp(2.4rem, 5.2vw, 4.3rem);
+      line-height: 0.96;
+      letter-spacing: -0.045em;
+      margin: 0;
+    }
+    .confirm-hero p {
+      color: rgba(246, 243, 232, 0.86);
+      max-width: 58ch;
+      font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+      line-height: 1.58;
+    }
+    .confirm-ref-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 18px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(246, 243, 232, 0.18);
+      font-size: 0.84rem;
+      color: rgba(246, 243, 232, 0.82);
+    }
+    .confirm-ref-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: rgba(246, 243, 232, 0.12);
+      color: var(--lime);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .confirm-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(20px, 3vw, 32px);
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .confirm-grid { grid-template-columns: 1fr; }
+    }
+    .confirm-card {
+      background: var(--paper-card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: clamp(22px, 3vw, 32px);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      gap: 18px;
+    }
+    .confirm-card h2 {
+      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      margin: 0;
+    }
+    .summary-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+    }
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.94rem;
+    }
+    .summary-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+    .summary-item dt {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .summary-item dd {
+      margin: 0;
+      font-weight: 650;
+      text-align: right;
+    }
+    .steps-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 16px;
+    }
+    .steps-list li {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--lime);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex: none;
+    }
+    .step-body strong {
+      display: block;
+      font-size: 0.96rem;
+      margin-bottom: 3px;
+    }
+    .step-body p {
+      font-size: 0.88rem;
+      line-height: 1.52;
+      color: var(--ink-soft);
+    }
+    .confirm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
+    }
+    .lang-pills {
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--rule-strong);
+      background: rgba(20, 46, 42, 0.04);
+    }
+    .lang-pills button {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+    .lang-pills button[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .confirm-footer {
+      padding: 24px var(--g) 40px;
+      border-top: 1px solid var(--rule);
+      background: var(--paper);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <header id="mast" class="solid">
+    <a class="wordmark" href="index.html" aria-label="Villa with a View">
+      <svg aria-hidden="true" fill="none" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="1.5"></circle>
+        <path d="M6 30 17 16l7 8 8-12 10 18M8 34h32M13 38h22" stroke="currentColor" stroke-width="1.5"></path>
+        <circle cx="15" cy="12" fill="currentColor" r="2"></circle>
+      </svg>
+      <span>Villa with a View<span class="brand-dot">.</span></span>
+    </a>
+
+    <div class="head-actions">
+      <div class="lang-pills" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="it" aria-pressed="false">IT</button>
+        <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+        <button type="button" data-lang="de" aria-pressed="false">DE</button>
+      </div>
+      <a class="button mini outline" href="index.html" id="nav-home">← Villa home</a>
+    </div>
+  </header>
+
+  <main class="confirm-shell">
+    <div class="confirm-container">
+      <section class="confirm-hero" aria-labelledby="confirm-heading">
+        <span class="confirm-badge" id="badge-text">✓ Direct Reservation Confirmed</span>
+        <h1 id="confirm-heading">Lake Como awaits — <em>your dates are reserved.</em></h1>
+        <p id="hero-subtitle">
+          Thank you for booking direct with Villa with a View in Longone al Segrino. Barbara has been notified and will welcome you personally upon arrival.
+        </p>
+        <div class="confirm-ref-row">
+          <span id="ref-label">Confirmation Reference:</span>
+          <span class="confirm-ref-code" id="ref-code">VWV-CONFIRMED</span>
+          <span>CIN: IT013134C2GLITHAA3</span>
+        </div>
+      </section>
+
+      <div class="confirm-grid">
+        <section class="confirm-card" aria-labelledby="summary-heading">
+          <p class="eyebrow" id="summary-eyebrow">Stay summary</p>
+          <h2 id="summary-heading">Your reservation <em>details.</em></h2>
+          <dl class="summary-list">
+            <div class="summary-item">
+              <dt id="lbl-checkin">Check-in (from 15:00)</dt>
+              <dd id="val-checkin">—</dd>
+            </div>
+            <div class="summary-item">
+              <dt id="lbl-checkout">Check-out (by 10:00)</dt>
+              <dd id="val-checkout">—</dd>
+            </div>
+            <div class="summary-item">
+              <dt id="lbl-nights">Duration</dt>
+              <dd id="val-nights">—</dd>
+            </div>
+            <div class="summary-item">
+              <dt id="lbl-guests">Guests</dt>
+              <dd id="val-guests">—</dd>
+            </div>
+            <div class="summary-item">
+              <dt id="lbl-payment">Payment status</dt>
+              <dd id="val-payment">—</dd>
+            </div>
+            <div class="summary-item">
+              <dt id="lbl-total">Stay total</dt>
+              <dd id="val-total">—</dd>
+            </div>
+          </dl>
+
+          <div class="confirm-actions">
+            <a class="button bright" id="wa-link" href="https://wa.me/393391827089" target="_blank" rel="noopener noreferrer">
+              <span id="btn-whatsapp">Message Barbara on WhatsApp</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="button outline" id="mail-link" href="mailto:villawithaviewlongone@gmail.com">
+              <span id="btn-email">Email Barbara</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="confirm-card" aria-labelledby="steps-heading">
+          <p class="eyebrow" id="steps-eyebrow">Before arrival</p>
+          <h2 id="steps-heading">What happens <em>next.</em></h2>
+          <ol class="steps-list">
+            <li>
+              <span class="step-num">1</span>
+              <div class="step-body">
+                <strong id="step1-title">Italian Alloggiati Web Guest Registration</strong>
+                <p id="step1-desc">
+                  By Italian law (Art. 109 TULPS), Barbara will request passport or EU national ID details for all guests before arrival so check-in is effortless.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div class="step-body">
+                <strong id="step2-title">Arrival from 15:00 &amp; Private Key Handover</strong>
+                <p id="step2-desc">
+                  Check-in opens at 15:00 (check-out 10:00). Share your flight or train ETA on WhatsApp so Barbara can coordinate parking, gate access, and optional pool heating.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div class="step-body">
+                <strong id="step3-title">Private Chef, Boat Hire &amp; Lake Como Guide</strong>
+                <p id="step3-desc">
+                  Explore Bellagio, Varenna, and Lake Segrino trails ahead of your trip — or message Barbara for private dining and airport transfers from Milan Malpensa or Bergamo.
+                </p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="confirm-actions">
+            <a class="button" href="index.html">
+              <span id="btn-back">Back to Villa with a View</span>
+            </a>
+            <a class="button outline" href="index.html#terrain">
+              <span id="btn-map">Explore 3D Lake Como Map</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="confirm-footer">
+    <span>Villa with a View · Longone al Segrino, Lake Como, Italy · CIN IT013134C2GLITHAA3</span>
+    <span>Barbara · +39 339 182 7089 · villawithaviewlongone@gmail.com</span>
+  </footer>
+
+  <script>
+    (function () {
+      const I18N = {
+        en: {
+          pageTitle: 'Booking Confirmed — Villa with a View · Lake Como',
+          navHome: '← Villa home',
+          badge: '✓ Direct Reservation Confirmed',
+          heading: 'Lake Como awaits — <em>your dates are reserved.</em>',
+          subtitle:
+            'Thank you for booking direct with Villa with a View in Longone al Segrino. Barbara has been notified and will welcome you personally upon arrival.',
+          refLabel: 'Confirmation Reference:',
+          summaryEyebrow: 'Stay summary',
+          summaryHeading: 'Your reservation <em>details.</em>',
+          lblCheckin: 'Check-in (from 15:00)',
+          lblCheckout: 'Check-out (by 10:00)',
+          lblNights: 'Duration',
+          lblGuests: 'Guests',
+          lblPayment: 'Payment status',
+          lblTotal: 'Stay total',
+          modeDeposit: '30% deposit paid (70% due 14 days prior)',
+          modeFull: 'Paid in full',
+          nightsUnit: (n) => `${n} ${n === 1 ? 'night' : 'nights'}`,
+          guestsUnit: (n) => `${n} ${n === 1 ? 'guest' : 'guests'}`,
+          btnWhatsapp: 'Message Barbara on WhatsApp',
+          btnEmail: 'Email Barbara',
+          stepsEyebrow: 'Before arrival',
+          stepsHeading: 'What happens <em>next.</em>',
+          step1Title: 'Italian Alloggiati Web Guest Registration',
+          step1Desc:
+            'By Italian law (Art. 109 TULPS), Barbara will request passport or EU national ID details for all guests before arrival so check-in is effortless.',
+          step2Title: 'Arrival from 15:00 & Private Key Handover',
+          step2Desc:
+            'Check-in opens at 15:00 (check-out 10:00). Share your flight or train ETA on WhatsApp so Barbara can coordinate parking, gate access, and optional pool heating.',
+          step3Title: 'Private Chef, Boat Hire & Lake Como Guide',
+          step3Desc:
+            'Explore Bellagio, Varenna, and Lake Segrino trails ahead of your trip — or message Barbara for private dining and airport transfers from Milan Malpensa or Bergamo.',
+          btnBack: 'Back to Villa with a View',
+          btnMap: 'Explore 3D Lake Como Map',
+        },
+        it: {
+          pageTitle: 'Prenotazione Confermata — Villa with a View · Lago di Como',
+          navHome: '← Torna alla villa',
+          badge: '✓ Prenotazione Diretta Confermata',
+          heading: 'Il Lago di Como vi aspetta — <em>le date sono riservate.</em>',
+          subtitle:
+            'Grazie per aver prenotato direttamente con Villa with a View a Longone al Segrino. Barbara è stata avvisata e vi accoglierà personalmente all’arrivo.',
+          refLabel: 'Codice di conferma:',
+          summaryEyebrow: 'Riepilogo soggiorno',
+          summaryHeading: 'I dettagli della <em>prenotazione.</em>',
+          lblCheckin: 'Check-in (dalle 15:00)',
+          lblCheckout: 'Check-out (entro le 10:00)',
+          lblNights: 'Durata',
+          lblGuests: 'Ospiti',
+          lblPayment: 'Stato pagamento',
+          lblTotal: 'Totale soggiorno',
+          modeDeposit: 'Acconto 30% versato (saldo 14 giorni prima)',
+          modeFull: 'Saldo completo pagato',
+          nightsUnit: (n) => `${n} ${n === 1 ? 'notte' : 'notti'}`,
+          guestsUnit: (n) => `${n} ${n === 1 ? 'ospite' : 'ospiti'}`,
+          btnWhatsapp: 'Scrivi a Barbara su WhatsApp',
+          btnEmail: 'Invia un’email a Barbara',
+          stepsEyebrow: 'Prima dell’arrivo',
+          stepsHeading: 'I prossimi <em>passi.</em>',
+          step1Title: 'Registrazione ospiti Alloggiati Web',
+          step1Desc:
+            'Per legge italiana (Art. 109 TULPS), Barbara vi chiederà i dati di passaporto o carta d’identità di tutti gli ospiti prima dell’arrivo per un check-in rapido.',
+          step2Title: 'Arrivo dalle 15:00 e consegna chiavi',
+          step2Desc:
+            'Il check-in è previsto dalle 15:00 (check-out entro le 10:00). Condividete l’orario di arrivo su WhatsApp per coordinare accesso, parcheggio e riscaldamento piscina.',
+          step3Title: 'Chef privato, barche e guida del Lago di Como',
+          step3Desc:
+            'Scoprite Bellagio, Varenna e i sentieri del Lago del Segrino prima di partire, oppure chiedete a Barbara per cene con chef privato e transfer da Malpensa o Bergamo.',
+          btnBack: 'Torna a Villa with a View',
+          btnMap: 'Esplora la Mappa 3D del Lago',
+        },
+        fr: {
+          pageTitle: 'Réservation Confirmée — Villa with a View · Lac de Côme',
+          navHome: '← Retour à la villa',
+          badge: '✓ Réservation Directe Confirmée',
+          heading: 'Le Lac de Côme vous attend — <em>vos dates sont réservées.</em>',
+          subtitle:
+            'Merci d’avoir réservé en direct à Villa with a View à Longone al Segrino. Barbara a été informée et vous accueillera personnellement à votre arrivée.',
+          refLabel: 'Référence de confirmation :',
+          summaryEyebrow: 'Récapitulatif du séjour',
+          summaryHeading: 'Détails de votre <em>réservation.</em>',
+          lblCheckin: 'Arrivée (à partir de 15h00)',
+          lblCheckout: 'Départ (avant 10h00)',
+          lblNights: 'Durée',
+          lblGuests: 'Voyageurs',
+          lblPayment: 'Statut du paiement',
+          lblTotal: 'Total du séjour',
+          modeDeposit: 'Acompte de 30% réglé (solde 14 jours avant)',
+          modeFull: 'Payé en totalité',
+          nightsUnit: (n) => `${n} ${n === 1 ? 'nuit' : 'nuits'}`,
+          guestsUnit: (n) => `${n} ${n === 1 ? 'voyageur' : 'voyageurs'}`,
+          btnWhatsapp: 'Écrire à Barbara sur WhatsApp',
+          btnEmail: 'Envoyer un e-mail à Barbara',
+          stepsEyebrow: 'Avant votre arrivée',
+          stepsHeading: 'Les prochaines <em>étapes.</em>',
+          step1Title: 'Enregistrement italien Alloggiati Web',
+          step1Desc:
+            'Conformément à la loi italienne (Art. 109 TULPS), Barbara vous demandera les pièces d’identité ou passeports de tous les voyageurs avant l’arrivée.',
+          step2Title: 'Arrivée dès 15h00 & remise des clés',
+          step2Desc:
+            'L’arrivée s’effectue à partir de 15h00 (départ 10h00). Indiquez votre heure d’arrivée sur WhatsApp pour organiser l’accès, le parking et le chauffage de la piscine.',
+          step3Title: 'Chef privé, bateau & guide du Lac de Côme',
+          step3Desc:
+            'Explorez Bellagio, Varenna et le lac de Segrino avant votre départ, ou contactez Barbara pour un dîner avec chef privé et vos transferts aéroport.',
+          btnBack: 'Retour à Villa with a View',
+          btnMap: 'Explorer la Carte 3D du Lac',
+        },
+        de: {
+          pageTitle: 'Buchung Bestätigt — Villa with a View · Comer See',
+          navHome: '← Zurück zur Villa',
+          badge: '✓ Direktbuchung Bestätigt',
+          heading: 'Der Comer See erwartet Sie — <em>Ihre Reisedaten sind reserviert.</em>',
+          subtitle:
+            'Vielen Dank für Ihre Direktbuchung bei Villa with a View in Longone al Segrino. Barbara wurde benachrichtigt und heißt Sie bei Ihrer Ankunft persönlich willkommen.',
+          refLabel: 'Buchungsreferenz:',
+          summaryEyebrow: 'Aufenthaltsübersicht',
+          summaryHeading: 'Ihre <em>Buchungsdetails.</em>',
+          lblCheckin: 'Check-in (ab 15:00 Uhr)',
+          lblCheckout: 'Check-out (bis 10:00 Uhr)',
+          lblNights: 'Dauer',
+          lblGuests: 'Gäste',
+          lblPayment: 'Zahlungsstatus',
+          lblTotal: 'Gesamtbetrag',
+          modeDeposit: '30% Anzahlung bezahlt (Restbetrag 14 Tage vor Anreise)',
+          modeFull: 'Vollständig bezahlt',
+          nightsUnit: (n) => `${n} ${n === 1 ? 'Nacht' : 'Nächte'}`,
+          guestsUnit: (n) => `${n} ${n === 1 ? 'Gast' : 'Gäste'}`,
+          btnWhatsapp: 'Barbara per WhatsApp schreiben',
+          btnEmail: 'E-Mail an Barbara senden',
+          stepsEyebrow: 'Vor der Anreise',
+          stepsHeading: 'Die nächsten <em>Schritte.</em>',
+          step1Title: 'Italienische Alloggiati-Web-Gästeregistrierung',
+          step1Desc:
+            'Gemäß italienischem Gesetz (Art. 109 TULPS) bittet Barbara vor der Anreise um die Ausweis- oder Reisepassdaten aller Gäste für einen reibungslosen Check-in.',
+          step2Title: 'Anreise ab 15:00 Uhr & Schlüsselübergabe',
+          step2Desc:
+            'Der Check-in ist ab 15:00 Uhr möglich (Check-out bis 10:00 Uhr). Teilen Sie Ihre Ankunftszeit per WhatsApp mit, um Parkplatz, Zugang und Poolheizung abzustimmen.',
+          step3Title: 'Privatkoch, Bootsverleih & Comer-See-Guide',
+          step3Desc:
+            'Entdecken Sie Bellagio, Varenna und den Lago del Segrino vorab — oder fragen Sie Barbara nach einem Privatkoch und Flughafentransfers ab Mailand.',
+          btnBack: 'Zurück zu Villa with a View',
+          btnMap: '3D-Karte des Comer Sees öffnen',
+        },
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const rawLang = (params.get('lang') || document.documentElement.lang || 'en').toLowerCase();
+      let lang = Object.prototype.hasOwnProperty.call(I18N, rawLang) ? rawLang : 'en';
+
+      const sessionId = (params.get('session_id') || '').trim();
+      const checkin = (params.get('checkin') || '').trim();
+      const checkout = (params.get('checkout') || '').trim();
+      const guests = Math.max(1, parseInt(params.get('guests') || '0', 10) || 0);
+      const total = Number(params.get('total') || '0');
+      const mode = params.get('mode') === 'full' ? 'full' : 'deposit';
+
+      function deriveConfirmationCode(sid) {
+        if (!sid || sid === '{CHECKOUT_SESSION_ID}') return 'VWV-PREVIEW';
+        const clean = sid.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+        return `VWV-${clean.slice(-8) || 'CONFIRMED'}`;
+      }
+
+      function parseIsoUTC(iso) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+        if (!m) return null;
+        return new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+      }
+
+      function formatDate(iso, locale) {
+        const d = parseIsoUTC(iso);
+        if (!d) return '—';
+        return new Intl.DateTimeFormat(locale, {
+          weekday: 'short',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+          timeZone: 'UTC',
+        }).format(d);
+      }
+
+      function formatEur(amount, locale) {
+        if (!Number.isFinite(amount) || amount <= 0) return '—';
+        return new Intl.NumberFormat(locale, {
+          style: 'currency',
+          currency: 'EUR',
+          maximumFractionDigits: 0,
+        }).format(amount);
+      }
+
+      function render() {
+        const t = I18N[lang];
+        document.documentElement.lang = lang;
+        document.title = t.pageTitle;
+
+        document.querySelectorAll('[data-lang]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
+        });
+
+        document.getElementById('nav-home').textContent = t.navHome;
+        document.getElementById('badge-text').textContent = t.badge;
+        document.getElementById('confirm-heading').innerHTML = t.heading;
+        document.getElementById('hero-subtitle').textContent = t.subtitle;
+        document.getElementById('ref-label').textContent = t.refLabel;
+
+        const refCode = deriveConfirmationCode(sessionId);
+        document.getElementById('ref-code').textContent = refCode;
+
+        document.getElementById('summary-eyebrow').textContent = t.summaryEyebrow;
+        document.getElementById('summary-heading').innerHTML = t.summaryHeading;
+        document.getElementById('lbl-checkin').textContent = t.lblCheckin;
+        document.getElementById('lbl-checkout').textContent = t.lblCheckout;
+        document.getElementById('lbl-nights').textContent = t.lblNights;
+        document.getElementById('lbl-guests').textContent = t.lblGuests;
+        document.getElementById('lbl-payment').textContent = t.lblPayment;
+        document.getElementById('lbl-total').textContent = t.lblTotal;
+
+        const dIn = parseIsoUTC(checkin);
+        const dOut = parseIsoUTC(checkout);
+        const nights =
+          dIn && dOut && dOut > dIn ? Math.round((dOut - dIn) / 86400000) : 0;
+
+        document.getElementById('val-checkin').textContent = formatDate(checkin, lang);
+        document.getElementById('val-checkout').textContent = formatDate(checkout, lang);
+        document.getElementById('val-nights').textContent =
+          nights > 0 ? t.nightsUnit(nights) : '—';
+        document.getElementById('val-guests').textContent =
+          guests > 0 ? t.guestsUnit(guests) : '—';
+        document.getElementById('val-payment').textContent =
+          mode === 'full' ? t.modeFull : t.modeDeposit;
+        document.getElementById('val-total').textContent = formatEur(total, lang);
+
+        document.getElementById('btn-whatsapp').textContent = t.btnWhatsapp;
+        document.getElementById('btn-email').textContent = t.btnEmail;
+        document.getElementById('steps-eyebrow').textContent = t.stepsEyebrow;
+        document.getElementById('steps-heading').innerHTML = t.stepsHeading;
+        document.getElementById('step1-title').textContent = t.step1Title;
+        document.getElementById('step1-desc').textContent = t.step1Desc;
+        document.getElementById('step2-title').textContent = t.step2Title;
+        document.getElementById('step2-desc').textContent = t.step2Desc;
+        document.getElementById('step3-title').textContent = t.step3Title;
+        document.getElementById('step3-desc').textContent = t.step3Desc;
+        document.getElementById('btn-back').textContent = t.btnBack;
+        document.getElementById('btn-map').textContent = t.btnMap;
+
+        const summaryMsg = [
+          `Hello Barbara! My direct booking at Villa with a View is confirmed (${refCode}).`,
+          checkin && checkout ? `Dates: ${checkin} to ${checkout}` : '',
+          guests > 0 ? `Guests: ${guests}` : '',
+        ]
+          .filter(Boolean)
+          .join('\n');
+
+        document.getElementById('wa-link').href =
+          `https://wa.me/393391827089?text=${encodeURIComponent(summaryMsg)}`;
+        document.getElementById('mail-link').href =
+          `mailto:villawithaviewlongone@gmail.com?subject=${encodeURIComponent(
+            `Confirmed Booking ${refCode} (${checkin || 'Villa with a View'})`,
+          )}&body=${encodeURIComponent(summaryMsg)}`;
+      }
+
+      document.querySelectorAll('[data-lang]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          lang = btn.dataset.lang;
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

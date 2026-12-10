@@ -1,0 +1,649 @@
+/* ==========================================================================
+   Villa with a View — Illustrated 3D Lake Como Cartography (Monteverdi Edition)
+   ========================================================================== */
+
+.map3d-root {
+  --map-parchment: #faf6ea;
+  --map-parchment-deep: #efe6cc;
+  --map-ink: #142e2a;
+  --map-ink-soft: #38524c;
+  --map-terracotta: #a0432b;
+  --map-terracotta-dark: #7d311e;
+  --map-lake: #538eb2;
+  --map-lake-light: #e2f0f7;
+  --map-olive: #5e7250;
+  --map-ochre: #c8a25e;
+  --map-shadow: 0 8px 24px rgba(20, 46, 42, 0.14), 0 2px 6px rgba(20, 46, 42, 0.08);
+  --map-shadow-sm: 0 2px 8px rgba(20, 46, 42, 0.14);
+  --map-font-serif: var(--font-display, "Cormorant Garamond", "Playfair Display", Georgia, serif);
+  --map-font-sans: var(--font-sans, "Plus Jakarta Sans", system-ui, -apple-system, sans-serif);
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #f7f0dc 0%, #eadcb9 68%, #decba0 100%);
+  border: 1px solid rgba(20, 46, 42, 0.18);
+  box-shadow: inset 0 0 0 4px rgba(250, 246, 234, 0.72), inset 0 0 0 5px rgba(83, 142, 178, 0.35), 0 18px 44px rgba(20, 46, 42, 0.12);
+  font-family: var(--map-font-sans);
+  color: var(--map-ink);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.map3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.map3d-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+/* Illustrated Cartouche (Top-Left) */
+.map3d-cartouche {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 6;
+  pointer-events: none;
+  padding: 9px 15px 8px;
+  background: rgba(250, 246, 234, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(20, 46, 42, 0.42);
+  outline: 1px solid rgba(20, 46, 42, 0.18);
+  outline-offset: -4px;
+  border-radius: 4px;
+  box-shadow: var(--map-shadow-sm);
+  text-align: center;
+}
+
+.map3d-cartouche-title {
+  margin: 0;
+  font-family: var(--map-font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.28rem;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  color: var(--map-ink);
+}
+
+.map3d-cartouche-sub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-family: var(--map-font-serif);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--map-ink-soft);
+}
+
+.map3d-cartouche-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--map-terracotta);
+  opacity: 0.8;
+}
+
+.map3d-cartouche-source {
+  font-family: var(--map-font-sans);
+  font-style: normal;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--map-olive);
+}
+
+/* Category Filter Bar (Top-Right / Responsive Wrap) */
+.map3d-filters {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 7;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  max-width: calc(100% - 210px);
+}
+
+.map3d-filter-btn {
+  appearance: none;
+  border: 1px solid rgba(20, 46, 42, 0.24);
+  background: rgba(250, 246, 234, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--map-ink);
+  font-family: var(--map-font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(20, 46, 42, 0.08);
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 140ms ease;
+}
+
+.map3d-filter-btn:hover {
+  background: #ffffff;
+  border-color: rgba(20, 46, 42, 0.45);
+  transform: translateY(-1px);
+}
+
+.map3d-filter-btn[aria-pressed="true"] {
+  background: var(--map-ink);
+  color: var(--map-parchment);
+  border-color: var(--map-ink);
+}
+
+.map3d-filter-btn:focus-visible {
+  outline: 2px solid var(--map-terracotta);
+  outline-offset: 2px;
+}
+
+/* Landmark Ribbon Nameplates Layer */
+.map3d-nodes {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.map3d-node {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  pointer-events: auto;
+  appearance: none;
+  border: 1px solid rgba(20, 46, 42, 0.55);
+  background: var(--map-parchment);
+  color: var(--map-ink);
+  font-family: var(--map-font-sans);
+  font-size: 0.7rem;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  padding: 3px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(20, 46, 42, 0.16), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  transition: transform 150ms ease, background-color 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.map3d-node::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 6px;
+  height: 6px;
+  background: inherit;
+  border-right: 1px solid rgba(20, 46, 42, 0.48);
+  border-bottom: 1px solid rgba(20, 46, 42, 0.48);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.map3d-node:hover {
+  z-index: 9;
+  background: #ffffff;
+  border-color: var(--map-ink);
+  transform: translate(-50%, calc(-100% - 2px));
+  box-shadow: 0 5px 14px rgba(20, 46, 42, 0.22);
+}
+
+.map3d-node:focus-visible {
+  outline: 2px solid var(--map-terracotta);
+  outline-offset: 2px;
+  z-index: 10;
+}
+
+/* Subtle kind accents on ribbons */
+.map3d-node.kind-estate {
+  border-color: rgba(70, 108, 76, 0.65);
+  font-style: italic;
+}
+
+.map3d-node.kind-mountain {
+  background: rgba(246, 243, 234, 0.94);
+  border-color: rgba(88, 82, 72, 0.55);
+  color: #3f3a32;
+}
+
+.map3d-node.kind-lake {
+  background: rgba(235, 245, 250, 0.94);
+  border-color: rgba(54, 106, 138, 0.6);
+  color: #1f4f6b;
+}
+
+.map3d-node.kind-food {
+  border-color: rgba(160, 67, 43, 0.55);
+  color: #7d311e;
+}
+
+/* Home (Villa with a View) Ribbon */
+.map3d-node.is-home {
+  z-index: 6;
+  background: #fff9ef;
+  border: 1.5px solid var(--map-terracotta);
+  color: var(--map-terracotta-dark);
+  font-weight: 700;
+  padding: 3.5px 9px;
+}
+
+.map3d-node.is-home::after {
+  border-right-color: var(--map-terracotta);
+  border-bottom-color: var(--map-terracotta);
+}
+
+/* Active Selection Ribbon */
+.map3d-node[aria-pressed="true"] {
+  z-index: 10;
+  background: var(--map-terracotta);
+  border-color: var(--map-terracotta-dark);
+  color: var(--map-parchment);
+  font-weight: 700;
+  transform: translate(-50%, calc(-100% - 3px)) scale(1.04);
+  box-shadow: 0 6px 16px rgba(160, 67, 43, 0.34);
+}
+
+.map3d-node[aria-pressed="true"]::after {
+  border-right-color: var(--map-terracotta-dark);
+  border-bottom-color: var(--map-terracotta-dark);
+}
+
+/* Edge alignment helpers */
+.map3d-node.align-left {
+  transform: translate(-18%, -100%);
+}
+.map3d-node.align-left::after {
+  left: 18%;
+}
+.map3d-node.align-right {
+  transform: translate(-82%, -100%);
+}
+.map3d-node.align-right::after {
+  left: 82%;
+}
+
+/* Bottom-Right Controls + Compass Rose */
+.map3d-chrome-br {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.map3d-compass {
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(20, 46, 42, 0.28);
+  background: rgba(250, 246, 234, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: var(--map-shadow-sm);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.map3d-compass:hover {
+  border-color: var(--map-ink);
+  transform: scale(1.05);
+}
+
+.map3d-compass:focus-visible {
+  outline: 2px solid var(--map-terracotta);
+  outline-offset: 2px;
+}
+
+.map3d-compass svg {
+  width: 34px;
+  height: 34px;
+  display: block;
+  transition: transform 180ms ease-out;
+}
+
+.map3d-controls {
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(20, 46, 42, 0.26);
+  background: rgba(250, 246, 234, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: var(--map-shadow-sm);
+}
+
+.map3d-ctrl-btn {
+  appearance: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid rgba(20, 46, 42, 0.14);
+  background: transparent;
+  color: var(--map-ink);
+  font-family: var(--map-font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.map3d-ctrl-btn:last-child {
+  border-bottom: 0;
+}
+
+.map3d-ctrl-btn:hover {
+  background: rgba(20, 46, 42, 0.08);
+}
+
+.map3d-ctrl-btn:focus-visible {
+  outline: 2px solid var(--map-terracotta);
+  outline-offset: -2px;
+}
+
+/* Floating Editorial Detail Card (Bottom-Left) */
+.map3d-card {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 8;
+  width: min(326px, calc(100% - 76px));
+  padding: 14px 16px 13px;
+  border-radius: 12px;
+  background: rgba(250, 246, 234, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(20, 46, 42, 0.24);
+  box-shadow: var(--map-shadow);
+  color: var(--map-ink);
+  animation: map3dCardIn 190ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.map3d-card[hidden] {
+  display: none;
+}
+
+@keyframes map3dCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.map3d-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.map3d-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.map3d-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(20, 46, 42, 0.09);
+  color: var(--map-ink);
+}
+
+.map3d-badge.kind-villa {
+  background: rgba(160, 67, 43, 0.14);
+  color: var(--map-terracotta-dark);
+}
+
+.map3d-badge.kind-estate,
+.map3d-badge.kind-heritage {
+  background: rgba(94, 114, 80, 0.16);
+  color: #344a2c;
+}
+
+.map3d-badge.kind-lake {
+  background: rgba(83, 142, 178, 0.16);
+  color: #21516e;
+}
+
+.map3d-badge.kind-food {
+  background: rgba(160, 67, 43, 0.13);
+  color: #84331d;
+}
+
+.map3d-distance {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--map-terracotta);
+}
+
+.map3d-card-close {
+  appearance: none;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(20, 46, 42, 0.18);
+  background: transparent;
+  color: var(--map-ink-soft);
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.map3d-card-close:hover {
+  background: rgba(20, 46, 42, 0.09);
+  color: var(--map-ink);
+}
+
+.map3d-card-title {
+  margin: 0;
+  font-family: var(--map-font-serif);
+  font-size: 1.24rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--map-ink);
+}
+
+.map3d-card-area {
+  margin: 2px 0 0;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--map-ink-soft);
+}
+
+.map3d-card-desc {
+  margin: 8px 0 11px;
+  font-size: 0.81rem;
+  line-height: 1.48;
+  color: #263d38;
+}
+
+.map3d-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.map3d-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid rgba(20, 46, 42, 0.25);
+  color: var(--map-ink);
+  background: #ffffff;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.map3d-card-link:hover {
+  border-color: var(--map-ink);
+  background: var(--map-parchment-deep);
+}
+
+.map3d-card-link.is-primary {
+  background: var(--map-terracotta);
+  border-color: var(--map-terracotta);
+  color: var(--map-parchment);
+}
+
+.map3d-card-link.is-primary:hover {
+  background: var(--map-terracotta-dark);
+  border-color: var(--map-terracotta-dark);
+}
+
+.map3d-card-btn {
+  appearance: none;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-family: var(--map-font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  border: 1px solid rgba(20, 46, 42, 0.2);
+  background: transparent;
+  color: var(--map-ink-soft);
+  cursor: pointer;
+}
+
+.map3d-card-btn:hover {
+  background: rgba(20, 46, 42, 0.08);
+  color: var(--map-ink);
+}
+
+/* Subtle interaction hint */
+.map3d-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 5;
+  pointer-events: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(250, 246, 234, 0.82);
+  border: 1px solid rgba(20, 46, 42, 0.14);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--map-ink-soft);
+  white-space: nowrap;
+  transition: opacity 260ms ease;
+}
+
+.map3d-hint.is-hidden {
+  opacity: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 720px) {
+  .map3d-root {
+    min-height: 460px;
+    border-radius: 12px;
+  }
+
+  .map3d-cartouche {
+    top: 10px;
+    left: 10px;
+    padding: 6px 10px 5px;
+  }
+
+  .map3d-cartouche-title {
+    font-size: 1.05rem;
+  }
+
+  .map3d-filters {
+    top: auto;
+    bottom: 10px;
+    left: 10px;
+    right: 58px;
+    max-width: none;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .map3d-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .map3d-filter-btn {
+    flex: 0 0 auto;
+    font-size: 0.69rem;
+    padding: 4px 9px;
+  }
+
+  .map3d-card {
+    left: 10px;
+    bottom: 52px;
+    width: calc(100% - 68px);
+    padding: 12px 13px;
+  }
+
+  .map3d-chrome-br {
+    right: 10px;
+    bottom: 10px;
+  }
+
+  .map3d-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map3d-card,
+  .map3d-node,
+  .map3d-filter-btn,
+  .map3d-compass,
+  .map3d-compass svg {
+    animation: none !important;
+    transition: none !important;
+  }
+}
