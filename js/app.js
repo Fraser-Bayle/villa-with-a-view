@@ -1,5 +1,5 @@
 import { initLakeComoMap } from './map3d.js?v=3';
-import { initVilla3D } from './villa3d.js?v=3';
+import { initVilla3D } from './villa3d.js?v=4';
 import { initBookingSystem } from './booking.js?v=3';
 import { initSections } from './sections.js?v=3';
 

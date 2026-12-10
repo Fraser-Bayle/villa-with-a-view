@@ -1,5 +1,6 @@
 // ============================================================================
 // Villa with a View — External 3D Architectural Mockup Studio Viewer
+// Rebuilt faithfully from real exterior photography of Longone al Segrino
 // Zero-dependency ES module · High-DPI Canvas 2D · Hybrid Solid + CAD Wireframe
 // ============================================================================
 
@@ -8,14 +9,14 @@ const LOCALE_STRINGS = {
     ariaCanvas: 'Interactive 3D architectural model of Villa with a View. Drag to orbit, scroll to zoom.',
     legendTitle: 'Architectural Study',
     legendScale: 'Longone al Segrino',
-    legendSolid: 'Modelled from available photos & villa guide',
+    legendSolid: 'Modelled from exterior photo & villa guide',
     legendWire: 'Wireframe · Pending full exterior photography',
     modeHybrid: 'Hybrid (Verified + Wireframe)',
     modeHybridShort: 'Hybrid',
     modeWire: 'Full Wireframe',
     presets: {
-      pool: 'Pool & View',
-      garden: 'Garden & Dining',
+      pool: 'Photo Angle / Pool',
+      garden: 'Portico & Stairs',
       aerial: 'Aerial Plan',
       rear: 'Wireframe Rear',
     },
@@ -26,45 +27,45 @@ const LOCALE_STRINGS = {
       orbit: 'Auto-Orbit',
       close: 'Close details',
     },
-    hint: 'Drag to orbit · Scroll to zoom · Click pins to inspect',
-    badgeVerified: 'Verified from material',
-    badgeMassing: 'Verified massing',
+    hint: 'Drag to orbit · Scroll to zoom · Click markers to inspect',
+    badgeVerified: 'Verified from photo',
+    badgeMassing: 'Verified architecture',
     badgeWireframe: 'Wireframe · Awaiting photography',
     compass: { n: 'N', s: 'S', e: 'E', w: 'W' },
     hotspots: {
       pool: {
-        label: 'Infinity Pool & Terrace',
-        title: 'Infinity Pool & Travertine Sun Terrace',
+        label: 'Pool, Steps & 30° Bank',
+        title: 'Flagstone Pool, Roman Steps & 30° Grass Bank',
         status: 'verified',
-        body: 'Cantilevered limestone terrace with a south-facing infinity pool, overflow weir edge, Roman entry steps, and sun loungers overlooking the Brianza lakes and Prealps.',
-        meta: 'Solid model · Confirmed from pool & terrace photography',
+        body: 'Rectangular turquoise pool with irregular flagstone coping, curved white Roman steps in the near-left corner, rolled blue pool cover, and 4 dark loungers below a 30° stone-edged grass bank.',
+        meta: 'Solid model · Verified from exterior photograph',
       },
       facade: {
-        label: 'Main Lombard Facade & Balcony',
-        title: 'Main Lombard Facade & Upper Balcony',
+        label: 'L-Shaped Roof & Dormer',
+        title: 'L-Shaped Terracotta Roof, Chimney & Dormer',
         status: 'massing',
-        body: 'Warm cream-limestone stucco elevation with terracotta pitched roof, overhanging eaves, stone fireplace chimney, ground-floor loggia doors, and panoramic upper balcony.',
-        meta: 'Solid massing · Confirmed from exterior & villa guide material',
+        body: 'Low-slung Lombard villa with barrel-tile hipped L-shaped roof, dark timber fascia overhangs, tall stucco chimney rising from the roof valley, and a flat-topped clerestory dormer.',
+        meta: 'Solid model · Verified from exterior photograph',
       },
       pergola: {
-        label: 'Alfresco Dining Pergola',
-        title: 'Garden Dining Pergola & Olive Terrace',
+        label: 'Covered Portico & Stairs',
+        title: 'Deep Covered Portico & Lateral Garden Stairs',
         status: 'verified',
-        body: 'Shaded east-side pergola housing a long convivial dining table for 16+ guests, framed by olive trees and dry-stone garden terraces.',
-        meta: 'Solid model · Confirmed from terrace & dining guide',
+        body: 'Deep recessed loggia under the extended hip roof with ivy-wrapped column, outdoor dining table, covered lounge sofa, dark balustrade, and lateral stairs descending behind the pool cover.',
+        meta: 'Solid model · Verified from exterior photograph',
       },
       annex: {
-        label: 'North Wing & Annex',
-        title: 'North Elevation & Guest Annex Wing',
+        label: 'North Elevation & Lower Level',
+        title: 'Rear North Elevation & Lower Undercroft',
         status: 'wireframe',
-        body: 'Unphotographed north elevation and adjoining guest suite wing rendered honestly as structural wireframe showing approximate volume, roof pitch, and floorplate datum.',
+        body: 'Unphotographed north elevation behind the roof ridge and the lower garden/basement level beneath the elevated portico, rendered strictly as CAD wireframe.',
         meta: 'Wireframe · Pending full exterior photography',
       },
       parking: {
-        label: 'Private Parking & Entry',
-        title: 'Driveway, Entry Court & Private Parking',
+        label: 'Left Wing End & Parking',
+        title: 'Far-Left Wing Continuation & Private Parking',
         status: 'wireframe',
-        body: 'Private hillside arrival court and gated parking bays on the north entry side, outlined in architectural CAD lines until full site photography is captured.',
+        body: 'Unphotographed far-left wing gable and north hillside arrival court with private parking bays, outlined in dashed architectural lines until photographed.',
         meta: 'Wireframe · Pending full exterior photography',
       },
     },
@@ -73,14 +74,14 @@ const LOCALE_STRINGS = {
     ariaCanvas: 'Modello architettonico 3D interattivo di Villa with a View. Trascina per ruotare, scorri per ingrandire.',
     legendTitle: 'Studio Architettonico',
     legendScale: 'Longone al Segrino',
-    legendSolid: 'Modellato da foto disponibili e guida della villa',
+    legendSolid: 'Modellato da foto esterna e guida della villa',
     legendWire: 'Wireframe · In attesa di fotografie esterne complete',
     modeHybrid: 'Ibrido (Verificato + Wireframe)',
     modeHybridShort: 'Ibrido',
     modeWire: 'Solo Wireframe',
     presets: {
-      pool: 'Piscina & Vista',
-      garden: 'Giardino & Pranzo',
+      pool: 'Vista Foto / Piscina',
+      garden: 'Portico & Scale',
       aerial: 'Pianta Aerea',
       rear: 'Retro Wireframe',
     },
@@ -92,44 +93,44 @@ const LOCALE_STRINGS = {
       close: 'Chiudi dettagli',
     },
     hint: 'Trascina per ruotare · Scorri per zoom · Tocca i punti',
-    badgeVerified: 'Verificato dal materiale',
-    badgeMassing: 'Volumetria verificata',
+    badgeVerified: 'Verificato da foto',
+    badgeMassing: 'Architettura verificata',
     badgeWireframe: 'Wireframe · In attesa di foto',
     compass: { n: 'N', s: 'S', e: 'E', w: 'O' },
     hotspots: {
       pool: {
-        label: 'Piscina a Sfioro & Terrazza',
-        title: 'Piscina a Sfioro e Solarium in Travertino',
+        label: 'Piscina, Scala & Scarpata 30°',
+        title: 'Piscina in Pietra, Scala Romana e Scarpata 30°',
         status: 'verified',
-        body: 'Terrazza in pietra calcarea a sbalzo con piscina a sfioro esposta a sud, bordo sfioratore panoramico, scala romana e lettini affacciati sui laghi e sulle Prealpi.',
-        meta: 'Modello solido · Confermato dalle foto di piscina e terrazza',
+        body: 'Piscina rettangolare turchese con bordo in pietra irregolare, scala romana curva nell’angolo vicino, telo blu arrotolato e 4 lettini scuri sotto la scarpata erbosa a 30°.',
+        meta: 'Modello solido · Verificato da fotografia esterna',
       },
       facade: {
-        label: 'Facciata Lombarda & Balcone',
-        title: 'Facciata Principale Lombarda e Balcone',
+        label: 'Tetto a L & Abbaino',
+        title: 'Tetto a L in Coppi, Camino e Abbaino',
         status: 'massing',
-        body: 'Intonaco caldo crema-calce con tetto in coppi di terracotta, gronde sporgenti, camino in pietra, aperture a loggia al piano terra e balcone panoramico superiore.',
-        meta: 'Volumetria solida · Confermata da foto e guida della villa',
+        body: 'Villa lombarda dal profilo raccolto con tetto a padiglione a L in coppi, gronde scure sporgenti, alto camino in intonaco nella gola del tetto e abbaino ribassato.',
+        meta: 'Modello solido · Verificato da fotografia esterna',
       },
       pergola: {
-        label: 'Pergola Pranzo all’Aperto',
-        title: 'Pergola per Cene all’Aperto e Ulivi',
+        label: 'Portico Profondo & Scale',
+        title: 'Portico Coperto Profondo e Scale Laterali',
         status: 'verified',
-        body: 'Pergola ombreggiata sul lato est con grande tavolo conviviale per oltre 16 ospiti, incorniciata da ulivi e terrazzamenti in pietra.',
-        meta: 'Modello solido · Confermato dalla guida degli esterni',
+        body: 'Ampia loggia coperta con pilastro avvolto dall’edera, tavolo da pranzo all’aperto, salotto coperto, balaustra scura e scala laterale che scende dietro il telo piscina.',
+        meta: 'Modello solido · Verificato da fotografia esterna',
       },
       annex: {
-        label: 'Ala Nord & Dependance',
-        title: 'Prospetto Nord e Ala Dependance',
+        label: 'Prospetto Nord & Piano Basso',
+        title: 'Prospetto Nord e Piano Giardino Inferiore',
         status: 'wireframe',
-        body: 'Prospetto nord non ancora fotografato e ala ospiti adiacente resi onestamente in wireframe strutturale con volumi, falde e quote di piano indicativi.',
+        body: 'Prospetto nord dietro il colmo del tetto e livello inferiore sotto il portico e la piscina, resi onestamente in wireframe CAD strutturale.',
         meta: 'Wireframe · In attesa di fotografie esterne complete',
       },
       parking: {
-        label: 'Parcheggio Privato & Ingresso',
-        title: 'Viale d’Accesso e Parcheggio Privato',
+        label: 'Ala Sinistra & Parcheggio',
+        title: 'Estremità Ala Sinistra e Parcheggio Privato',
         status: 'wireframe',
-        body: 'Corte d’arrivo privata e posti auto sul lato nord d’ingresso, tracciati in linee CAD architettoniche in attesa dei rilievi fotografici.',
+        body: 'Prolungamento non fotografato dell’ala sinistra e corte d’ingresso con posti auto privati sul lato nord, tracciati in linee CAD tratteggiate.',
         meta: 'Wireframe · In attesa di fotografie esterne complete',
       },
     },
@@ -138,14 +139,14 @@ const LOCALE_STRINGS = {
     ariaCanvas: 'Maquette architecturale 3D interactive de Villa with a View. Glissez pour pivoter, faites défiler pour zoomer.',
     legendTitle: 'Étude Architecturale',
     legendScale: 'Longone al Segrino',
-    legendSolid: 'Modélisé d’après les photos et le guide disponibles',
+    legendSolid: 'Modélisé d’après la photo extérieure et le guide',
     legendWire: 'Fil de fer · En attente de photos extérieures complètes',
     modeHybrid: 'Hybride (Confirmé + Fil de fer)',
     modeHybridShort: 'Hybride',
     modeWire: 'Tout Fil de fer',
     presets: {
-      pool: 'Piscine & Vue',
-      garden: 'Jardin & Repas',
+      pool: 'Angle Photo / Piscine',
+      garden: 'Portique & Escalier',
       aerial: 'Plan Aérien',
       rear: 'Arrière Fil de fer',
     },
@@ -156,45 +157,45 @@ const LOCALE_STRINGS = {
       orbit: 'Auto-Orbite',
       close: 'Fermer les détails',
     },
-    hint: 'Glissez pour pivoter · Molette pour zoomer · Cliquez sur les repères',
-    badgeVerified: 'Confirmé par les visuels',
-    badgeMassing: 'Volumétrie confirmée',
+    hint: 'Glissez pour pivoter · Molette pour zoomer · Cliquez les repères',
+    badgeVerified: 'Confirmé par photo',
+    badgeMassing: 'Architecture confirmée',
     badgeWireframe: 'Fil de fer · Photos à venir',
     compass: { n: 'N', s: 'S', e: 'E', w: 'O' },
     hotspots: {
       pool: {
-        label: 'Piscine à Débordement',
-        title: 'Piscine à Débordement & Terrasse en Travertin',
+        label: 'Piscine, Marches & Talus 30°',
+        title: 'Piscine Dallée, Marches Romaines & Talus 30°',
         status: 'verified',
-        body: 'Terrasse en pierre calcaire en porte-à-faux dotée d’une piscine à débordement plein sud, lame d’eau panoramique, marches romaines et transats face aux lacs.',
-        meta: 'Volume plein · Confirmé par les photos de la piscine et terrasse',
+        body: 'Piscine rectangulaire turquoise bordée de dalles de pierre, marches romaines courbes à l’angle gauche, bâche bleue enroulée et 4 transats sombres sous le talus herbeux à 30°.',
+        meta: 'Volume plein · Confirmé par photographie extérieure',
       },
       facade: {
-        label: 'Façade Lombarde & Balcon',
-        title: 'Façade Lombarde Principale & Balcon',
+        label: 'Toit en L & Lucarne',
+        title: 'Toiture en L en Tuiles, Cheminée & Lucarne',
         status: 'massing',
-        body: 'Enduit crème calcaire chaleureux, toiture en tuiles de terre cuite à débords, cheminée en pierre, loggia ouvrant sur la piscine et balcon panoramique à l’étage.',
-        meta: 'Volumétrie pleine · Confirmée par les visuels et le guide',
+        body: 'Villa lombarde basse à toiture en L en tuiles canal, débords sombres, haute cheminée en crépi dans la noue du toit et lucarne horizontale basse.',
+        meta: 'Volume plein · Confirmé par photographie extérieure',
       },
       pergola: {
-        label: 'Pergola Repas en Plein Air',
-        title: 'Pergola de Table d’Été & Terrasse d’Oliviers',
+        label: 'Portique Profond & Escalier',
+        title: 'Portique Couvert Profond & Escalier Latéral',
         status: 'verified',
-        body: 'Pergola ajourée à l’est abritant une grande table conviviale pour 16+ convives, bordée d’oliviers et de murets en pierre sèche.',
-        meta: 'Volume plein · Confirmé par le guide extérieur de la villa',
+        body: 'Profonde loggia couverte avec pilier habillé de lierre, table de repas, salon extérieur couvert, balustrade sombre et escalier latéral descendant derrière la bâche.',
+        meta: 'Volume plein · Confirmé par photographie extérieure',
       },
       annex: {
-        label: 'Aile Nord & Annexe',
-        title: 'Façade Nord & Aile Annexe Invités',
+        label: 'Façade Nord & Niveau Bas',
+        title: 'Façade Nord & Soubassement Jardin',
         status: 'wireframe',
-        body: 'Façade nord non photographiée et aile d’amis représentées honnêtement en fil de fer architectural indiquant volume, pente de toit et niveaux de plancher.',
+        body: 'Façade nord non photographiée derrière le faîtage et niveau inférieur sous le portique, représentés honnêtement en fil de fer CAO.',
         meta: 'Fil de fer · En attente de photos extérieures complètes',
       },
       parking: {
-        label: 'Parking Privé & Entrée',
-        title: 'Allée d’Arrivée & Parking Privé',
+        label: 'Aile Gauche & Parking',
+        title: 'Extrémité Aile Gauche & Parking Privé',
         status: 'wireframe',
-        body: 'Cour d’accès privée et emplacements de stationnement côté nord, esquissés en tracé CAO en attendant la couverture photo complète.',
+        body: 'Extrémité non photographiée de l’aile gauche et cour d’arrivée nord avec emplacements de stationnement, tracés en pointillés CAO.',
         meta: 'Fil de fer · En attente de photos extérieures complètes',
       },
     },
@@ -203,14 +204,14 @@ const LOCALE_STRINGS = {
     ariaCanvas: 'Interaktives 3D-Architekturmodell der Villa with a View. Ziehen zum Drehen, Scrollen zum Zoomen.',
     legendTitle: 'Architekturstudie',
     legendScale: 'Longone al Segrino',
-    legendSolid: 'Nach vorhandenen Fotos & Hausguide modelliert',
+    legendSolid: 'Nach Außenfoto & Hausguide modelliert',
     legendWire: 'Wireframe · Vollständige Außenfotos ausstehend',
     modeHybrid: 'Hybrid (Bestätigt + Wireframe)',
     modeHybridShort: 'Hybrid',
     modeWire: 'Komplett Wireframe',
     presets: {
-      pool: 'Pool & Aussicht',
-      garden: 'Garten & Esstisch',
+      pool: 'Fotowinkel / Pool',
+      garden: 'Portikus & Treppe',
       aerial: 'Luftansicht',
       rear: 'Rückseite Wireframe',
     },
@@ -221,88 +222,89 @@ const LOCALE_STRINGS = {
       orbit: 'Auto-Orbit',
       close: 'Details schließen',
     },
-    hint: 'Ziehen zum Drehen · Scrollen zum Zoomen · Pins anklicken',
-    badgeVerified: 'Durch Material bestätigt',
-    badgeMassing: 'Baukörper bestätigt',
+    hint: 'Ziehen zum Drehen · Scrollen zum Zoomen · Marker anklicken',
+    badgeVerified: 'Durch Foto bestätigt',
+    badgeMassing: 'Architektur bestätigt',
     badgeWireframe: 'Wireframe · Fotos ausstehend',
     compass: { n: 'N', s: 'S', e: 'O', w: 'W' },
     hotspots: {
       pool: {
-        label: 'Infinity-Pool & Terrasse',
-        title: 'Infinity-Pool & Travertin-Sonnenterrasse',
+        label: 'Pool, Stufen & 30°-Böschung',
+        title: 'Naturstein-Pool, Römische Stufen & 30°-Hang',
         status: 'verified',
-        body: 'Auskragende Kalksteinterrasse mit nach Süden ausgerichtetem Infinity-Pool, Überlaufkante, römischer Treppe und Sonnenliegen mit Blick auf Seen und Voralpen.',
-        meta: 'Massivmodell · Bestätigt durch Pool- & Terrassenfotos',
+        body: 'Rechteckiger türkisfarbener Pool mit Natursteinrand, geschwungener weißer Einstiegstreppe vorn links, aufgerollter blauer Plane und 4 dunklen Liegen unter der 30°-Grasböschung.',
+        meta: 'Massivmodell · Durch Außenfoto bestätigt',
       },
       facade: {
-        label: 'Lombardische Fassade',
-        title: 'Lombardische Südfassade & Panoramabalkon',
+        label: 'L-Dach, Kamin & Gaube',
+        title: 'L-förmiges Ziegeldach, Kamin & Flachgaube',
         status: 'massing',
-        body: 'Warmer Kalkputz, klassisches Terrakotta-Walmdach mit Dachüberstand, Steinkamin für den Winter, schattige Loggia-Türen zum Pool und oberer Panoramabalkon.',
-        meta: 'Massiv-Baukörper · Bestätigt durch Außenmaterial & Hausguide',
+        body: 'Niedrige lombardische Villa mit L-förmigem Mönch-Nonne-Walmdach, dunklen Dachüberständen, hellem Putzkamin in der Dachkehle und flacher Lichtband-Gaube.',
+        meta: 'Massivmodell · Durch Außenfoto bestätigt',
       },
       pergola: {
-        label: 'Esstisch-Pergola',
-        title: 'Alfresco-Pergola & Oliventerrasse',
+        label: 'Tiefer Portikus & Treppe',
+        title: 'Tiefer Überdachter Portikus & Seitentreppe',
         status: 'verified',
-        body: 'Schlanke Pergola auf der Ostseite über einer langen Tafel für 16+ Gäste, umrahmt von Olivenbäumen und Trockenstein-Gartenterrassen.',
-        meta: 'Massivmodell · Bestätigt durch Terrassen- & Hausguide',
+        body: 'Tief eingezogene Loggia unter dem Walmdach mit efeubewachsener Säule, Esstisch, überdachter Lounge, dunklem Geländer und seitlicher Treppe hinter der Poolplane.',
+        meta: 'Massivmodell · Durch Außenfoto bestätigt',
       },
       annex: {
-        label: 'Nordflügel & Anbau',
-        title: 'Nordansicht & Gäste-Anbauflügel',
+        label: 'Nordseite & Untergeschoss',
+        title: 'Nordfassade & Untergeschoss am Hang',
         status: 'wireframe',
-        body: 'Noch nicht fotografierte Nordfassade und seitlicher Gästeanbau ehrlich als transparentes CAD-Wireframe mit Kubatur, Dachneigung und Geschosslinien dargestellt.',
+        body: 'Noch nicht fotografierte Nordfassade hinter dem Dachfirst sowie das Gartengeschoss unter Portikus und Poolterrasse, ehrlich als CAD-Wireframe dargestellt.',
         meta: 'Wireframe · Vollständige Außenfotos ausstehend',
       },
       parking: {
-        label: 'Privatparkplatz & Zufahrt',
-        title: 'Zufahrt, Eingangshof & Privatparkplätze',
+        label: 'Linker Flügel & Parkplatz',
+        title: 'Linkes Flügelende & Privatparkplatz',
         status: 'wireframe',
-        body: 'Privater Ankunftshof und Stellplätze auf der nördlichen Eingangsseite, als präzise Architektur-Grundrisslinien bis zur vollständigen Fotodokumentation.',
+        body: 'Nicht fotografiertes linkes Flügelende und nördlicher Zufahrtshof mit Stellplätzen, als gestrichelte Architektur-Grundrisslinien dargestellt.',
         meta: 'Wireframe · Vollständige Außenfotos ausstehend',
       },
     },
   },
 };
 
+// Camera presets: default 'pool' closely echoes the real photo from the 30° grass bank
 const CAMERA_PRESETS = {
-  pool: { yaw: 0.46, pitch: 0.38, zoom: 1.08, target: [0.0, 1.9, 1.4] },
-  garden: { yaw: 1.24, pitch: 0.42, zoom: 1.12, target: [2.4, 2.0, 0.8] },
-  aerial: { yaw: 0.34, pitch: 1.08, zoom: 0.9, target: [-0.4, 1.0, 0.2] },
-  rear: { yaw: 2.66, pitch: 0.44, zoom: 1.02, target: [-1.4, 2.1, -3.2] },
+  pool: { yaw: -0.26, pitch: 0.27, zoom: 1.14, target: [0.6, 2.0, -0.5] },
+  garden: { yaw: 0.58, pitch: 0.34, zoom: 1.24, target: [2.6, 1.8, -1.8] },
+  aerial: { yaw: -0.24, pitch: 1.08, zoom: 0.88, target: [-0.4, 0.8, -2.0] },
+  rear: { yaw: 2.62, pitch: 0.42, zoom: 0.98, target: [-1.4, 1.8, -6.2] },
 };
 
 const HOTSPOT_DEFS = [
   {
     id: 'pool',
-    pos: [-1.4, 0.7, 6.4],
+    pos: [3.2, 0.4, 2.2],
     wireframe: false,
-    focus: { yaw: 0.42, pitch: 0.37, zoom: 1.18, target: [-1.0, 1.4, 4.4] },
+    focus: { yaw: -0.22, pitch: 0.32, zoom: 1.24, target: [2.8, 0.9, 1.6] },
   },
   {
     id: 'facade',
-    pos: [-0.6, 5.2, 2.6],
+    pos: [-1.4, 6.2, -1.4],
     wireframe: false,
-    focus: { yaw: 0.28, pitch: 0.34, zoom: 1.22, target: [-0.4, 3.2, 1.2] },
+    focus: { yaw: -0.34, pitch: 0.26, zoom: 1.26, target: [-1.0, 3.6, -1.2] },
   },
   {
     id: 'pergola',
-    pos: [8.1, 3.3, 1.8],
+    pos: [2.6, 2.5, -2.2],
     wireframe: false,
-    focus: { yaw: 1.15, pitch: 0.4, zoom: 1.2, target: [5.4, 2.0, 1.4] },
+    focus: { yaw: 0.52, pitch: 0.31, zoom: 1.32, target: [2.4, 2.0, -2.2] },
   },
   {
     id: 'annex',
-    pos: [-8.6, 4.2, -3.2],
+    pos: [2.2, -0.8, -6.8],
     wireframe: true,
-    focus: { yaw: -2.42, pitch: 0.44, zoom: 1.12, target: [-4.6, 2.2, -2.6] },
+    focus: { yaw: 2.48, pitch: 0.38, zoom: 1.08, target: [0.8, 1.2, -5.6] },
   },
   {
     id: 'parking',
-    pos: [1.6, 0.8, -8.4],
+    pos: [-4.6, 0.9, -12.6],
     wireframe: true,
-    focus: { yaw: 2.86, pitch: 0.54, zoom: 1.04, target: [-0.5, 1.2, -4.8] },
+    focus: { yaw: 2.86, pitch: 0.52, zoom: 1.0, target: [-3.2, 1.0, -8.8] },
   },
 ];
 
@@ -349,7 +351,7 @@ function shadeRGB(base, factor, warmTint = 0) {
 }
 
 // ============================================================================
-// Architectural Geometry Builder (Hybrid Solid + CAD Wireframe)
+// Photo-Accurate Architectural Geometry Builder (Hybrid Solid + CAD Wireframe)
 // ============================================================================
 function buildVillaScene() {
   const faces = [];
@@ -377,7 +379,7 @@ function buildVillaScene() {
       wireframeVolume: Boolean(opts.wireframeVolume),
       twoSided: Boolean(opts.twoSided),
       stroke: opts.stroke ?? 'rgba(20, 46, 42, 0.22)',
-      strokeWidth: opts.strokeWidth ?? 0.75,
+      strokeWidth: opts.strokeWidth ?? 0.72,
       ao: opts.ao ?? 1.0,
       bias: opts.bias ?? 0,
       tag: opts.tag ?? 'solid',
@@ -393,9 +395,8 @@ function buildVillaScene() {
       dashed: Boolean(opts.dashed),
       dashPattern: opts.dashPattern ?? [6, 4],
       color: opts.color ?? 'rgba(20, 46, 42, 0.72)',
-      width: opts.width ?? 1.15,
+      width: opts.width ?? 1.1,
       bias: opts.bias ?? 0.12,
-      wireOnly: Boolean(opts.wireOnly),
       tag: opts.tag ?? 'wire',
     });
   }
@@ -408,102 +409,36 @@ function buildVillaScene() {
     const cLeft = colors.left ?? colors.side ?? colors.all;
     const cRight = colors.right ?? colors.side ?? colors.all;
     const cBottom = colors.bottom ?? colors.all;
-
     const skip = opts.skip || {};
-    // Top (+y)
+
     if (!skip.top) {
-      addFace(
-        [
-          [x0, y1, z1],
-          [x1, y1, z1],
-          [x1, y1, z0],
-          [x0, y1, z0],
-        ],
-        cTop,
-        opts
-      );
+      addFace([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], cTop, opts);
     }
-    // Bottom (-y)
     if (!skip.bottom) {
-      addFace(
-        [
-          [x0, y0, z0],
-          [x1, y0, z0],
-          [x1, y0, z1],
-          [x0, y0, z1],
-        ],
-        cBottom,
-        opts
-      );
+      addFace([[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], cBottom, opts);
     }
-    // South (+z)
     if (!skip.front) {
-      addFace(
-        [
-          [x0, y0, z1],
-          [x1, y0, z1],
-          [x1, y1, z1],
-          [x0, y1, z1],
-        ],
-        cFront,
-        opts
-      );
+      addFace([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], cFront, opts);
     }
-    // North (-z)
     if (!skip.back) {
-      addFace(
-        [
-          [x1, y0, z0],
-          [x0, y0, z0],
-          [x0, y1, z0],
-          [x1, y1, z0],
-        ],
-        cBack,
-        opts
-      );
+      addFace([[x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0]], cBack, opts);
     }
-    // East (+x)
     if (!skip.right) {
-      addFace(
-        [
-          [x1, y0, z1],
-          [x1, y0, z0],
-          [x1, y1, z0],
-          [x1, y1, z1],
-        ],
-        cRight,
-        opts
-      );
+      addFace([[x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1]], cRight, opts);
     }
-    // West (-x)
     if (!skip.left) {
-      addFace(
-        [
-          [x0, y0, z0],
-          [x0, y0, z1],
-          [x0, y1, z1],
-          [x0, y1, z0],
-        ],
-        cLeft,
-        opts
-      );
+      addFace([[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]], cLeft, opts);
     }
   }
 
-  // Wireframe box (CAD edges + ultra-light translucent volume shell)
+  // Crisp CAD Wireframe box (dashed architectural lines + ultra-light volume shell)
   function addWireBox(x0, y0, z0, x1, y1, z1, opts = {}) {
-    const col = opts.color ?? 'rgba(20, 46, 42, 0.72)';
+    const col = opts.color ?? 'rgba(20, 46, 42, 0.74)';
     const dashed = opts.dashed ?? true;
     const width = opts.width ?? 1.1;
     const corners = [
-      [x0, y0, z0],
-      [x1, y0, z0],
-      [x1, y0, z1],
-      [x0, y0, z1],
-      [x0, y1, z0],
-      [x1, y1, z0],
-      [x1, y1, z1],
-      [x0, y1, z1],
+      [x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1],
+      [x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1],
     ];
     const pairs = [
       [0, 1], [1, 2], [2, 3], [3, 0],
@@ -521,861 +456,783 @@ function buildVillaScene() {
     }
     if (opts.phantomFill !== false) {
       const fillCol = opts.fillColor ?? [20, 46, 42];
-      const faceOpts = {
-        wireframeVolume: true,
-        stroke: 'none',
-        alpha: opts.fillAlpha ?? 0.045,
-        bias: -0.05,
-        tag: 'wire-shell',
-      };
-      addBox(x0, y0, z0, x1, y1, z1, { all: fillCol }, { ...faceOpts, skip: opts.skip || {} });
+      addBox(
+        x0, y0, z0, x1, y1, z1,
+        { all: fillCol },
+        {
+          wireframeVolume: true,
+          stroke: 'none',
+          alpha: opts.fillAlpha ?? 0.04,
+          bias: -0.05,
+          tag: 'wire-shell',
+          skip: opts.skip || {},
+        }
+      );
     }
   }
 
-  // Architectural cypress tree (sculpted multi-tier geometric spire)
-  function addCypress(x, y, z, height = 5.4, radius = 0.72) {
-    // Slim trunk
-    addBox(x - 0.12, y, z - 0.12, x + 0.12, y + height * 0.22, z + 0.12, {
-      all: [94, 72, 54],
-    }, { stroke: 'rgba(20,46,42,0.18)', strokeWidth: 0.5 });
-
-    // 6-sided tapered geometric spire
-    const sides = 6;
-    const baseY = y + height * 0.18;
-    const midY = y + height * 0.58;
-    const topPt = [x, y + height, z];
-    const rBase = radius * 0.85;
-    const rMid = radius;
-
-    const ring0 = [];
-    const ring1 = [];
+  // Faceted organic shrub cluster (for white spirea, lavender wisteria, climbing ivy, deciduous canopy)
+  function addShrubBlob(cx, cy, cz, rx, ry, rz, color, accentColor = null) {
+    const sides = 7;
+    const top = [cx, cy + ry, cz];
+    const bot = [cx, cy - ry * 0.45, cz];
+    const ring = [];
     for (let i = 0; i < sides; i++) {
-      const a = (i / sides) * Math.PI * 2 + 0.3;
-      ring0.push([x + Math.cos(a) * rBase, baseY, z + Math.sin(a) * rBase]);
-      ring1.push([x + Math.cos(a) * rMid, midY, z + Math.sin(a) * rMid]);
+      const a = (i / sides) * Math.PI * 2 + (cx * 0.37 + cz * 0.21);
+      const jitter = 0.84 + 0.26 * Math.abs(Math.sin(i * 2.3 + cx));
+      ring.push([
+        cx + Math.cos(a) * rx * jitter,
+        cy + Math.sin(i * 1.7) * ry * 0.14,
+        cz + Math.sin(a) * rz * jitter,
+      ]);
     }
-    const foliage = [50, 82, 60];
-    const foliageTop = [58, 92, 67];
     for (let i = 0; i < sides; i++) {
       const next = (i + 1) % sides;
-      addFace([ring0[i], ring0[next], ring1[next], ring1[i]], foliage, {
-        stroke: 'rgba(20, 46, 42, 0.18)',
-        strokeWidth: 0.6,
+      const colTop = accentColor && i % 2 === 0 ? accentColor : color;
+      addFace([ring[i], ring[next], top], colTop, {
+        stroke: 'rgba(20, 46, 42, 0.13)',
+        strokeWidth: 0.5,
         tag: 'foliage',
       });
-      addFace([ring1[i], ring1[next], topPt], foliageTop, {
-        stroke: 'rgba(20, 46, 42, 0.16)',
-        strokeWidth: 0.55,
-        tag: 'foliage',
-      });
+      addFace(
+        [ring[next], ring[i], bot],
+        [Math.max(20, color[0] - 24), Math.max(20, color[1] - 22), Math.max(20, color[2] - 20)],
+        { stroke: 'rgba(20, 46, 42, 0.1)', strokeWidth: 0.4, tag: 'foliage' }
+      );
     }
   }
 
-  // Architectural olive tree (sculpted low-poly silver-green canopy)
-  function addOliveTree(x, y, z, scale = 1.0) {
-    const trunkH = 1.65 * scale;
+  // Tall Mediterranean Pine Tree (authentic tall trunks + irregular layered umbrella/pine crowns)
+  function addMedPine(x, y, z, height = 8.4, scale = 1.0) {
+    const trunkTopY = y + height * 0.64;
     addBox(
-      x - 0.16 * scale,
-      y,
-      z - 0.16 * scale,
-      x + 0.16 * scale,
-      y + trunkH,
-      z + 0.16 * scale,
-      { all: [108, 92, 74] },
-      { stroke: 'rgba(20,46,42,0.2)', strokeWidth: 0.6 }
+      x - 0.18 * scale, y, z - 0.18 * scale,
+      x + 0.18 * scale, trunkTopY, z + 0.18 * scale,
+      { all: [108, 86, 66] },
+      { stroke: 'rgba(20, 46, 42, 0.22)', strokeWidth: 0.55 }
     );
-
-    const clusters = [
-      { ox: 0, oy: trunkH + 0.75 * scale, oz: 0, rx: 1.5 * scale, ry: 0.9 * scale, rz: 1.35 * scale, col: [112, 134, 96] },
-      { ox: 0.75 * scale, oy: trunkH + 0.55 * scale, oz: 0.45 * scale, rx: 0.95 * scale, ry: 0.68 * scale, rz: 0.95 * scale, col: [126, 146, 108] },
-      { ox: -0.7 * scale, oy: trunkH + 0.6 * scale, oz: -0.35 * scale, rx: 0.95 * scale, ry: 0.66 * scale, rz: 0.9 * scale, col: [102, 124, 88] },
-    ];
-    for (const c of clusters) {
-      const sides = 6;
-      const top = [x + c.ox, y + c.oy + c.ry, z + c.oz];
-      const bot = [x + c.ox, y + c.oy - c.ry * 0.55, z + c.oz];
-      const ring = [];
-      for (let i = 0; i < sides; i++) {
-        const a = (i / sides) * Math.PI * 2 + 0.25;
-        ring.push([
-          x + c.ox + Math.cos(a) * c.rx,
-          y + c.oy,
-          z + c.oz + Math.sin(a) * c.rz,
-        ]);
-      }
-      for (let i = 0; i < sides; i++) {
-        const next = (i + 1) % sides;
-        addFace([ring[i], ring[next], top], c.col, {
-          stroke: 'rgba(20, 46, 42, 0.14)',
-          strokeWidth: 0.55,
-          tag: 'foliage',
-        });
-        addFace([ring[next], ring[i], bot], [c.col[0] - 14, c.col[1] - 14, c.col[2] - 12], {
-          stroke: 'rgba(20, 46, 42, 0.12)',
-          strokeWidth: 0.45,
-          tag: 'foliage',
-        });
-      }
-    }
+    const pineDark = [62, 92, 54];
+    const pineMid = [78, 110, 66];
+    const pineLight = [92, 124, 74];
+    addShrubBlob(x, trunkTopY + 1.5 * scale, z, 2.2 * scale, 1.3 * scale, 2.0 * scale, pineMid, pineLight);
+    addShrubBlob(x - 1.0 * scale, trunkTopY + 0.6 * scale, z + 0.6 * scale, 1.5 * scale, 0.9 * scale, 1.4 * scale, pineDark, pineMid);
+    addShrubBlob(x + 1.1 * scale, trunkTopY + 0.9 * scale, z - 0.5 * scale, 1.6 * scale, 0.95 * scale, 1.5 * scale, pineMid, pineLight);
+    addShrubBlob(x + 0.2 * scale, trunkTopY + 2.4 * scale, z + 0.1 * scale, 1.4 * scale, 0.85 * scale, 1.3 * scale, pineLight);
   }
 
-  // Minimalist sun lounger on pool terrace
-  function addLounger(x, y, z, angleY = 0) {
+  // Dark charcoal-slate sun lounger (matching the 4 dark loungers in the photo)
+  function addDarkLounger(x, y, z, angleY = 0.08) {
     const cos = Math.cos(angleY);
     const sin = Math.sin(angleY);
-    const rot = (lx, ly, lz) => [
-      x + lx * cos - lz * sin,
-      y + ly,
-      z + lx * sin + lz * cos,
-    ];
-    const w = 0.42;
-    // Teak base frame
-    const p = [
-      rot(-w, 0.24, -0.92),
-      rot(w, 0.24, -0.92),
-      rot(w, 0.24, 0.92),
-      rot(-w, 0.24, 0.92),
-    ];
-    addFace([p[3], p[2], p[1], p[0]], [242, 236, 222], {
-      stroke: 'rgba(20,46,42,0.28)',
+    const rot = (lx, ly, lz) => [x + lx * cos - lz * sin, y + ly, z + lx * sin + lz * cos];
+    const w = 0.38;
+    const charcoal = [58, 64, 68];
+    const charcoalTop = [72, 79, 84];
+    // Flat lower deck
+    const flat = [rot(-w, 0.24, -0.92), rot(w, 0.24, -0.92), rot(w, 0.24, 0.42), rot(-w, 0.24, 0.42)];
+    addFace([flat[3], flat[2], flat[1], flat[0]], charcoalTop, {
+      stroke: 'rgba(20, 32, 34, 0.55)',
       strokeWidth: 0.7,
       twoSided: true,
     });
-    // Reclined backrest
-    const back = [
-      rot(-w, 0.25, -0.35),
-      rot(w, 0.25, -0.35),
-      rot(w, 0.68, -0.94),
-      rot(-w, 0.68, -0.94),
-    ];
-    addFace([back[0], back[1], back[2], back[3]], [246, 241, 229], {
-      stroke: 'rgba(20,46,42,0.28)',
+    // Reclined backrest angled away from the pool (up toward the 30° bank)
+    const back = [rot(-w, 0.24, 0.42), rot(w, 0.24, 0.42), rot(w, 0.66, 1.0), rot(-w, 0.66, 1.0)];
+    addFace([back[3], back[2], back[1], back[0]], charcoal, {
+      stroke: 'rgba(20, 32, 34, 0.55)',
       strokeWidth: 0.7,
       twoSided: true,
     });
-    // Terracotta / lake-stripe towel accent across foot
-    const towel = [
-      rot(-w + 0.04, 0.26, 0.28),
-      rot(w - 0.04, 0.26, 0.28),
-      rot(w - 0.04, 0.26, 0.76),
-      rot(-w + 0.04, 0.26, 0.76),
-    ];
-    addFace([towel[3], towel[2], towel[1], towel[0]], [176, 86, 62], {
-      stroke: 'rgba(20,46,42,0.18)',
-      strokeWidth: 0.5,
-      bias: 0.08,
-      twoSided: true,
-    });
-    // Subtle dark legs
-    const legPts = [
-      [rot(-w + 0.05, 0, -0.78), rot(-w + 0.05, 0.24, -0.78)],
-      [rot(w - 0.05, 0, -0.78), rot(w - 0.05, 0.24, -0.78)],
-      [rot(-w + 0.05, 0, 0.78), rot(-w + 0.05, 0.24, 0.78)],
-      [rot(w - 0.05, 0, 0.78), rot(w - 0.05, 0.24, 0.78)],
-    ];
-    for (const [a, b] of legPts) {
-      addEdge(a, b, { color: 'rgba(72, 54, 40, 0.75)', width: 1.1 });
+    // Slim dark legs
+    for (const [lx, lz] of [[-w + 0.04, -0.82], [w - 0.04, -0.82], [-w + 0.04, 0.42], [w - 0.04, 0.42]]) {
+      addEdge(rot(lx, 0, lz), rot(lx, 0.24, lz), { color: 'rgba(26, 32, 34, 0.82)', width: 1.0 });
     }
   }
 
   // ==========================================================================
-  // 1. STEPPED HILLSIDE SLOPE & ARCHITECTURAL BASEPLATE (SOLID VERIFIED)
+  // 1. STEPPED HILLSIDE TOPOGRAPHY & 30° GRASSY BANK ABOVE LOUNGERS (SOLID)
   // ==========================================================================
-  const grassUpper = [132, 152, 108];
-  const grassMid = [118, 140, 96];
-  const grassLow = [104, 127, 84];
+  const lawnGreen = [118, 144, 86];
+  const bankGreen = [104, 132, 74];
+  const valleyGreen = [92, 120, 68];
   const plinthEdge = [212, 203, 184];
 
-  // Upper hillside plateau (villa & garden level, y = 0)
-  addBox(-15.5, -0.45, -12.5, 15.5, 0.0, 9.2, {
-    top: grassUpper,
+  // Flat green lawn & pool terrace datum (y = 0, x: -11.5..10.2, z: -5.6..6.2)
+  addBox(-11.5, -0.45, -5.6, 10.2, 0.0, 6.2, {
+    top: lawnGreen,
     side: plinthEdge,
-    bottom: [190, 180, 162],
-  }, { stroke: 'rgba(20, 46, 42, 0.16)', strokeWidth: 0.7, tag: 'terrain' });
+    bottom: [188, 178, 160],
+  }, { stroke: 'rgba(20, 46, 42, 0.16)', strokeWidth: 0.68, tag: 'terrain' });
 
-  // Stepped mid hillside terrace sloping toward South valley (+z: 9.2 -> 13.6)
+  // ~30° Grassy Hillside Incline rising ~1.7m above the row of 4 dark sun loungers (z: 6.2 -> 9.2)
+  const bankTopY = 1.72;
   addFace(
     [
-      [-15.5, -2.55, 9.2],
-      [15.5, -2.55, 9.2],
-      [15.5, -3.15, 13.6],
-      [-15.5, -3.15, 13.6],
+      [-11.5, 0.0, 6.2],
+      [10.2, 0.0, 6.2],
+      [10.2, bankTopY, 9.2],
+      [-11.5, bankTopY, 9.2],
     ],
-    grassMid,
-    { stroke: 'rgba(20, 46, 42, 0.15)', strokeWidth: 0.7, tag: 'terrain' }
+    bankGreen,
+    { stroke: 'rgba(20, 46, 42, 0.18)', strokeWidth: 0.7, tag: 'terrain' }
   );
-  // Lower valley drop-off slope (+z: 13.6 -> 17.6)
+  // Top narrow viewing shelf behind the 30° bank (z: 9.2 -> 10.4)
   addFace(
     [
-      [-15.5, -3.15, 13.6],
-      [15.5, -3.15, 13.6],
-      [15.5, -4.55, 17.6],
-      [-15.5, -4.55, 17.6],
+      [-11.5, bankTopY, 9.2],
+      [10.2, bankTopY, 9.2],
+      [10.2, bankTopY + 0.12, 10.4],
+      [-11.5, bankTopY + 0.12, 10.4],
     ],
-    grassLow,
-    { stroke: 'rgba(20, 46, 42, 0.15)', strokeWidth: 0.7, tag: 'terrain' }
+    [98, 124, 70],
+    { stroke: 'rgba(20, 46, 42, 0.16)', strokeWidth: 0.65, tag: 'terrain' }
   );
-  // South front maquette plinth edge
+  // Maquette cut-away sides for the 30° bank
   addFace(
     [
-      [-15.5, -5.0, 17.6],
-      [15.5, -5.0, 17.6],
-      [15.5, -4.55, 17.6],
-      [-15.5, -4.55, 17.6],
-    ],
-    plinthEdge,
-    { stroke: 'rgba(20, 46, 42, 0.22)', tag: 'terrain' }
-  );
-  // East cut-away hillside profile
-  addFace(
-    [
-      [15.5, -5.0, 17.6],
-      [15.5, -5.0, 9.2],
-      [15.5, -2.55, 9.2],
-      [15.5, -3.15, 13.6],
-      [15.5, -4.55, 17.6],
+      [10.2, -0.45, 6.2],
+      [10.2, -0.45, 10.4],
+      [10.2, bankTopY + 0.12, 10.4],
+      [10.2, bankTopY, 9.2],
+      [10.2, 0.0, 6.2],
     ],
     plinthEdge,
     { stroke: 'rgba(20, 46, 42, 0.2)', tag: 'terrain' }
   );
-  // West cut-away hillside profile
   addFace(
     [
-      [-15.5, -5.0, 9.2],
-      [-15.5, -5.0, 17.6],
-      [-15.5, -4.55, 17.6],
-      [-15.5, -3.15, 13.6],
-      [-15.5, -2.55, 9.2],
+      [-11.5, -0.45, 10.4],
+      [-11.5, -0.45, 6.2],
+      [-11.5, 0.0, 6.2],
+      [-11.5, bankTopY, 9.2],
+      [-11.5, bankTopY + 0.12, 10.4],
     ],
     plinthEdge,
     { stroke: 'rgba(20, 46, 42, 0.2)', tag: 'terrain' }
   );
-  // Sloped upper embankment on West & East outside the retaining wall
   addFace(
     [
-      [-15.5, -2.55, 9.2],
-      [-8.4, -2.55, 9.2],
-      [-8.4, 0.0, 9.2],
-      [-15.5, -0.45, 9.2],
+      [-11.5, -0.45, 10.4],
+      [10.2, -0.45, 10.4],
+      [10.2, bankTopY + 0.12, 10.4],
+      [-11.5, bankTopY + 0.12, 10.4],
     ],
-    [116, 136, 94],
-    { stroke: 'rgba(20,46,42,0.14)', tag: 'terrain' }
-  );
-  addFace(
-    [
-      [7.4, -2.55, 9.2],
-      [15.5, -2.55, 9.2],
-      [15.5, -0.45, 9.2],
-      [7.4, 0.0, 9.2],
-    ],
-    [116, 136, 94],
-    { stroke: 'rgba(20,46,42,0.14)', tag: 'terrain' }
+    plinthEdge,
+    { stroke: 'rgba(20, 46, 42, 0.2)', tag: 'terrain' }
   );
 
-  // Subtle topographic contour lines across the lower slope
-  for (const [zLine, yLine] of [
-    [11.4, -2.84],
-    [13.6, -3.14],
-    [15.6, -3.84],
-  ]) {
-    addEdge([-15.3, yLine, zLine], [15.3, yLine, zLine], {
-      color: 'rgba(20, 46, 42, 0.16)',
-      width: 0.75,
-      dashed: true,
-      dashPattern: [4, 5],
+  // Low rustic cobble/stone edging along the base of the 30° grass bank (z ≈ 6.0..6.35)
+  const cobbleLight = [182, 178, 168];
+  const cobbleDark = [148, 144, 134];
+  for (let cx = -3.8; cx <= 9.2; cx += 0.92) {
+    const sw = 0.38 + 0.12 * Math.abs(Math.sin(cx * 2.1));
+    const sh = 0.22 + 0.08 * Math.abs(Math.cos(cx * 1.7));
+    addBox(
+      cx - sw, 0.0, 5.95,
+      cx + sw, sh, 6.38,
+      { top: cobbleLight, side: cobbleDark },
+      { stroke: 'rgba(20, 46, 42, 0.34)', strokeWidth: 0.6 }
+    );
+  }
+
+  // Steep hillside drop-off beyond the pool toward the Brianza valley (+x: 10.2 -> 15.8)
+  addFace(
+    [
+      [10.2, 0.0, 6.2],
+      [15.8, -3.6, 6.2],
+      [15.8, -4.4, -7.8],
+      [10.2, -1.8, -7.8],
+    ],
+    valleyGreen,
+    { stroke: 'rgba(20, 46, 42, 0.16)', strokeWidth: 0.65, tag: 'terrain' }
+  );
+  // Retaining drop wall under far-right pool edge
+  addFace(
+    [
+      [10.2, -1.8, -5.6],
+      [10.2, -0.45, 6.2],
+      [10.2, 0.0, 6.2],
+      [10.2, 0.0, -5.6],
+    ],
+    [172, 164, 148],
+    { stroke: 'rgba(20, 46, 42, 0.22)', tag: 'stone' }
+  );
+
+  // ==========================================================================
+  // 2. RECTANGULAR TURQUOISE POOL, FLAGSTONE COPING, ROMAN STEPS & BLUE COVER
+  // ==========================================================================
+  const flagstone = [178, 172, 158];
+  const flagstoneTop = [194, 188, 172];
+  // Pool basin footprint: x: 0.6..9.3, z: -1.4..3.0
+  // Irregular flagstone stone coping around all 4 edges
+  addBox(0.0, 0.0, 2.95, 9.85, 0.12, 3.62, { top: flagstoneTop, side: flagstone }, { stroke: 'rgba(20,46,42,0.28)', strokeWidth: 0.65 });
+  addBox(0.0, 0.0, -2.02, 9.85, 0.12, -1.38, { top: flagstoneTop, side: flagstone }, { stroke: 'rgba(20,46,42,0.28)', strokeWidth: 0.65 });
+  addBox(0.0, 0.0, -1.38, 0.62, 0.12, 2.95, { top: flagstoneTop, side: flagstone }, { stroke: 'rgba(20,46,42,0.28)', strokeWidth: 0.65 });
+  addBox(9.25, 0.0, -1.38, 9.85, 0.12, 2.95, { top: flagstoneTop, side: flagstone }, { stroke: 'rgba(20,46,42,0.28)', strokeWidth: 0.65 });
+
+  // Flagstone joint lines along foreground coping
+  for (let fx = 0.8; fx < 9.4; fx += 0.95) {
+    addEdge([fx, 0.13, 2.96], [fx + 0.14, 0.13, 3.6], { color: 'rgba(20, 46, 42, 0.26)', width: 0.6 });
+  }
+
+  // Bright turquoise-aqua pool water surface (animated shimmer in renderer)
+  const waterY = 0.05;
+  waterPanels.push({
+    pts: [
+      [0.62, waterY, 2.95],
+      [9.25, waterY, 2.95],
+      [9.25, waterY, -1.38],
+      [0.62, waterY, -1.38],
+    ],
+    bounds: { x0: 0.62, x1: 9.25, z0: -1.38, z1: 2.95, y: waterY },
+  });
+
+  // Curved white Roman steps in the near-left corner of the pool (x=0.62, z=2.95)
+  const stepRadii = [1.85, 1.38, 0.92];
+  const stepColors = [
+    [136, 212, 216],
+    [176, 228, 230],
+    [224, 244, 245],
+  ];
+  for (let s = 0; s < stepRadii.length; s++) {
+    const r = stepRadii[s];
+    const pts = [[0.64, waterY + 0.01 + s * 0.008, 2.93]];
+    const segs = 6;
+    for (let k = 0; k <= segs; k++) {
+      const a = (k / segs) * (Math.PI * 0.5);
+      pts.push([
+        0.64 + Math.cos(a) * r,
+        waterY + 0.01 + s * 0.008,
+        2.93 - Math.sin(a) * r,
+      ]);
+    }
+    addFace(pts, stepColors[s], {
+      stroke: 'rgba(255, 255, 255, 0.52)',
+      strokeWidth: 0.75,
+      bias: 0.06 + s * 0.02,
+      tag: 'water',
+    });
+  }
+
+  // Rolled bright-blue pool tarpaulin / cover along back-left pool edge (x: 0.25..4.95, z: -1.78)
+  const coverBlue = [42, 134, 206];
+  const coverBlueLight = [72, 164, 228];
+  const coverBlueDark = [26, 98, 164];
+  const coverR = 0.28;
+  const coverCy = 0.38;
+  const coverCz = -1.78;
+  const coverSegs = 8;
+  const cX0 = 0.3;
+  const cX1 = 4.95;
+  for (let i = 0; i < coverSegs; i++) {
+    const a0 = (i / coverSegs) * Math.PI * 2;
+    const a1 = ((i + 1) / coverSegs) * Math.PI * 2;
+    const y0 = coverCy + Math.sin(a0) * coverR;
+    const z0 = coverCz + Math.cos(a0) * coverR;
+    const y1 = coverCy + Math.sin(a1) * coverR;
+    const z1 = coverCz + Math.cos(a1) * coverR;
+    const col = Math.sin((a0 + a1) * 0.5) > 0.2 ? coverBlueLight : Math.sin((a0 + a1) * 0.5) < -0.2 ? coverBlueDark : coverBlue;
+    addFace([[cX0, y0, z0], [cX1, y0, z0], [cX1, y1, z1], [cX0, y1, z1]], col, {
+      stroke: 'rgba(20, 46, 42, 0.22)',
+      strokeWidth: 0.5,
+      bias: 0.08,
+    });
+  }
+  // End caps of rolled blue tarpaulin
+  const cap0 = [];
+  const cap1 = [];
+  for (let i = 0; i < coverSegs; i++) {
+    const a = (i / coverSegs) * Math.PI * 2;
+    cap0.push([cX0, coverCy + Math.sin(a) * coverR, coverCz + Math.cos(a) * coverR]);
+    cap1.push([cX1, coverCy + Math.sin(a) * coverR, coverCz + Math.cos(a) * coverR]);
+  }
+  addFace(cap0.slice().reverse(), coverBlueDark, { stroke: 'rgba(20,46,42,0.35)', strokeWidth: 0.6 });
+  addFace(cap1, coverBlueDark, { stroke: 'rgba(20,46,42,0.35)', strokeWidth: 0.6 });
+
+  // 4 Dark Sun Loungers + dark low side table on the flat lawn below the 30° bank
+  addBox(-0.65, 0.0, 4.45, 0.1, 0.34, 5.15, {
+    top: [58, 64, 68],
+    side: [44, 50, 54],
+  }, { stroke: 'rgba(20, 32, 34, 0.5)', strokeWidth: 0.65 });
+  addDarkLounger(1.25, 0.0, 4.65, -0.14);
+  addDarkLounger(3.15, 0.0, 4.82, -0.14);
+  addDarkLounger(4.65, 0.0, 4.92, -0.14);
+  addDarkLounger(6.15, 0.0, 5.02, -0.14);
+
+  // ==========================================================================
+  // 3. LATERAL DESCENDING STAIRS BEHIND THE POOL TARPAULIN (SOLID VERIFIED)
+  //    Runs laterally along +x behind the blue cover & portico balustrade
+  // ==========================================================================
+  const stairStone = [166, 158, 144];
+  const stairTread = [188, 180, 166];
+  const railTimber = [62, 46, 36];
+
+  // Dark horizontal timber-slatted stair/portico retaining balustrade facing the pool
+  addBox(0.2, 0.0, -2.42, 4.95, 1.05, -2.26, {
+    top: railTimber,
+    front: [76, 58, 44],
+    back: [58, 44, 34],
+    side: railTimber,
+  }, { stroke: 'rgba(20, 46, 42, 0.45)', strokeWidth: 0.75 });
+  // Horizontal timber slat lines on the balustrade face
+  for (let sy = 0.25; sy <= 0.9; sy += 0.22) {
+    addEdge([0.24, sy, -2.24], [4.92, sy, -2.24], { color: 'rgba(30, 22, 16, 0.55)', width: 0.75 });
+  }
+
+  // Descending lateral steps behind the pool cover (stepping down from x=0.6 to x=6.2 along z=-3.25..-2.42)
+  const lateralSteps = 9;
+  for (let s = 0; s < lateralSteps; s++) {
+    const sx0 = 0.55 + s * 0.62;
+    const sx1 = sx0 + 0.66;
+    const stepTopY = 0.72 - s * 0.22;
+    addBox(sx0, stepTopY - 0.26, -3.32, sx1, stepTopY, -2.42, {
+      top: stairTread,
+      front: stairStone,
+      right: stairStone,
+      left: stairStone,
+      back: stairStone,
+    }, { stroke: 'rgba(20, 46, 42, 0.34)', strokeWidth: 0.65 });
+  }
+  // Sloping handrail alongside the lateral stairs
+  addEdge([0.55, 1.52, -2.42], [6.15, -0.35, -2.42], { color: 'rgba(42, 32, 24, 0.85)', width: 1.5 });
+  addEdge([0.55, 1.52, -3.3], [6.15, -0.35, -3.3], { color: 'rgba(42, 32, 24, 0.72)', width: 1.25 });
+
+  // ==========================================================================
+  // 4. LOW-SLUNG LOMBARD VILLA — DEEP COVERED PORTICO & LEFT WING (SOLID)
+  // ==========================================================================
+  const stucco = [236, 229, 214];
+  const stuccoShade = [212, 204, 188];
+  const stuccoInner = [184, 176, 162];
+  const ceilingSoffit = [156, 148, 134];
+  const floorTerrace = [186, 178, 162];
+  const darkFrame = [40, 44, 42];
+  const glassDark = [34, 48, 52];
+  const roofTerra = [166, 92, 64];
+  const roofTerraSide = [148, 79, 54];
+  const roofTerraLit = [180, 104, 74];
+  const fasciaBrown = [74, 54, 40];
+
+  const mainFloorY = 0.74;
+  const eaveY = 3.55;
+
+  // 4A. Left Wing (extending forward-left: x: -8.6..-1.7, z: -5.4..1.1)
+  addBox(-8.6, 0.0, -5.4, -1.7, eaveY, 1.1, {
+    top: stuccoShade,
+    front: stucco,
+    right: stuccoInner,
+    left: stuccoShade,
+    back: stuccoShade,
+  }, { skip: { back: true, left: true, top: true }, stroke: 'rgba(20, 46, 42, 0.24)', strokeWidth: 0.8, tag: 'stucco' });
+
+  // Left wing dark shuttered window & recessed dark doorway on front wall (z = 1.1)
+  addFace(
+    [[-7.2, 1.45, 1.13], [-5.3, 1.45, 1.13], [-5.3, 2.95, 1.13], [-7.2, 2.95, 1.13]],
+    glassDark,
+    { stroke: 'rgba(20, 46, 42, 0.65)', strokeWidth: 0.9, bias: 0.08, tag: 'glass' }
+  );
+  addFace(
+    [[-4.75, 0.74, 1.13], [-3.45, 0.74, 1.13], [-3.45, 2.95, 1.13], [-4.75, 2.95, 1.13]],
+    darkFrame,
+    { stroke: 'rgba(20, 46, 42, 0.65)', strokeWidth: 0.9, bias: 0.08 }
+  );
+
+  // 4B. Deep Covered Portico / Loggia (x: -1.7..6.4, z: -5.4..0.25)
+  // Elevated portico floor terrace slab (y = 0.52..0.74)
+  addBox(-1.75, 0.52, -5.4, 6.45, mainFloorY, 0.25, {
+    top: floorTerrace,
+    front: [172, 164, 148],
+    right: [164, 156, 140],
+    left: [164, 156, 140],
+  }, { skip: { back: true }, stroke: 'rgba(20, 46, 42, 0.28)', strokeWidth: 0.75 });
+
+  // Deep shaded portico ceiling soffit (visible looking inside the portico!)
+  addFace(
+    [[-1.7, eaveY - 0.04, -5.3], [6.4, eaveY - 0.04, -5.3], [6.4, eaveY - 0.04, 0.25], [-1.7, eaveY - 0.04, 0.25]],
+    ceilingSoffit,
+    { twoSided: true, stroke: 'rgba(20, 46, 42, 0.2)', strokeWidth: 0.5, ao: 0.78 }
+  );
+
+  // Recessed cream-stucco back wall inside the deep portico (z = -5.3)
+  addFace(
+    [[-1.7, mainFloorY, -5.3], [6.2, mainFloorY, -5.3], [6.2, eaveY, -5.3], [-1.7, eaveY, -5.3]],
+    stuccoInner,
+    { stroke: 'rgba(20, 46, 42, 0.28)', strokeWidth: 0.75, ao: 0.78, tag: 'stucco' }
+  );
+  // Dark-framed glass doors & wide panoramic window on the recessed portico back wall
+  // Left French glass door opening into dining area
+  addFace(
+    [[-0.85, mainFloorY, -5.26], [0.95, mainFloorY, -5.26], [0.95, 3.05, -5.26], [-0.85, 3.05, -5.26]],
+    glassDark,
+    { stroke: 'rgba(20, 32, 34, 0.7)', strokeWidth: 0.95, bias: 0.08, tag: 'glass' }
+  );
+  // Wide dark-framed window above the lounge area
+  addFace(
+    [[1.65, 1.52, -5.26], [3.85, 1.52, -5.26], [3.85, 3.02, -5.26], [1.65, 3.02, -5.26]],
+    glassDark,
+    { stroke: 'rgba(20, 32, 34, 0.7)', strokeWidth: 0.95, bias: 0.08, tag: 'glass' }
+  );
+  // Side glass door on far-right inner return
+  addFace(
+    [[4.35, mainFloorY, -5.26], [5.55, mainFloorY, -5.26], [5.55, 3.02, -5.26], [4.35, 3.02, -5.26]],
+    glassDark,
+    { stroke: 'rgba(20, 32, 34, 0.7)', strokeWidth: 0.95, bias: 0.08, tag: 'glass' }
+  );
+
+  // Square Stucco Portico Columns supporting the extended hipped roof
+  const colPositions = [
+    [-0.95, -0.05], // Front-left main column (ivy-wrapped in photo!)
+    [6.15, -1.65],  // Far-right pool-side corner column
+    [6.15, -5.15],  // Far-right back corner column
+    [3.1, -5.15],   // Mid-back structural pier
+  ];
+  for (const [cx, cz] of colPositions) {
+    addBox(cx - 0.24, mainFloorY, cz - 0.24, cx + 0.24, eaveY, cz + 0.24, {
+      all: stucco,
+      left: stuccoShade,
+      back: stuccoShade,
+    }, { stroke: 'rgba(20, 46, 42, 0.34)', strokeWidth: 0.75, tag: 'stucco' });
+  }
+
+  // Dark Timber / Iron Portico Balustrade along the far-right & valley edge
+  const balY = mainFloorY + 0.92;
+  const balCol = 'rgba(34, 30, 26, 0.88)';
+  // East valley edge balustrade (x = 6.32, z: -5.2..-1.65)
+  addEdge([6.32, balY, -5.2], [6.32, balY, -1.65], { color: balCol, width: 1.5 });
+  addEdge([6.32, mainFloorY + 0.14, -5.2], [6.32, mainFloorY + 0.14, -1.65], { color: balCol, width: 1.0 });
+  for (let bz = -5.0; bz <= -1.8; bz += 0.45) {
+    addEdge([6.32, mainFloorY, bz], [6.32, balY, bz], { color: 'rgba(34, 30, 26, 0.65)', width: 0.8 });
+  }
+  // Pool-side portico balustrade (z = -1.72, x: 4.5..6.32)
+  addEdge([4.5, balY, -1.72], [6.32, balY, -1.72], { color: balCol, width: 1.5 });
+  for (let bx = 4.65; bx <= 6.2; bx += 0.42) {
+    addEdge([bx, mainFloorY, -1.72], [bx, balY, -1.72], { color: 'rgba(34, 30, 26, 0.65)', width: 0.8 });
+  }
+
+  // Inside the Deep Portico: Outdoor Dining Table & Chairs (left/front side)
+  addBox(-0.15, mainFloorY + 0.72, -1.85, 1.95, mainFloorY + 0.82, -0.55, {
+    top: [232, 226, 212],
+    side: [142, 128, 112],
+  }, { stroke: 'rgba(20, 46, 42, 0.35)', strokeWidth: 0.65 });
+  for (const [lx, lz] of [[0.0, -1.7], [1.8, -1.7], [0.0, -0.7], [1.8, -0.7]]) {
+    addEdge([lx, mainFloorY, lz], [lx, mainFloorY + 0.74, lz], { color: 'rgba(46, 42, 38, 0.8)', width: 1.1 });
+  }
+  // Dining chairs around table
+  for (const [cx, cz] of [[0.3, -0.25], [1.25, -0.25], [0.3, -2.15], [1.25, -2.15], [-0.45, -1.2]]) {
+    addBox(cx - 0.22, mainFloorY + 0.42, cz - 0.22, cx + 0.22, mainFloorY + 0.48, cz + 0.22, {
+      all: [198, 214, 212],
+    }, { stroke: 'rgba(20, 46, 42, 0.38)', strokeWidth: 0.55 });
+  }
+
+  // Inside the Deep Portico: Covered Lounge Sofa Seating Area (right/far side)
+  const sofaCol = [48, 52, 54];
+  const sofaCushion = [72, 78, 80];
+  // L-shaped outdoor sofa along the back/right corner
+  addBox(2.65, mainFloorY, -4.75, 5.45, mainFloorY + 0.58, -3.85, {
+    top: sofaCushion,
+    side: sofaCol,
+  }, { stroke: 'rgba(20, 32, 34, 0.5)', strokeWidth: 0.65 });
+  addBox(4.65, mainFloorY, -3.85, 5.45, mainFloorY + 0.58, -2.25, {
+    top: sofaCushion,
+    side: sofaCol,
+  }, { stroke: 'rgba(20, 32, 34, 0.5)', strokeWidth: 0.65 });
+  // Low lounge coffee table
+  addBox(3.15, mainFloorY, -3.35, 4.2, mainFloorY + 0.34, -2.55, {
+    top: [94, 82, 70],
+    side: [62, 54, 46],
+  }, { stroke: 'rgba(20, 32, 34, 0.45)', strokeWidth: 0.6 });
+
+  // ==========================================================================
+  // 5. TRUE L-SHAPED HIPPED TERRACOTTA ROOF, FASCIA, CHIMNEY & DORMER (SOLID)
+  // ==========================================================================
+  // Dark brown overhanging fascia/eaves band wrapping the L-shaped roofline
+  const fBot = eaveY - 0.06;
+  const fTop = eaveY + 0.22;
+  // Left wing front fascia (x: -9.1..-1.2, z: 1.72)
+  addBox(-9.1, fBot, 1.48, -1.2, fTop, 1.78, { all: fasciaBrown }, { stroke: 'rgba(20,46,42,0.45)', strokeWidth: 0.65 });
+  // Portico main front fascia (x: -1.4..6.95, z: 0.58 -> -1.95 step)
+  addBox(-1.45, fBot, 0.36, 1.55, fTop, 0.66, { all: fasciaBrown }, { stroke: 'rgba(20,46,42,0.45)', strokeWidth: 0.65 });
+  addBox(1.35, fBot, -2.1, 6.95, fTop, -1.8, { all: fasciaBrown }, { stroke: 'rgba(20,46,42,0.45)', strokeWidth: 0.65 });
+  // Portico connecting fascia return & east fascia
+  addBox(1.28, fBot, -2.05, 1.56, fTop, 0.62, { all: fasciaBrown }, { stroke: 'rgba(20,46,42,0.45)', strokeWidth: 0.65 });
+  addBox(6.65, fBot, -5.85, 6.95, fTop, -1.8, { all: fasciaBrown }, { stroke: 'rgba(20,46,42,0.45)', strokeWidth: 0.65 });
+
+  // 5A. Left Wing Pitched Terracotta Barrel-Tile Roof (rising from z=1.78 to ridge z=-2.15)
+  const lwRidgeY = 6.25;
+  addFace(
+    [
+      [-9.1, fTop, 1.78],
+      [-1.25, fTop, 1.78],
+      [-1.85, lwRidgeY, -2.15],
+      [-9.1, lwRidgeY, -2.15],
+    ],
+    roofTerraLit,
+    { stroke: 'rgba(42, 26, 18, 0.42)', strokeWidth: 0.9, tag: 'terracotta' }
+  );
+  // Barrel-tile rib texture lines on left wing roof
+  for (let rx = -8.5; rx <= -1.9; rx += 0.68) {
+    const f = (rx - -9.1) / (-1.25 - -9.1);
+    const tx = -9.1 + f * (-1.85 - -9.1);
+    addEdge([rx, fTop + 0.03, 1.75], [tx, lwRidgeY + 0.03, -2.12], {
+      color: 'rgba(84, 42, 26, 0.34)',
+      width: 0.7,
       bias: 0.08,
     });
   }
 
-  // ==========================================================================
-  // 2. DRY-STONE / LIMESTONE RETAINING WALL & GARDEN STEPS (SOLID VERIFIED)
-  // ==========================================================================
-  const stoneWall = [194, 184, 165];
-  const stoneDark = [168, 157, 139];
-  const travertine = [234, 224, 202];
-  const travertineTop = [240, 232, 212];
-
-  // Main cantilevered stone retaining wall supporting the pool deck
-  addBox(-8.4, -2.55, 8.65, 7.4, 0.05, 9.25, {
-    top: travertineTop,
-    front: stoneWall,
-    back: stoneDark,
-    left: stoneDark,
-    right: stoneWall,
-  }, { stroke: 'rgba(20, 46, 42, 0.25)', strokeWidth: 0.85, tag: 'stone' });
-
-  // Horizontal coursed stone joints along the south retaining wall
-  for (let yCourse = -2.1; yCourse < -0.15; yCourse += 0.48) {
-    addEdge([-8.35, yCourse, 9.28], [7.35, yCourse, 9.28], {
-      color: 'rgba(20, 46, 42, 0.22)',
+  // 5B. Main Central Hipped Roof Peak (above left-center of portico, with dormer!)
+  const peakY = 6.82;
+  const peakA = [-0.85, peakY, -3.55];
+  const peakB = [1.85, peakY, -3.55];
+  // Front-left slope (facing photo left-center, where chimney & dormer sit!)
+  addFace(
+    [
+      [-1.45, fTop, 0.66],
+      [1.55, fTop, 0.66],
+      peakB,
+      peakA,
+    ],
+    roofTerra,
+    { stroke: 'rgba(42, 26, 18, 0.45)', strokeWidth: 0.95, tag: 'terracotta' }
+  );
+  // Right hip slope sweeping from main peak toward the portico roof
+  addFace(
+    [
+      [1.55, fTop, 0.66],
+      [6.95, fTop, -1.8],
+      [3.65, 5.25, -3.85],
+      peakB,
+    ],
+    roofTerraLit,
+    { stroke: 'rgba(42, 26, 18, 0.45)', strokeWidth: 0.95, tag: 'terracotta' }
+  );
+  // Far-right portico extended hipped roof slope (wrapping out over the lounge sofa)
+  addFace(
+    [
+      [6.95, fTop, -1.8],
+      [6.95, fTop, -5.85],
+      [3.65, 5.25, -3.85],
+    ],
+    roofTerraSide,
+    { stroke: 'rgba(42, 26, 18, 0.42)', strokeWidth: 0.9, tag: 'terracotta' }
+  );
+  // Barrel-tile rib lines on main front & portico roof slopes
+  for (let i = 1; i <= 5; i++) {
+    const t = i / 6;
+    const bx = -1.45 + (1.55 - -1.45) * t;
+    const tx = peakA[0] + (peakB[0] - peakA[0]) * t;
+    addEdge([bx, fTop + 0.03, 0.62], [tx, peakY + 0.03, -3.52], {
+      color: 'rgba(84, 42, 26, 0.34)',
       width: 0.7,
-      bias: 0.14,
+      bias: 0.08,
     });
   }
-  // Limestone coping ledge along top of retaining wall
-  addBox(-8.52, -0.04, 8.6, 7.52, 0.18, 9.38, {
-    top: travertineTop,
-    side: travertine,
-  }, { stroke: 'rgba(20, 46, 42, 0.24)', strokeWidth: 0.75 });
-
-  // Cascading limestone garden steps on the east end of the retaining wall
-  const stepCount = 6;
-  for (let i = 0; i < stepCount; i++) {
-    const syTop = -0.05 - i * 0.42;
-    const sz0 = 9.25 + i * 0.52;
-    addBox(5.2, syTop - 0.42, sz0, 7.2, syTop, sz0 + 0.56, {
-      top: travertineTop,
-      side: stoneWall,
-    }, { stroke: 'rgba(20, 46, 42, 0.22)', strokeWidth: 0.65 });
-  }
-
-  // ==========================================================================
-  // 3. PANORAMIC INFINITY POOL & TRAVERTINE SUN TERRACE (SOLID VERIFIED)
-  // ==========================================================================
-  // Travertine sun deck slab surrounding the pool
-  // Back deck strip (between villa facade z=2.2 and pool north edge z=4.1)
-  addBox(-8.3, 0.0, 2.1, 7.3, 0.18, 4.1, {
-    top: travertineTop,
-    side: travertine,
-  }, { stroke: 'rgba(20, 46, 42, 0.18)', strokeWidth: 0.7 });
-  // West sun deck wing
-  addBox(-8.3, 0.0, 4.1, -6.5, 0.18, 8.7, {
-    top: travertineTop,
-    side: travertine,
-  }, { stroke: 'rgba(20, 46, 42, 0.18)', strokeWidth: 0.7 });
-  // East sun deck lounge terrace
-  addBox(3.5, 0.0, 4.1, 7.3, 0.18, 8.7, {
-    top: travertineTop,
-    side: travertine,
-  }, { stroke: 'rgba(20, 46, 42, 0.18)', strokeWidth: 0.7 });
-
-  // Subtle travertine paving lines
-  for (let x = -7.5; x <= 6.5; x += 2.0) {
-    addEdge([x, 0.19, 2.2], [x, 0.19, 4.08], { color: 'rgba(20,46,42,0.1)', width: 0.55 });
-  }
-  for (let z = 4.6; z <= 8.2; z += 1.2) {
-    addEdge([3.55, 0.19, z], [7.25, 0.19, z], { color: 'rgba(20,46,42,0.1)', width: 0.55 });
-  }
-
-  // Infinity Pool Water Basin (x: -6.5..3.5, z: 4.1..8.65)
-  const poolRim = [226, 217, 196];
-  // Pool north/west/east coping walls
-  addBox(-6.6, 0.0, 4.0, 3.6, 0.22, 4.18, { top: travertineTop, side: poolRim }, { stroke: 'rgba(20,46,42,0.22)', strokeWidth: 0.6 });
-  addBox(-6.6, 0.0, 4.18, -6.42, 0.22, 8.68, { top: travertineTop, side: poolRim }, { stroke: 'rgba(20,46,42,0.22)', strokeWidth: 0.6 });
-  addBox(3.42, 0.0, 4.18, 3.6, 0.22, 8.68, { top: travertineTop, side: poolRim }, { stroke: 'rgba(20,46,42,0.22)', strokeWidth: 0.6 });
-
-  // Infinity weir edge lip along South (z = 8.65) — sleek dark slate
-  addBox(-6.45, -0.32, 8.56, 3.45, 0.16, 8.74, {
-    top: [44, 128, 152],
-    front: [56, 146, 168],
-    side: [58, 76, 82],
-  }, { stroke: 'rgba(20, 46, 42, 0.26)', strokeWidth: 0.65, tag: 'water' });
-
-  // Main shimmering turquoise-cerulean water surface (animated in renderer)
-  const waterY = 0.16;
-  waterPanels.push({
-    pts: [
-      [-6.42, waterY, 8.62],
-      [3.42, waterY, 8.62],
-      [3.42, waterY, 4.18],
-      [-6.42, waterY, 4.18],
-    ],
-    bounds: { x0: -6.42, x1: 3.42, z0: 4.18, z1: 8.62, y: waterY },
-  });
-
-  // Shallow Roman steps inside east corner of pool
-  for (let s = 0; s < 3; s++) {
-    const sx0 = 2.4 + s * 0.34;
-    addFace(
-      [
-        [sx0, waterY + 0.005, 5.9],
-        [3.4, waterY + 0.005, 5.9],
-        [3.4, waterY + 0.005, 4.25],
-        [sx0, waterY + 0.005, 4.25],
-      ],
-      [96 + s * 14, 186 + s * 10, 198 + s * 6],
-      { stroke: 'rgba(255,255,255,0.28)', strokeWidth: 0.55, bias: 0.06, tag: 'water' }
-    );
-  }
-
-  // Minimalist Sun Loungers on East terrace & North poolside
-  addLounger(4.65, 0.18, 5.4, -0.08);
-  addLounger(6.0, 0.18, 5.4, -0.08);
-  addLounger(4.65, 0.18, 7.35, -0.08);
-  addLounger(-4.6, 0.18, 3.15, 0.0);
-
-  // ==========================================================================
-  // 4. MAIN LOMBARD VILLA CORE — SOUTH / POOL-FACING FACADE (SOLID VERIFIED)
-  //    Solid verified front half: x: -6.4..5.2, z: -2.2..2.2, y: 0.15..6.45
-  // ==========================================================================
-  const stucco = [239, 231, 214];
-  const stuccoWarm = [232, 222, 202];
-  const plinthStone = [204, 194, 174];
-  const shutterGreen = [52, 82, 68];
-  const glassDeep = [46, 74, 82];
-  const terracottaMain = [176, 82, 54];
-  const terracottaDeep = [154, 67, 43];
-  const eaveWood = [118, 86, 62];
-
-  // Ground stone plinth
-  addBox(-6.45, 0.15, -2.2, 5.25, 0.78, 2.25, {
-    top: plinthStone,
-    front: plinthStone,
-    right: plinthStone,
-    left: plinthStone,
-    back: plinthStone,
-  }, { skip: { back: true }, stroke: 'rgba(20,46,42,0.22)', strokeWidth: 0.7 });
-
-  // Main Lombard Villa Stucco Body (skip north back face — transitions to wireframe!)
-  addBox(-6.4, 0.78, -2.2, 5.2, 6.45, 2.2, {
-    top: stuccoWarm,
-    front: stucco,
-    right: stuccoWarm,
-    left: stuccoWarm,
-  }, { skip: { back: true, top: true }, stroke: 'rgba(20, 46, 42, 0.24)', strokeWidth: 0.85, tag: 'stucco' });
-
-  // Subtle travertine stringcourse cornice between Ground and Upper floor
-  addBox(-6.48, 3.22, -2.2, 5.28, 3.42, 2.3, {
-    top: travertineTop,
-    front: travertine,
-    right: travertine,
-    left: travertine,
-  }, { skip: { back: true }, stroke: 'rgba(20,46,42,0.2)', strokeWidth: 0.65 });
-
-  // Ground-Floor Shaded Loggia / French Doors facing the Pool (3 wide bays)
-  const bayXs = [-4.2, -0.6, 3.0];
-  for (const bx of bayXs) {
-    // Recessed dark interior reveal + glazing
-    addFace(
-      [
-        [bx - 0.92, 0.78, 2.22],
-        [bx + 0.92, 0.78, 2.22],
-        [bx + 0.92, 2.95, 2.22],
-        [bx - 0.92, 2.95, 2.22],
-      ],
-      glassDeep,
-      { stroke: 'rgba(20,46,42,0.55)', strokeWidth: 0.9, bias: 0.08, tag: 'glass' }
-    );
-    // Limestone door surround frame
-    addEdge([bx - 0.96, 0.78, 2.24], [bx - 0.96, 2.98, 2.24], { color: 'rgba(20,46,42,0.45)', width: 1.0 });
-    addEdge([bx + 0.96, 0.78, 2.24], [bx + 0.96, 2.98, 2.24], { color: 'rgba(20,46,42,0.45)', width: 1.0 });
-    addEdge([bx - 0.96, 2.98, 2.24], [bx + 0.96, 2.98, 2.24], { color: 'rgba(20,46,42,0.45)', width: 1.1 });
-    // French door center mullion
-    addEdge([bx, 0.78, 2.24], [bx, 2.95, 2.24], { color: 'rgba(246,242,231,0.65)', width: 0.9 });
-    // Open Lombard shutters flanking each bay
-    addFace(
-      [
-        [bx - 1.38, 0.88, 2.24],
-        [bx - 0.98, 0.88, 2.24],
-        [bx - 0.98, 2.92, 2.24],
-        [bx - 1.38, 2.92, 2.24],
-      ],
-      shutterGreen,
-      { stroke: 'rgba(20,46,42,0.35)', strokeWidth: 0.6, bias: 0.1 }
-    );
-    addFace(
-      [
-        [bx + 0.98, 0.88, 2.24],
-        [bx + 1.38, 0.88, 2.24],
-        [bx + 1.38, 2.92, 2.24],
-        [bx + 0.98, 2.92, 2.24],
-      ],
-      shutterGreen,
-      { stroke: 'rgba(20,46,42,0.35)', strokeWidth: 0.6, bias: 0.1 }
-    );
-  }
-
-  // Upper-Floor Panoramic Balcony (cantilevered travertine slab + iron railing)
-  addBox(-5.2, 3.22, 2.2, 4.0, 3.46, 3.55, {
-    top: travertineTop,
-    front: travertine,
-    left: travertine,
-    right: travertine,
-    bottom: [198, 188, 168],
-  }, { skip: { back: true }, stroke: 'rgba(20, 46, 42, 0.25)', strokeWidth: 0.75 });
-
-  // Balcony architectural dark-iron railing
-  const railY = 4.42;
-  const railColor = 'rgba(20, 46, 42, 0.82)';
-  addEdge([-5.15, railY, 3.5], [3.95, railY, 3.5], { color: railColor, width: 1.45 });
-  addEdge([-5.15, railY, 2.22], [-5.15, railY, 3.5], { color: railColor, width: 1.35 });
-  addEdge([3.95, railY, 2.22], [3.95, railY, 3.5], { color: railColor, width: 1.35 });
-  addEdge([-5.15, 3.56, 3.5], [3.95, 3.56, 3.5], { color: 'rgba(20,46,42,0.45)', width: 0.9 });
-  for (let rx = -5.15; rx <= 3.96; rx += 0.65) {
-    addEdge([rx, 3.46, 3.5], [rx, railY, 3.5], { color: 'rgba(20,46,42,0.52)', width: 0.8 });
-  }
-  for (let rz = 2.55; rz <= 3.3; rz += 0.55) {
-    addEdge([-5.15, 3.46, rz], [-5.15, railY, rz], { color: 'rgba(20,46,42,0.48)', width: 0.75 });
-    addEdge([3.95, 3.46, rz], [3.95, railY, rz], { color: 'rgba(20,46,42,0.48)', width: 0.75 });
-  }
-
-  // Upper-floor French doors & windows opening onto the balcony
-  for (const bx of bayXs) {
-    addFace(
-      [
-        [bx - 0.66, 3.48, 2.22],
-        [bx + 0.66, 3.48, 2.22],
-        [bx + 0.66, 5.62, 2.22],
-        [bx - 0.66, 5.62, 2.22],
-      ],
-      glassDeep,
-      { stroke: 'rgba(20,46,42,0.52)', strokeWidth: 0.85, bias: 0.08, tag: 'glass' }
-    );
-    addEdge([bx, 3.48, 2.24], [bx, 5.62, 2.24], { color: 'rgba(246,242,231,0.6)', width: 0.85 });
-    // Upper shutters
-    addFace(
-      [
-        [bx - 1.06, 3.54, 2.24],
-        [bx - 0.7, 3.54, 2.24],
-        [bx - 0.7, 5.58, 2.24],
-        [bx - 1.06, 5.58, 2.24],
-      ],
-      shutterGreen,
-      { stroke: 'rgba(20,46,42,0.34)', strokeWidth: 0.55, bias: 0.1 }
-    );
-    addFace(
-      [
-        [bx + 0.7, 3.54, 2.24],
-        [bx + 1.06, 3.54, 2.24],
-        [bx + 1.06, 5.58, 2.24],
-        [bx + 0.7, 5.58, 2.24],
-      ],
-      shutterGreen,
-      { stroke: 'rgba(20,46,42,0.34)', strokeWidth: 0.55, bias: 0.1 }
-    );
-  }
-
-  // East facade verified window opening onto the dining pergola
-  addFace(
-    [
-      [5.22, 3.7, -0.8],
-      [5.22, 3.7, 0.8],
-      [5.22, 5.5, 0.8],
-      [5.22, 5.5, -0.8],
-    ],
-    glassDeep,
-    { stroke: 'rgba(20,46,42,0.48)', strokeWidth: 0.8, bias: 0.08, tag: 'glass' }
-  );
-
-  // Classic Lombard Terracotta Hipped Roof (South verified half: z: -2.2..2.92)
-  const rEaveY = 6.38;
-  const rPeakY = 8.95;
-  const rx0 = -7.12;
-  const rx1 = 5.92;
-  const rzSouth = 2.94;
-  const rzMid = -2.2;
-  const ridgeX0 = -4.1;
-  const ridgeX1 = 2.9;
-  const ridgeZ = -0.35;
-
-  // Under-eave wooden soffit lip along South, East, West
-  addFace(
-    [
-      [rx0, rEaveY, rzSouth],
-      [rx1, rEaveY, rzSouth],
-      [5.2, rEaveY, 2.2],
-      [-6.4, rEaveY, 2.2],
-    ],
-    eaveWood,
-    { stroke: 'rgba(20,46,42,0.28)', strokeWidth: 0.65, twoSided: true }
-  );
-  // South terracotta roof slope
-  addFace(
-    [
-      [rx0, rEaveY, rzSouth],
-      [rx1, rEaveY, rzSouth],
-      [ridgeX1, rPeakY, ridgeZ],
-      [ridgeX0, rPeakY, ridgeZ],
-    ],
-    terracottaMain,
-    { stroke: 'rgba(20, 46, 42, 0.34)', strokeWidth: 0.95, tag: 'terracotta' }
-  );
-  // East terracotta hip slope (verified front portion)
-  addFace(
-    [
-      [rx1, rEaveY, rzSouth],
-      [rx1, rEaveY, rzMid],
-      [ridgeX1, rPeakY, ridgeZ],
-    ],
-    terracottaDeep,
-    { stroke: 'rgba(20, 46, 42, 0.32)', strokeWidth: 0.9, tag: 'terracotta' }
-  );
-  // West terracotta hip slope (verified front portion)
-  addFace(
-    [
-      [rx0, rEaveY, rzMid],
-      [rx0, rEaveY, rzSouth],
-      [ridgeX0, rPeakY, ridgeZ],
-    ],
-    terracottaDeep,
-    { stroke: 'rgba(20, 46, 42, 0.32)', strokeWidth: 0.9, tag: 'terracotta' }
-  );
-  // Subtle roof tile rib lines on south slope
-  for (let t = 1; t <= 7; t++) {
-    const f = t / 8;
-    const bx = rx0 + (rx1 - rx0) * f;
-    const tx = ridgeX0 + (ridgeX1 - ridgeX0) * f;
-    addEdge([bx, rEaveY + 0.03, rzSouth - 0.04], [tx, rPeakY + 0.02, ridgeZ + 0.03], {
-      color: 'rgba(92, 34, 20, 0.25)',
-      width: 0.65,
-      bias: 0.09,
+  for (let i = 1; i <= 6; i++) {
+    const t = i / 7;
+    const bx = 1.55 + (6.95 - 1.55) * t;
+    const bz = 0.66 + (-1.8 - 0.66) * t;
+    const tx = peakB[0] + (3.65 - peakB[0]) * t;
+    const ty = peakY + (5.25 - peakY) * t;
+    const tz = -3.55 + (-3.85 - -3.55) * t;
+    addEdge([bx, fTop + 0.03, bz], [tx, ty + 0.03, tz], {
+      color: 'rgba(84, 42, 26, 0.34)',
+      width: 0.7,
+      bias: 0.08,
     });
   }
-  // Ridge cap accent line
-  addEdge([ridgeX0, rPeakY + 0.04, ridgeZ], [ridgeX1, rPeakY + 0.04, ridgeZ], {
-    color: 'rgba(120, 42, 24, 0.78)',
-    width: 1.6,
-    bias: 0.14,
-  });
+  // Crisp hip ridge tile highlight lines
+  addEdge([1.55, fTop + 0.05, 0.66], peakB, { color: 'rgba(92, 46, 28, 0.85)', width: 1.7, bias: 0.14 });
+  addEdge([-1.45, fTop + 0.05, 0.66], peakA, { color: 'rgba(92, 46, 28, 0.82)', width: 1.6, bias: 0.14 });
+  addEdge(peakA, peakB, { color: 'rgba(92, 46, 28, 0.85)', width: 1.7, bias: 0.14 });
 
-  // Stone Fireplace Chimney (winter fireplace from villa booklet)
-  addBox(-4.65, 6.7, -0.3, -3.65, 9.85, 0.65, {
-    top: travertineTop,
-    front: stoneWall,
-    back: stoneDark,
-    left: stoneDark,
-    right: stoneWall,
-  }, { stroke: 'rgba(20, 46, 42, 0.28)', strokeWidth: 0.8 });
-  // Classic pitched terracotta chimney cap
-  addBox(-4.8, 9.85, -0.42, -3.5, 10.05, 0.77, {
-    top: terracottaMain,
-    side: terracottaDeep,
-  }, { stroke: 'rgba(20, 46, 42, 0.32)', strokeWidth: 0.75 });
+  // 5C. Tall Light-Stucco Chimney rising right out of the roof valley!
+  addBox(-2.42, 4.35, -1.72, -1.78, 7.62, -1.12, {
+    top: [210, 202, 186],
+    front: [232, 226, 212],
+    right: [224, 218, 204],
+    left: [208, 200, 186],
+    back: [204, 196, 182],
+  }, { stroke: 'rgba(20, 46, 42, 0.38)', strokeWidth: 0.85 });
+  // Chimney terracotta/stone crown cap
+  addBox(-2.52, 7.62, -1.82, -1.68, 7.82, -1.02, {
+    top: [142, 134, 122],
+    side: [122, 114, 104],
+  }, { stroke: 'rgba(20, 46, 42, 0.42)', strokeWidth: 0.75 });
 
-  // ==========================================================================
-  // 5. GARDEN DINING PERGOLA & MEDITERRANEAN ACCENTS (SOLID VERIFIED)
-  // ==========================================================================
-  // East stone dining patio
-  addBox(5.2, 0.0, -1.2, 11.4, 0.16, 4.4, {
-    top: travertineTop,
-    side: travertine,
-  }, { stroke: 'rgba(20, 46, 42, 0.18)', strokeWidth: 0.65 });
-
-  // Slim dark-bronze/timber architectural pergola (x: 5.5..10.9, z: -0.6..4.0, y: 0.16..3.2)
-  const pergCol = [68, 56, 46];
-  const postCoords = [
-    [5.6, -0.5],
-    [10.8, -0.5],
-    [5.6, 3.9],
-    [10.8, 3.9],
-  ];
-  for (const [px, pz] of postCoords) {
-    addBox(px - 0.1, 0.16, pz - 0.1, px + 0.1, 3.16, pz + 0.1, {
-      all: pergCol,
-    }, { stroke: 'rgba(20,46,42,0.35)', strokeWidth: 0.6 });
-  }
-  // Pergola perimeter beams
-  addBox(5.45, 3.06, -0.62, 10.95, 3.24, -0.4, { all: pergCol }, { stroke: 'rgba(20,46,42,0.3)' });
-  addBox(5.45, 3.06, 3.8, 10.95, 3.24, 4.02, { all: pergCol }, { stroke: 'rgba(20,46,42,0.3)' });
-  addBox(5.48, 3.06, -0.5, 5.7, 3.24, 3.9, { all: pergCol }, { stroke: 'rgba(20,46,42,0.3)' });
-  addBox(10.7, 3.06, -0.5, 10.92, 3.24, 3.9, { all: pergCol }, { stroke: 'rgba(20,46,42,0.3)' });
-
-  // Slatted overhead pergola rafters
-  for (let pz = -0.1; pz <= 3.55; pz += 0.58) {
-    addEdge([5.6, 3.22, pz], [10.8, 3.22, pz], {
-      color: 'rgba(72, 58, 46, 0.78)',
-      width: 1.5,
-      bias: 0.12,
-    });
-  }
-
-  // Long convivial alfresco dining table (seats 16+)
-  addBox(7.2, 0.86, 0.05, 9.2, 0.96, 3.35, {
-    top: [164, 126, 88],
-    side: [134, 98, 66],
-  }, { stroke: 'rgba(20,46,42,0.32)', strokeWidth: 0.75 });
-  // Table legs
-  for (const [lx, lz] of [[7.35, 0.25], [9.05, 0.25], [7.35, 3.15], [9.05, 3.15]]) {
-    addEdge([lx, 0.16, lz], [lx, 0.88, lz], { color: 'rgba(64,48,36,0.8)', width: 1.4 });
-  }
-  // Benches flanking the long table
-  addBox(6.48, 0.46, 0.35, 6.92, 0.54, 3.05, {
-    top: [178, 142, 104],
-    side: [138, 104, 72],
-  }, { stroke: 'rgba(20,46,42,0.25)', strokeWidth: 0.6 });
-  addBox(9.48, 0.46, 0.35, 9.92, 0.54, 3.05, {
-    top: [178, 142, 104],
-    side: [138, 104, 72],
-  }, { stroke: 'rgba(20,46,42,0.25)', strokeWidth: 0.6 });
-
-  // Mediterranean Cypresses & Olive Trees
-  addCypress(-10.8, 0.0, 6.8, 6.4, 0.78);
-  addCypress(-12.2, 0.0, 4.9, 5.6, 0.68);
-  addCypress(-10.0, 0.0, 8.1, 4.9, 0.64);
-  addCypress(-11.4, -3.0, 12.6, 5.8, 0.74);
-  addCypress(12.2, -2.9, 12.1, 5.4, 0.7);
-  addOliveTree(12.4, 0.0, 3.8, 1.05);
-  addOliveTree(11.6, 0.0, 7.6, 0.92);
-  addOliveTree(-4.2, -2.95, 12.4, 0.96);
+  // 5D. Low-Profile Flat-Topped Dormer / Clerestory Window tucked into main roof slope
+  addBox(-1.15, 5.25, -2.35, 0.85, 6.08, -0.75, {
+    top: fasciaBrown,
+    front: stuccoShade,
+    side: fasciaBrown,
+  }, { stroke: 'rgba(20, 46, 42, 0.45)', strokeWidth: 0.8 });
+  // Overhanging flat dark dormer cap roof
+  addBox(-1.35, 6.05, -2.55, 1.05, 6.24, -0.48, {
+    top: [82, 62, 48],
+    side: fasciaBrown,
+  }, { stroke: 'rgba(20, 46, 42, 0.5)', strokeWidth: 0.8 });
+  // Horizontal clerestory window strip on the dormer face
+  addFace(
+    [[-0.85, 5.42, -0.72], [0.55, 5.42, -0.72], [0.55, 5.88, -0.72], [-0.85, 5.88, -0.72]],
+    [224, 218, 202],
+    { stroke: 'rgba(40, 32, 24, 0.75)', strokeWidth: 0.9, bias: 0.1 }
+  );
 
   // ==========================================================================
-  // 6. ARCHITECTURAL WIREFRAME ZONES (AMBIGUOUS / PENDING PHOTOGRAPHY)
+  // 6. AUTHENTIC ROUGH MEDITERRANEAN FOLIAGE (MATCHING PHOTO)
   // ==========================================================================
-  const wireInk = 'rgba(20, 46, 42, 0.74)';
-  const wireAccent = 'rgba(160, 67, 43, 0.82)';
-  const wireSubtle = 'rgba(20, 46, 42, 0.38)';
-  const wireSlab = 'rgba(160, 67, 43, 0.44)';
+  // 6A. Near-Left 30° Bank: Lush White Flowering Spirea Shrub Mass
+  const spireaWhite = [244, 246, 238];
+  const spireaCream = [228, 234, 218];
+  const spireaLeaf = [76, 108, 62];
+  addShrubBlob(-4.6, 1.15, 6.5, 2.35, 1.45, 2.1, spireaWhite, spireaCream);
+  addShrubBlob(-2.5, 0.95, 6.2, 1.65, 1.15, 1.55, spireaWhite, spireaLeaf);
+  addShrubBlob(-6.6, 1.35, 6.9, 2.1, 1.35, 1.9, spireaCream, spireaLeaf);
+  addShrubBlob(-3.4, 0.75, 4.9, 1.35, 0.95, 1.25, spireaLeaf, spireaWhite);
 
-  // 6A. Rear (North) Elevation Volume Continuation (x: -6.4..5.2, z: -5.2..-2.2)
-  addWireBox(-6.4, 0.15, -5.2, 5.2, 6.45, -2.2, {
+  // 6B. Climbing Green Ivy wrapping the front-left portico column (-0.95, -0.05)
+  const ivyDark = [54, 88, 46];
+  const ivyBright = [76, 114, 58];
+  addShrubBlob(-0.95, 1.45, 0.05, 0.56, 0.72, 0.52, ivyDark, ivyBright);
+  addShrubBlob(-0.92, 2.45, 0.02, 0.62, 0.78, 0.56, ivyBright, ivyDark);
+  addShrubBlob(-1.18, 3.15, 0.12, 0.72, 0.45, 0.45, ivyDark, ivyBright);
+
+  // 6C. Low trimmed green hedge along the portico/stair balustrade
+  addBox(4.75, 0.12, -2.42, 6.45, 1.18, -1.78, {
+    top: [82, 114, 62],
+    side: [62, 92, 48],
+  }, { stroke: 'rgba(20, 46, 42, 0.25)', strokeWidth: 0.6, tag: 'foliage' });
+
+  // 6D. Lavender-Purple Wisteria / Flowering Bush at far-right corner past the portico
+  const wisteriaLilac = [164, 146, 206];
+  const wisteriaDeep = [132, 112, 182];
+  addShrubBlob(7.75, 0.85, -3.55, 1.25, 1.15, 1.15, wisteriaLilac, wisteriaDeep);
+  addShrubBlob(8.45, 0.55, -4.15, 0.95, 0.85, 0.95, wisteriaDeep, wisteriaLilac);
+
+  // 6E. Beyond the Pool / Valley Drop-Off: Tall Mediterranean Pine Trees & Lush Deciduous Canopy
+  addMedPine(12.2, -2.8, -5.8, 9.6, 1.05);
+  addMedPine(14.1, -3.4, -3.2, 8.8, 0.96);
+  addMedPine(11.4, -2.6, -7.2, 8.2, 0.9);
+  addShrubBlob(11.8, -1.8, -1.2, 2.2, 1.4, 2.1, [82, 114, 62], [104, 134, 76]);
+  addShrubBlob(12.8, -2.2, 2.4, 2.4, 1.5, 2.2, [74, 106, 56], [96, 126, 70]);
+  addShrubBlob(-5.2, 5.2, -6.2, 2.6, 2.1, 2.2, [84, 116, 66], [104, 136, 78]);
+
+  // ==========================================================================
+  // 7. AMBIGUOUS / UNPHOTOGRAPHED ZONES — STRICT CRISP CAD WIREFRAME
+  // ==========================================================================
+  const wireInk = 'rgba(20, 46, 42, 0.78)';
+  const wireAccent = 'rgba(160, 67, 43, 0.84)';
+  const wireSubtle = 'rgba(20, 46, 42, 0.42)';
+  const wireSlab = 'rgba(160, 67, 43, 0.48)';
+
+  // 7A. Lower Garden / Basement Level beneath Portico & Pool Terrace (y: -2.2..0.52)
+  addWireBox(-1.75, -2.2, -5.5, 6.45, 0.52, -1.65, {
     color: wireInk,
     dashed: true,
     dashPattern: [6, 4],
     width: 1.15,
     fillColor: [20, 46, 42],
     fillAlpha: 0.04,
+    skip: { top: true },
+  });
+  // Suggested lower-level garden doors/windows under the portico
+  for (const lx of [0.2, 3.2]) {
+    const pts = [[lx - 0.85, -2.15, -5.52], [lx + 0.85, -2.15, -5.52], [lx + 0.85, -0.1, -5.52], [lx - 0.85, -0.1, -5.52]];
+    for (let i = 0; i < 4; i++) {
+      addEdge(pts[i], pts[(i + 1) % 4], { color: wireSubtle, dashed: true, dashPattern: [4, 3], width: 0.9 });
+    }
+  }
+
+  // 7B. Rear (North) Elevation behind the Roof Ridge (x: -8.6..6.4, z: -9.8..-5.4)
+  addWireBox(-8.6, 0.0, -9.8, 6.4, eaveY, -5.4, {
+    color: wireInk,
+    dashed: true,
+    dashPattern: [6, 4],
+    width: 1.15,
+    fillColor: [20, 46, 42],
+    fillAlpha: 0.038,
     skip: { front: true, top: true, bottom: true },
   });
-
-  // Interior floorplate datum line at y = 3.28 inside the wireframe rear volume
-  const floorY = 3.28;
-  addEdge([-6.4, floorY, -5.2], [5.2, floorY, -5.2], { color: wireSlab, dashed: true, dashPattern: [3, 4], width: 1.0 });
-  addEdge([-6.4, floorY, -5.2], [-6.4, floorY, -2.2], { color: wireSlab, dashed: true, dashPattern: [3, 4], width: 1.0 });
-  addEdge([5.2, floorY, -5.2], [5.2, floorY, -2.2], { color: wireSlab, dashed: true, dashPattern: [3, 4], width: 1.0 });
-  // Interior slab grid hints
-  for (const gx of [-3.5, -0.6, 2.3]) {
-    addEdge([gx, floorY, -5.2], [gx, floorY, -2.2], { color: 'rgba(20,46,42,0.2)', dashed: true, dashPattern: [2, 5], width: 0.7 });
-  }
-
-  // Rear North Roof Slope Wireframe (connects solid ridge to north eaves z = -5.85)
-  const rzNorth = -5.85;
-  const roofWireEdges = [
-    [[rx0, rEaveY, rzMid], [rx0, rEaveY, rzNorth]],
-    [[rx1, rEaveY, rzMid], [rx1, rEaveY, rzNorth]],
-    [[rx0, rEaveY, rzNorth], [rx1, rEaveY, rzNorth]],
-    [[rx0, rEaveY, rzNorth], [ridgeX0, rPeakY, ridgeZ]],
-    [[rx1, rEaveY, rzNorth], [ridgeX1, rPeakY, ridgeZ]],
+  // Rear roof back-slope wireframe connecting peaks down to north eaves (z = -10.35)
+  const rzNorth = -10.35;
+  const rearRoofWire = [
+    [[-9.1, fTop, rzNorth], [6.95, fTop, rzNorth]],
+    [[-9.1, fTop, -5.4], [-9.1, fTop, rzNorth]],
+    [[6.95, fTop, -5.85], [6.95, fTop, rzNorth]],
+    [[-9.1, lwRidgeY, -2.15], [-9.1, fTop, rzNorth]],
+    [peakA, [-2.2, fTop, rzNorth]],
+    [peakB, [2.4, fTop, rzNorth]],
+    [[3.65, 5.25, -3.85], [6.95, fTop, rzNorth]],
   ];
-  for (const [a, b] of roofWireEdges) {
-    addEdge(a, b, { color: wireAccent, dashed: true, dashPattern: [7, 4], width: 1.25 });
+  for (const [a, b] of rearRoofWire) {
+    addEdge(a, b, { color: wireAccent, dashed: true, dashPattern: [7, 4], width: 1.2 });
   }
-  // Subtle roof rafter wire hints on north slope
-  for (let t = 1; t <= 4; t++) {
-    const f = t / 5;
-    const bx = rx0 + (rx1 - rx0) * f;
-    const tx = ridgeX0 + (ridgeX1 - ridgeX0) * f;
-    addEdge([bx, rEaveY, rzNorth], [tx, rPeakY, ridgeZ], {
-      color: 'rgba(160, 67, 43, 0.34)',
-      dashed: true,
-      dashPattern: [3, 5],
-      width: 0.75,
-    });
-  }
-
-  // Suggested Rear (North) Elevation Fenestration & Main Entry Doorway Wireframes
-  // Entry doorway hint (center north wall z = -5.2)
-  const addWireRectZ = (cx, y0, y1, halfW, z, color = wireSubtle) => {
-    const pts = [
-      [cx - halfW, y0, z],
-      [cx + halfW, y0, z],
-      [cx + halfW, y1, z],
-      [cx - halfW, y1, z],
-    ];
+  // Rear north floorplate datum & suggested fenestration rectangles
+  addEdge([-8.6, mainFloorY, -9.8], [6.4, mainFloorY, -9.8], { color: wireSlab, dashed: true, dashPattern: [3, 4], width: 0.95 });
+  for (const wx of [-6.0, -2.2, 1.4, 4.4]) {
+    const pts = [[wx - 0.72, 1.35, -9.82], [wx + 0.72, 1.35, -9.82], [wx + 0.72, 2.9, -9.82], [wx - 0.72, 2.9, -9.82]];
     for (let i = 0; i < 4; i++) {
-      addEdge(pts[i], pts[(i + 1) % 4], { color, dashed: true, dashPattern: [4, 3], width: 0.95 });
+      addEdge(pts[i], pts[(i + 1) % 4], { color: wireSubtle, dashed: true, dashPattern: [4, 3], width: 0.9 });
     }
-    // Center mullion
-    addEdge([cx, y0, z], [cx, y1, z], { color: 'rgba(20,46,42,0.24)', dashed: true, dashPattern: [2, 3], width: 0.7 });
-  };
-  addWireRectZ(-0.6, 0.2, 2.75, 0.95, -5.22, wireAccent); // Main north entry hint
-  addWireRectZ(-4.1, 1.0, 2.65, 0.7, -5.22);
-  addWireRectZ(2.9, 1.0, 2.65, 0.7, -5.22);
-  addWireRectZ(-4.1, 3.9, 5.45, 0.7, -5.22);
-  addWireRectZ(-0.6, 3.9, 5.45, 0.75, -5.22);
-  addWireRectZ(2.9, 3.9, 5.45, 0.7, -5.22);
+  }
 
-  // 6B. North-West Guest Annex / Dependance Wing (Pure Architectural Wireframe)
-  // x: -11.6..-6.4, z: -5.4..0.2, y: 0.15..4.15 + pitched wireframe roof up to 5.65
-  addWireBox(-11.6, 0.15, -5.4, -6.4, 4.15, 0.2, {
+  // 7C. Far-Left Wing End Continuation (x: -11.6..-8.6, z: -5.4..1.1)
+  addWireBox(-11.6, 0.0, -5.4, -8.6, eaveY, 1.1, {
     color: wireInk,
     dashed: true,
     dashPattern: [5, 4],
     width: 1.1,
     fillColor: [160, 67, 43],
-    fillAlpha: 0.035,
-    skip: { right: true, bottom: true, top: true },
+    fillAlpha: 0.032,
+    skip: { right: true, top: true, bottom: true },
   });
-  // Annex gable/pitched roof wireframe
-  const aRidgeZ = -2.6;
-  const aPeakY = 5.55;
-  const annexRoof = [
-    [[-12.0, 4.1, -5.7], [-6.4, 4.1, -5.7]],
-    [[-12.0, 4.1, 0.5], [-6.4, 4.1, 0.5]],
-    [[-12.0, 4.1, -5.7], [-12.0, 4.1, 0.5]],
-    [[-11.2, aPeakY, aRidgeZ], [-6.4, aPeakY, aRidgeZ]],
-    [[-12.0, 4.1, -5.7], [-11.2, aPeakY, aRidgeZ]],
-    [[-12.0, 4.1, 0.5], [-11.2, aPeakY, aRidgeZ]],
+  // Far-left roof wireframe continuation
+  const leftEndRoof = [
+    [[-12.0, fTop, 1.78], [-9.1, fTop, 1.78]],
+    [[-12.0, fTop, -5.8], [-9.1, fTop, -5.8]],
+    [[-12.0, fTop, 1.78], [-12.0, fTop, -5.8]],
+    [[-11.2, lwRidgeY, -2.15], [-9.1, lwRidgeY, -2.15]],
+    [[-12.0, fTop, 1.78], [-11.2, lwRidgeY, -2.15]],
+    [[-12.0, fTop, -5.8], [-11.2, lwRidgeY, -2.15]],
   ];
-  for (const [a, b] of annexRoof) {
+  for (const [a, b] of leftEndRoof) {
     addEdge(a, b, { color: wireAccent, dashed: true, dashPattern: [6, 4], width: 1.15 });
   }
-  // Annex floor slab & suggested window frames
-  addEdge([-11.6, 2.35, -5.4], [-6.4, 2.35, -5.4], { color: wireSlab, dashed: true, dashPattern: [3, 4], width: 0.85 });
-  addEdge([-11.6, 2.35, 0.2], [-6.4, 2.35, 0.2], { color: wireSlab, dashed: true, dashPattern: [3, 4], width: 0.85 });
-  addEdge([-11.6, 2.35, -5.4], [-11.6, 2.35, 0.2], { color: wireSlab, dashed: true, dashPattern: [3, 4], width: 0.85 });
-  addWireRectZ(-9.0, 0.85, 2.65, 0.85, 0.22, wireSubtle);
-  addWireRectZ(-9.0, 0.85, 2.65, 0.85, -5.42, wireSubtle);
 
-  // 6C. Private Driveway, Entry Court & Parking Bays (Ground-Plane Wireframe, North)
+  // 7D. Driveway & Private Parking Court (North Entry Side, z: -15.4..-10.6)
   const py = 0.06;
   const courtPts = [
-    [-11.2, py, -6.2],
-    [8.8, py, -6.2],
-    [8.8, py, -11.4],
-    [-11.2, py, -11.4],
+    [-11.2, py, -10.6],
+    [5.8, py, -10.6],
+    [5.8, py, -15.4],
+    [-11.2, py, -15.4],
   ];
   for (let i = 0; i < 4; i++) {
-    addEdge(courtPts[i], courtPts[(i + 1) % 4], {
-      color: wireInk,
-      dashed: true,
-      dashPattern: [7, 5],
-      width: 1.1,
-    });
+    addEdge(courtPts[i], courtPts[(i + 1) % 4], { color: wireInk, dashed: true, dashPattern: [7, 5], width: 1.1 });
   }
-  // Entry walkway axis from court to north door
-  addEdge([-1.55, py, -6.2], [-1.55, py, -5.2], { color: wireAccent, dashed: true, dashPattern: [4, 3], width: 0.95 });
-  addEdge([0.35, py, -6.2], [0.35, py, -5.2], { color: wireAccent, dashed: true, dashPattern: [4, 3], width: 0.95 });
-
-  // 3 Dashed Architectural Parking Bays (x: 0.4..8.0, z: -10.8..-6.9)
+  // 3 Dashed Architectural Parking Bays
   for (let b = 0; b < 3; b++) {
-    const bx0 = 0.4 + b * 2.55;
-    const bx1 = bx0 + 2.35;
-    const bz0 = -10.9;
-    const bz1 = -7.0;
+    const bx0 = -3.4 + b * 2.6;
+    const bx1 = bx0 + 2.38;
+    const bz0 = -14.9;
+    const bz1 = -11.2;
     addEdge([bx0, py, bz0], [bx1, py, bz0], { color: wireAccent, dashed: true, dashPattern: [4, 3], width: 0.95 });
     addEdge([bx1, py, bz0], [bx1, py, bz1], { color: wireAccent, dashed: true, dashPattern: [4, 3], width: 0.95 });
     addEdge([bx1, py, bz1], [bx0, py, bz1], { color: wireAccent, dashed: true, dashPattern: [4, 3], width: 0.95 });
     addEdge([bx0, py, bz1], [bx0, py, bz0], { color: wireAccent, dashed: true, dashPattern: [4, 3], width: 0.95 });
-    // Diagonal CAD cross inside bay
-    addEdge([bx0 + 0.35, py, bz0 + 0.5], [bx1 - 0.35, py, bz1 - 0.5], {
+    addEdge([bx0 + 0.35, py, bz0 + 0.45], [bx1 - 0.35, py, bz1 - 0.45], {
       color: 'rgba(160, 67, 43, 0.25)',
       dashed: true,
       dashPattern: [2, 4],
       width: 0.7,
     });
   }
+  // Entry gate pillars (wireframe)
+  addWireBox(-11.4, 0.0, -15.6, -10.7, 1.85, -14.9, { color: wireInk, dashed: true, dashPattern: [3, 3], width: 0.95, phantomFill: false });
+  addWireBox(-6.6, 0.0, -15.6, -5.9, 1.85, -14.9, { color: wireInk, dashed: true, dashPattern: [3, 3], width: 0.95, phantomFill: false });
 
-  // Entry gate pillars (wireframe) on north-west driveway entrance
-  addWireBox(-11.4, 0.0, -11.6, -10.7, 1.9, -10.9, {
-    color: wireInk,
-    dashed: true,
-    dashPattern: [3, 3],
-    width: 0.95,
-    phantomFill: false,
-  });
-  addWireBox(-6.6, 0.0, -11.6, -5.9, 1.9, -10.9, {
-    color: wireInk,
-    dashed: true,
-    dashPattern: [3, 3],
-    width: 0.95,
-    phantomFill: false,
-  });
-
-  // Ground-plane architectural drafting ticks around baseplate
-  addEdge([-16.8, -0.45, -13.6], [16.8, -0.45, -13.6], { color: 'rgba(20,46,42,0.14)', width: 0.75 });
-  addEdge([-16.8, -0.45, 18.6], [16.8, -0.45, 18.6], { color: 'rgba(20,46,42,0.14)', width: 0.75 });
-  addEdge([-16.8, -0.45, -13.6], [-16.8, -0.45, 18.6], { color: 'rgba(20,46,42,0.14)', width: 0.75 });
-  addEdge([16.8, -0.45, -13.6], [16.8, -0.45, 18.6], { color: 'rgba(20,46,42,0.14)', width: 0.75 });
+  // Architectural drafting ground frame
+  addEdge([-13.2, -0.45, -16.6], [16.4, -0.45, -16.6], { color: 'rgba(20,46,42,0.14)', width: 0.75 });
+  addEdge([-13.2, -0.45, 11.4], [16.4, -0.45, 11.4], { color: 'rgba(20,46,42,0.14)', width: 0.75 });
+  addEdge([-13.2, -0.45, -16.6], [-13.2, -0.45, 11.4], { color: 'rgba(20,46,42,0.14)', width: 0.75 });
+  addEdge([16.4, -0.45, -16.6], [16.4, -0.45, 11.4], { color: 'rgba(20,46,42,0.14)', width: 0.75 });
 
   return { faces, edges, waterPanels };
 }
@@ -1403,7 +1260,7 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
       ? window.matchMedia('(prefers-reduced-motion: reduce)')
       : null;
   let prefersReducedMotion = Boolean(reducedMotionQuery?.matches);
-  let autoOrbit = !prefersReducedMotion;
+  let autoOrbit = false; // Start locked on the iconic Photo Angle; user can toggle Auto-Orbit anytime
 
   // Camera state (current + spring targets)
   const initial = CAMERA_PRESETS.pool;
@@ -1420,9 +1277,8 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
     velPitch: 0,
   };
 
-  // Build scene once
   const scene = buildVillaScene();
-  const sunDir = norm3([0.52, 0.76, 0.44]);
+  const sunDir = norm3([-0.38, 0.78, 0.52]);
 
   // ==========================================================================
   // Mount DOM Structure
@@ -1454,7 +1310,6 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
   const hud = document.createElement('div');
   hud.className = 'villa3d-hud';
 
-  // Top row: Legend + Render Mode Toggle
   const hudTop = document.createElement('div');
   hudTop.className = 'villa3d-hud-top';
 
@@ -1496,7 +1351,6 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
   modeToggle.append(btnHybrid, btnWire);
   hudTop.append(legend, modeToggle);
 
-  // Bottom row: Viewpoint Presets + Zoom/Orbit Controls
   const hudBottom = document.createElement('div');
   hudBottom.className = 'villa3d-hud-bottom';
 
@@ -1551,7 +1405,6 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
   hud.append(hudTop, hudBottom);
   containerEl.append(canvas, vignette, hotspotsLayer, hintEl, hud, calloutEl);
 
-  // Create 3D-projected hotspot pin buttons
   const pinElements = new Map();
   for (const hs of HOTSPOT_DEFS) {
     const pin = document.createElement('button');
@@ -1696,8 +1549,10 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
     const aliasMap = {
       pool: 'pool',
       'pool & view': 'pool',
+      'photo angle / pool': 'pool',
       garden: 'garden',
       'garden & dining': 'garden',
+      'portico & stairs': 'garden',
       aerial: 'aerial',
       'aerial plan': 'aerial',
       rear: 'rear',
@@ -1756,7 +1611,6 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
     dismissHint();
   });
 
-  // Pointer Orbit & Inertia
   const MIN_PITCH = (12 * Math.PI) / 180;
   const MAX_PITCH = (68 * Math.PI) / 180;
   let dragging = false;
@@ -1908,12 +1762,10 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
     const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
     lastTime = now;
 
-    // Gentle auto-orbit when active
     if (autoOrbit && !dragging && !prefersReducedMotion) {
       cam.yawTarget += dt * 0.14;
     }
 
-    // Apply pointer inertia after release
     if (!dragging) {
       if (Math.abs(cam.velYaw) > 0.0002 || Math.abs(cam.velPitch) > 0.0002) {
         cam.yawTarget += cam.velYaw;
@@ -1924,7 +1776,6 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
       }
     }
 
-    // Smooth camera interpolation
     const ease = 1 - Math.exp(-dt * 8.5);
     cam.yaw += shortestAngleDelta(cam.yaw, cam.yawTarget) * ease;
     cam.pitch += (cam.pitchTarget - cam.pitch) * ease;
@@ -1933,8 +1784,7 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
     cam.target[1] += (cam.targetGoal[1] - cam.target[1]) * ease;
     cam.target[2] += (cam.targetGoal[2] - cam.target[2]) * ease;
 
-    // Camera basis
-    const camDist = 38.0;
+    const camDist = 35.0;
     const cosP = Math.cos(cam.pitch);
     const sinP = Math.sin(cam.pitch);
     const sinY = Math.sin(cam.yaw);
@@ -1966,14 +1816,12 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
       return { x: halfW + cx * s, y: halfH - cy * s, z: cz };
     };
 
-    // Clear canvas & draw subtle architectural drafting grid backdrop
     ctx.clearRect(0, 0, width, height);
     drawStudioBackdrop(ctx, width, height, renderMode === 'wireframe');
 
     const fullWire = renderMode === 'wireframe';
     const drawList = [];
 
-    // 1. Collect solid & phantom wireframe faces
     for (const f of scene.faces) {
       const toCam = sub3(camPos, f.center);
       const facing = dot3(f.normal, toCam);
@@ -1993,64 +1841,43 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
       }
       if (!valid) continue;
 
-      const avgZ = zSum / proj.length - f.bias;
       drawList.push({
         kind: 'face',
-        z: avgZ,
+        z: zSum / proj.length - f.bias,
         face: f,
         proj,
-        facing,
       });
     }
 
-    // 2. Collect infinity pool water panel (with animated caustic shimmer)
     for (const wp of scene.waterPanels) {
       const proj = wp.pts.map(project);
       if (proj.some((p) => !p)) continue;
       const avgZ = proj.reduce((acc, p) => acc + p.z, 0) / proj.length - 0.04;
-      drawList.push({
-        kind: 'water',
-        z: avgZ,
-        panel: wp,
-        proj,
-      });
+      drawList.push({ kind: 'water', z: avgZ, panel: wp, proj });
     }
 
-    // 3. Collect architectural wireframe & detail edges
     for (const edge of scene.edges) {
       const a = project(edge.p0);
       const b = project(edge.p1);
       if (!a || !b) continue;
-      const avgZ = (a.z + b.z) * 0.5 - edge.bias;
-      drawList.push({
-        kind: 'edge',
-        z: avgZ,
-        edge,
-        a,
-        b,
-      });
+      drawList.push({ kind: 'edge', z: (a.z + b.z) * 0.5 - edge.bias, edge, a, b });
     }
 
-    // Painter's depth sort (farthest first)
     drawList.sort((a, b) => b.z - a.z);
 
-    // Draw sorted primitives
     const waterPhase = prefersReducedMotion ? 0 : now * 0.0014;
     for (const item of drawList) {
       if (item.kind === 'face') {
         const f = item.face;
         ctx.beginPath();
         ctx.moveTo(item.proj[0].x, item.proj[0].y);
-        for (let i = 1; i < item.proj.length; i++) {
-          ctx.lineTo(item.proj[i].x, item.proj[i].y);
-        }
+        for (let i = 1; i < item.proj.length; i++) ctx.lineTo(item.proj[i].x, item.proj[i].y);
         ctx.closePath();
 
         if (f.wireframeVolume) {
           ctx.fillStyle = `rgba(${f.color[0]},${f.color[1]},${f.color[2]},${fullWire ? f.alpha * 0.6 : f.alpha})`;
           ctx.fill();
         } else if (fullWire) {
-          // Blueprint wireframe mode for all verified solid faces
           ctx.fillStyle = 'rgba(251, 249, 242, 0.22)';
           ctx.fill();
           ctx.strokeStyle =
@@ -2063,12 +1890,10 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
           ctx.setLineDash([]);
           ctx.stroke();
         } else {
-          // Lambertian directional sun + warm sky hemisphere + AO
           const ndl = Math.max(0, dot3(f.normal, sunDir));
           const sky = 0.5 + 0.5 * f.normal[1];
           const shade = (0.58 + 0.34 * ndl + 0.14 * sky) * f.ao;
-          const warm = ndl * 0.65;
-          ctx.fillStyle = shadeRGB(f.color, shade, warm);
+          ctx.fillStyle = shadeRGB(f.color, shade, ndl * 0.6);
           ctx.fill();
 
           if (f.stroke && f.stroke !== 'none') {
@@ -2086,7 +1911,7 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
         ctx.closePath();
 
         if (fullWire) {
-          ctx.fillStyle = 'rgba(46, 146, 168, 0.14)';
+          ctx.fillStyle = 'rgba(46, 168, 178, 0.14)';
           ctx.fill();
           ctx.strokeStyle = 'rgba(46, 146, 168, 0.78)';
           ctx.lineWidth = 1.1;
@@ -2094,17 +1919,16 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
           ctx.stroke();
           ctx.setLineDash([]);
         } else {
-          const grad = ctx.createLinearGradient(p[3].x, p[3].y, p[0].x, p[0].y);
-          grad.addColorStop(0, '#2a8fa6');
-          grad.addColorStop(0.55, '#3da8be');
-          grad.addColorStop(1, '#55bfd1');
+          const grad = ctx.createLinearGradient(p[3].x, p[3].y, p[1].x, p[1].y);
+          grad.addColorStop(0, '#46b8c4');
+          grad.addColorStop(0.55, '#5ac9d2');
+          grad.addColorStop(1, '#3aaab8');
           ctx.fillStyle = grad;
           ctx.fill();
           ctx.strokeStyle = 'rgba(20, 46, 42, 0.28)';
           ctx.lineWidth = 0.85;
           ctx.stroke();
 
-          // Subtle animated water caustic shimmer ribbons
           ctx.save();
           ctx.clip();
           const { x0, x1, z0, z1, y } = item.panel.bounds;
@@ -2112,17 +1936,17 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
           for (let r = 0; r < 6; r++) {
             const frac = (r + 0.5) / 6;
             const zBase = z0 + (z1 - z0) * frac;
-            const drift = Math.sin(waterPhase + r * 1.35) * 0.28;
-            const xStart = x0 + 0.6 + ((r * 1.9) % 3.2) + drift;
-            const xEnd = Math.min(x1 - 0.5, xStart + 2.8 + Math.cos(waterPhase * 0.8 + r) * 0.5);
+            const drift = Math.sin(waterPhase + r * 1.35) * 0.26;
+            const xStart = x0 + 0.8 + ((r * 1.7) % 3.0) + drift;
+            const xEnd = Math.min(x1 - 0.4, xStart + 2.6 + Math.cos(waterPhase * 0.8 + r) * 0.45);
             const pa = project([xStart, y + 0.01, zBase]);
-            const pb = project([xEnd, y + 0.01, zBase + Math.sin(waterPhase + r) * 0.12]);
+            const pb = project([xEnd, y + 0.01, zBase + Math.sin(waterPhase + r) * 0.1]);
             if (pa && pb) {
               ctx.beginPath();
               ctx.moveTo(pa.x, pa.y);
               ctx.lineTo(pb.x, pb.y);
-              ctx.strokeStyle = `rgba(244, 252, 255, ${0.24 + 0.12 * Math.sin(waterPhase * 1.4 + r)})`;
-              ctx.lineWidth = 1.6;
+              ctx.strokeStyle = `rgba(244, 253, 255, ${0.22 + 0.12 * Math.sin(waterPhase * 1.4 + r)})`;
+              ctx.lineWidth = 1.5;
               ctx.stroke();
             }
           }
@@ -2141,13 +1965,12 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
     }
     ctx.setLineDash([]);
 
-    // 4. Draw subtle 3D compass labels on the architectural baseplate
     const compassStr = getStrings().compass;
     const compassPts = [
-      [compassStr.n, [0, -0.35, -14.8]],
-      [compassStr.s, [0, -4.6, 19.3]],
-      [compassStr.e, [18.0, -0.35, 1.5]],
-      [compassStr.w, [-18.0, -0.35, 1.5]],
+      [compassStr.n, [1.0, -0.35, -17.4]],
+      [compassStr.s, [1.0, 1.85, 12.1]],
+      [compassStr.e, [17.2, -2.8, -1.5]],
+      [compassStr.w, [-14.2, -0.35, -1.5]],
     ];
     ctx.font = '600 10px "Helvetica Neue", -apple-system, sans-serif';
     ctx.textAlign = 'center';
@@ -2160,7 +1983,6 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
       }
     }
 
-    // 5. Update 3D-projected HTML Hotspot Pins
     for (const hs of HOTSPOT_DEFS) {
       const pin = pinElements.get(hs.id);
       if (!pin) continue;
@@ -2171,14 +1993,12 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
       }
       pin.classList.remove('is-hidden');
       pin.style.transform = `translate3d(${pr.x.toFixed(1)}px, ${pr.y.toFixed(1)}px, 0) translate(-50%, -50%)`;
-      // Subtle depth opacity for pins on the far side of the model
       const isFar = pr.z > camDist + 4.8 && activeHotspotId !== hs.id;
       pin.classList.toggle('is-occluded', isFar);
     }
   }
 
   function drawStudioBackdrop(context, w, h, blueprint) {
-    // Architectural drafting paper subtle grid
     const step = 36;
     context.save();
     context.strokeStyle = blueprint
