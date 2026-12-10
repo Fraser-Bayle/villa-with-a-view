@@ -841,12 +841,75 @@ function categoryOf(place) {
 }
 
 // ============================================================================
-// Geographic Constants & Water Bodies (Inverted-Y Lake Como + Brianza Lakes)
+// Geographic Constants & Water Bodies (Expanded Alpine Apron + Lake Como Core)
 // ============================================================================
 
-const BOUNDS = { west: 9.01, east: 9.57, south: 45.75, north: 46.22 };
-const GRID_SIZE = 78;
-const DEFAULT_CAMERA = { u: 0.48, v: 0.56, zoom: 1.0, angle: -0.22 };
+// Wide alpine & Lombardy apron so the terrain fills the entire canvas edge-to-edge
+const BOUNDS = { west: 8.62, east: 9.96, south: 45.44, north: 46.52 };
+// Pan clamp keeps focus on the Lake Como / Longone al Segrino core region
+const PAN_LIMITS = { uMin: 0.34, uMax: 0.65, vMin: 0.34, vMax: 0.67 };
+const ZOOM_LIMITS = { min: 1.65, max: 5.2 };
+const GRID_SIZE = 104;
+const DEFAULT_CAMERA = { u: 0.485, v: 0.535, zoom: 2.25, angle: -0.20 };
+
+// Illustrated directional route arrows around the outer perimeter
+const REGIONAL_ROUTES = [
+  {
+    id: "switzerland",
+    lon: 9.18,
+    lat: 46.48,
+    labels: {
+      en: "Switzerland · Lugano / St. Moritz",
+      it: "Svizzera · Lugano / St. Moritz",
+      fr: "Suisse · Lugano / St-Moritz",
+      de: "Schweiz · Lugano / St. Moritz",
+    },
+  },
+  {
+    id: "valtellina",
+    lon: 9.72,
+    lat: 46.36,
+    labels: {
+      en: "Valtellina · Chiavenna",
+      it: "Valtellina · Chiavenna",
+      fr: "Valteline · Chiavenna",
+      de: "Veltlin · Chiavenna",
+    },
+  },
+  {
+    id: "milan",
+    lon: 9.19,
+    lat: 45.47,
+    labels: {
+      en: "Milan · MXP / LIN (50–55 min)",
+      it: "Milano · MXP / LIN (50–55 min)",
+      fr: "Milan · MXP / LIN (50–55 min)",
+      de: "Mailand · MXP / LIN (50–55 Min.)",
+    },
+  },
+  {
+    id: "bergamo",
+    lon: 9.72,
+    lat: 45.67,
+    labels: {
+      en: "Bergamo · BGY (50 min)",
+      it: "Bergamo · BGY (50 min)",
+      fr: "Bergame · BGY (50 min)",
+      de: "Bergamo · BGY (50 Min.)",
+    },
+  },
+  {
+    id: "varese",
+    lon: 8.70,
+    lat: 45.88,
+    labels: {
+      en: "Varese · Lake Maggiore",
+      it: "Varese · Lago Maggiore",
+      fr: "Varèse · Lac Majeur",
+      de: "Varese · Lago Maggiore",
+    },
+  },
+];
 
 // Each water polyline has a surface elevation (m) and half-width in degrees
 const WATER_BODIES = [
@@ -903,7 +966,7 @@ const WATER_BODIES = [
       [9.344, 46.122],
     ],
   },
-  // Lake Como — Eastern (Lecco) Arm (Bellagio -> Varenna -> Lecco)
+  // Lake Como — Eastern (Lecco) Arm (Bellagio -> Varenna -> Lecco -> Garlate)
   {
     name: "como-lecco",
     depth: 198,
@@ -915,7 +978,8 @@ const WATER_BODIES = [
       [9.333, 45.915],
       [9.364, 45.882],
       [9.389, 45.855],
-      [9.398, 45.824],
+      [9.402, 45.815],
+      [9.415, 45.785],
     ],
   },
   // Lago di Mezzola (north-east above Pian di Spagna)
@@ -962,22 +1026,54 @@ const WATER_BODIES = [
       [9.365, 45.818],
     ],
   },
+  // Lago di Lugano (western apron glimpse across the Swiss border)
+  {
+    name: "lugano",
+    depth: 271,
+    width: 0.009,
+    path: [
+      [8.950, 46.000],
+      [9.015, 46.012],
+      [9.085, 46.028],
+      [9.120, 46.034],
+    ],
+  },
 ];
 
 // Iconic Mid-Lake Ferry Routes (Monteverdi-style dashed nautical lines)
 const FERRY_ROUTES = [
-  [[9.260, 45.989], [9.272, 46.000], [9.283, 46.010]], // Bellagio <-> Varenna
-  [[9.259, 45.991], [9.251, 46.007], [9.240, 46.020]], // Bellagio <-> Menaggio
-  [[9.257, 45.987], [9.245, 45.986], [9.233, 45.986]], // Bellagio <-> Tremezzo / Villa Carlotta
-  [[9.283, 46.011], [9.262, 46.016], [9.241, 46.020]], // Varenna <-> Menaggio
+  [[9.260, 45.991], [9.271, 46.001], [9.282, 46.010]], // Bellagio <-> Varenna
+  [[9.259, 45.993], [9.251, 46.008], [9.242, 46.019]], // Bellagio <-> Menaggio
+  [[9.257, 45.989], [9.246, 45.988], [9.235, 45.987]], // Bellagio <-> Tremezzo / Villa Carlotta
+  [[9.282, 46.011], [9.263, 46.016], [9.243, 46.019]], // Varenna <-> Menaggio
 ];
 
-// Animated sailboats gliding peacefully across Lake Como
+// Animated sailboats strictly constrained to open-water channel centerlines
 const SAILBOATS = [
-  { a: [9.252, 46.004], b: [9.274, 46.015], speed: 0.00008, phase: 0.1, scale: 1.0 },
-  { a: [9.288, 46.074], b: [9.316, 46.122], speed: 0.00006, phase: 0.45, scale: 0.95 },
-  { a: [9.188, 45.963], b: [9.236, 45.984], speed: 0.00007, phase: 0.72, scale: 0.9 },
-  { a: [9.308, 45.948], b: [9.348, 45.899], speed: 0.000065, phase: 0.3, scale: 0.88 },
+  {
+    path: [[9.249, 45.994], [9.261, 46.006], [9.268, 46.021]], // Centro Lago open basin
+    speed: 0.000075,
+    phase: 0.12,
+    scale: 0.96,
+  },
+  {
+    path: [[9.284, 46.071], [9.300, 46.101], [9.322, 46.133]], // Upper Lake (Dervio -> Gravedona)
+    speed: 0.000058,
+    phase: 0.45,
+    scale: 0.92,
+  },
+  {
+    path: [[9.214, 45.974], [9.232, 45.986], [9.249, 45.994]], // Tremezzina open channel
+    speed: 0.000068,
+    phase: 0.72,
+    scale: 0.88,
+  },
+  {
+    path: [[9.306, 45.948], [9.325, 45.925], [9.349, 45.898]], // Lecco arm open channel
+    speed: 0.000062,
+    phase: 0.30,
+    scale: 0.86,
+  },
 ];
 
 const CABLEWAY_KEYS = new Set(["bobbio", "piani-erna", "brunate"]);
@@ -1053,41 +1149,58 @@ function nearestWater(lon, lat) {
   return [bestLake, bestDist];
 }
 
+function samplePolyline(path, t) {
+  const segCount = path.length - 1;
+  const scaled = clamp(t, 0, 1) * segCount;
+  const idx = Math.min(segCount - 1, Math.floor(scaled));
+  const localT = scaled - idx;
+  const [ax, ay] = path[idx];
+  const [bx, by] = path[idx + 1];
+  return [lerp(ax, bx, localT), lerp(ay, by, localT)];
+}
+
+// Geographic peak definitions [lon, lat, heightMeters, spreadLon, spreadLat]
+const PROCEDURAL_PEAKS = [
+  // Lake Como Core Massifs
+  [9.387, 45.954, 2150, 0.0028, 0.0040], // Grigna Settentrionale
+  [9.389, 45.921, 1750, 0.0022, 0.0028], // Grigna Meridionale
+  [9.415, 46.095, 2380, 0.0042, 0.0045], // Monte Legnone
+  [9.468, 45.860, 1620, 0.0040, 0.0036], // Resegone / Piani d'Erna
+  [9.492, 45.964, 1520, 0.0048, 0.0052], // Piani di Bobbio
+  [9.210, 45.918, 1380, 0.0036, 0.0045], // Monte San Primo (Triangolo Lariano)
+  [9.160, 46.095, 1880, 0.0055, 0.0065], // Monte Bregagno
+  [9.020, 45.930, 1480, 0.0060, 0.0075], // Monte Generoso / Val d'Intelvi
+  [9.245, 45.825, 240, 0.0075, 0.0050],  // Brianza hills around Longone/Erba
+  // Wider Alpine & Prealpine Apron (Switzerland, Valtellina, Orobie, Varese)
+  [9.320, 46.340, 2450, 0.024, 0.018],   // Val Bregaglia / Chiavenna Alps
+  [9.060, 46.310, 2250, 0.022, 0.018],   // Ticino / Swiss Alpine ridge
+  [9.720, 46.240, 2300, 0.028, 0.022],   // Valtellina / Bernina foothills
+  [9.760, 46.000, 2050, 0.026, 0.025],   // Orobie Bergamasche Alps
+  [9.680, 45.820, 1180, 0.022, 0.016],   // Bergamo Prealps
+  [8.860, 46.120, 1650, 0.022, 0.020],   // Lugano / Tamaro ridge
+  [8.790, 45.890, 920, 0.020, 0.018],    // Campo dei Fiori / Varese hills
+];
+
 function proceduralElevation(lon, lat, u, v, lake, dist) {
-  // Realistic Lake Como alpine peaks (in meters)
-  const grignaNord = 2150 * gaussian(u, v, 0.674, 0.566, 0.0085, 0.014);
-  const grignaSud = 1750 * gaussian(u, v, 0.677, 0.636, 0.007, 0.009);
-  const legnone = 2350 * gaussian(u, v, 0.723, 0.266, 0.014, 0.016);
-  const resegone = 1600 * gaussian(u, v, 0.818, 0.765, 0.014, 0.012);
-  const bobbio = 1520 * gaussian(u, v, 0.861, 0.544, 0.016, 0.022);
-  const sanPrimo = 1380 * gaussian(u, v, 0.36, 0.64, 0.012, 0.018);
-  const bregagno = 1850 * gaussian(u, v, 0.27, 0.27, 0.018, 0.024);
-  const generoso = 1480 * gaussian(u, v, 0.05, 0.62, 0.022, 0.032);
-  const valsassinaEast = 1280 * gaussian(u, v, 0.92, 0.38, 0.03, 0.05);
-  const altoLarioWest = 1550 * gaussian(u, v, 0.20, 0.14, 0.03, 0.025);
-  const brianzaHills = 240 * gaussian(u, v, 0.44, 0.83, 0.025, 0.018);
+  let peaks = 0;
+  for (let i = 0; i < PROCEDURAL_PEAKS.length; i++) {
+    const [pLon, pLat, h, sx, sy] = PROCEDURAL_PEAKS[i];
+    const [pu, pv] = toUV(pLon, pLat);
+    peaks += h * gaussian(u, v, pu, pv, sx, sy);
+  }
+
+  // Gentle southward slope down from the Brianza foothills toward the Po Plain (Milan)
+  const poPlainFade = clamp((lat - 45.55) / 0.28);
 
   // Subtle quilted organic hills inspired by Monteverdi's illustrated topography
   const quilt =
-    58 * Math.sin(u * 29 + 0.4) * Math.cos(v * 24 - 0.3) +
-    32 * Math.sin((u + v) * 41) * Math.cos((u - v) * 33);
+    (52 * Math.sin(u * 64 + 0.4) * Math.cos(v * 54 - 0.3) +
+      28 * Math.sin((u + v) * 88) * Math.cos((u - v) * 72)) *
+    (0.35 + 0.65 * poPlainFade);
 
-  const rawLand =
-    260 +
-    grignaNord +
-    grignaSud +
-    legnone +
-    resegone +
-    bobbio +
-    sanPrimo +
-    bregagno +
-    generoso +
-    valsassinaEast +
-    altoLarioWest +
-    brianzaHills +
-    quilt;
+  const rawLand = lerp(145, 255, poPlainFade) + peaks + quilt;
 
-  if (!lake) return Math.max(225, rawLand);
+  if (!lake) return Math.max(140, rawLand);
   const blend = clamp((dist - lake.width) / 0.028);
   return lerp(lake.depth, rawLand, blend * blend * (3 - 2 * blend));
 }
@@ -1177,6 +1290,36 @@ export function initLakeComoMap({
   canvas.setAttribute("aria-label", "Interactive 3D illustrated map of Lake Como and Villa with a View");
   const ctx = canvas.getContext("2d");
 
+  // Soft warm parchment vignette framing the wider alpine topography
+  const vignetteEl = document.createElement("div");
+  vignetteEl.className = "map3d-vignette";
+  vignetteEl.setAttribute("aria-hidden", "true");
+
+  // Perimeter directional route arrows to wider destinations
+  const routesLayer = document.createElement("div");
+  routesLayer.className = "map3d-routes";
+  routesLayer.setAttribute("aria-hidden", "true");
+  const routeEls = new Map();
+  for (const route of REGIONAL_ROUTES) {
+    const el = document.createElement("div");
+    el.className = "map3d-route-arrow";
+    el.innerHTML = `
+      <span class="map3d-route-chevron" data-role="chevron">
+        <svg viewBox="0 0 16 16" fill="none">
+          <path d="M8 2.2L12.6 12.6L8 10.1L3.4 12.6L8 2.2Z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span data-role="label"></span>
+    `;
+    routesLayer.appendChild(el);
+    routeEls.set(route.id, {
+      el,
+      chevron: el.querySelector('[data-role="chevron"]'),
+      label: el.querySelector('[data-role="label"]'),
+      route,
+    });
+  }
+
   // Accessible ribbon nameplates layer
   const nodesLayer = document.createElement("div");
   nodesLayer.className = "map3d-nodes";
@@ -1213,13 +1356,15 @@ export function initLakeComoMap({
       }
       if (id === "food") {
         // Focus nicely on the local Longone / Erba / Pusiano dining area
-        target.u = 0.43;
-        target.v = 0.85;
-        target.zoom = 1.65;
+        const [fu, fv] = toUV(9.252, 45.812);
+        target.u = clamp(fu, PAN_LIMITS.uMin, PAN_LIMITS.uMax);
+        target.v = clamp(fv, PAN_LIMITS.vMin, PAN_LIMITS.vMax);
+        target.zoom = 3.65;
       } else if (id === "home-lakes") {
-        target.u = 0.45;
-        target.v = 0.84;
-        target.zoom = 1.55;
+        const [hu, hv] = toUV(9.260, 45.816);
+        target.u = clamp(hu, PAN_LIMITS.uMin, PAN_LIMITS.uMax);
+        target.v = clamp(hv, PAN_LIMITS.vMin, PAN_LIMITS.vMax);
+        target.zoom = 3.45;
       } else if (id === "all" && !selectedKey) {
         Object.assign(target, DEFAULT_CAMERA);
       }
@@ -1255,12 +1400,12 @@ export function initLakeComoMap({
   controlsBox.className = "map3d-controls";
 
   const zoomInBtn = makeControlBtn("+", () => {
-    target.zoom = clamp(target.zoom * 1.24, 0.78, 2.65);
+    target.zoom = clamp(target.zoom * 1.24, ZOOM_LIMITS.min, ZOOM_LIMITS.max);
     markInteracted();
     requestRender();
   });
   const zoomOutBtn = makeControlBtn("−", () => {
-    target.zoom = clamp(target.zoom / 1.24, 0.78, 2.65);
+    target.zoom = clamp(target.zoom / 1.24, ZOOM_LIMITS.min, ZOOM_LIMITS.max);
     markInteracted();
     requestRender();
   });
@@ -1319,7 +1464,7 @@ export function initLakeComoMap({
   const hintEl = document.createElement("div");
   hintEl.className = "map3d-hint";
 
-  root.append(canvas, nodesLayer, cartouche, filtersBar, chromeBR, card, hintEl);
+  root.append(canvas, vignetteEl, nodesLayer, routesLayer, cartouche, filtersBar, chromeBR, card, hintEl);
   stageEl.appendChild(root);
 
   // Create accessible ribbon buttons for every landmark in MAP_CATALOG
@@ -1408,6 +1553,11 @@ export function initLakeComoMap({
     // Filter labels
     for (const [id, btn] of filterButtons) {
       btn.textContent = copy.filters[id];
+    }
+
+    // Perimeter route arrow labels
+    for (const item of routeEls.values()) {
+      item.label.textContent = item.route.labels[locale] || item.route.labels.en;
     }
 
     // Button titles / aria-labels
@@ -1533,7 +1683,7 @@ export function initLakeComoMap({
         const dy = (py - v) * 1.0;
         const depth = dx * sin + dy * cos;
         const sx = width * 0.5 + (dx * cos - dy * sin) * scale;
-        const sy = height * 0.52 + (depth * 0.62 - (pz - 198) / 11800) * scale;
+        const sy = height * 0.52 + (depth * 0.62 - (pz - 198) / 26500) * scale;
         return [sx, sy, depth];
       },
     };
@@ -1603,82 +1753,180 @@ export function initLakeComoMap({
   }
 
   // --------------------------------------------------------------------------
-  // Draw Dotted Mid-Lake Ferry Routes & Animated White Sailboats
+  // Depth-Embedded Lake Elements (Ferry Segments & Open-Water Sailboats)
   // --------------------------------------------------------------------------
-  function drawLakeDetails(project, timeMs) {
-    // 1. Dotted nautical ferry routes (Bellagio - Varenna - Menaggio - Tremezzo)
+  function drawFerrySegment(ax, ay, bx, by) {
     ctx.save();
-    ctx.setLineDash([4, 4]);
-    ctx.lineWidth = 1.15;
+    ctx.setLineDash([3.5, 4]);
+    ctx.lineWidth = 1.1;
     ctx.strokeStyle = "rgba(250, 246, 234, 0.72)";
-    for (const route of FERRY_ROUTES) {
-      ctx.beginPath();
-      route.forEach(([lon, lat], idx) => {
-        const [u, v] = toUV(lon, lat);
-        const [sx, sy] = project(u, v, 200);
-        if (idx === 0) ctx.moveTo(sx, sy);
-        else ctx.lineTo(sx, sy);
-      });
-      ctx.stroke();
-    }
+    ctx.beginPath();
+    ctx.moveTo(ax, ay);
+    ctx.lineTo(bx, by);
+    ctx.stroke();
     ctx.restore();
+  }
 
-    // 2. Tiny animated white sailboats gently gliding on Lake Como
+  function drawSingleSailboat(sx, sy, dir, boatScale) {
+    const zoomNorm = camera.zoom / DEFAULT_CAMERA.zoom;
+    const s = boatScale * clamp(Math.sqrt(zoomNorm), 0.78, 1.38);
+
+    ctx.save();
+    ctx.translate(sx, sy);
+
+    // Subtle water wake & reflection ellipse grounded at lake surface elevation
+    ctx.beginPath();
+    ctx.ellipse(-dir * 2.2 * s, 1.3 * s, 5.2 * s, 1.5 * s, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(232, 245, 250, 0.34)";
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.ellipse(0, 1.7 * s, 3.6 * s, 1.0 * s, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(27, 68, 92, 0.24)";
+    ctx.fill();
+
+    // Tiny hull sitting in the water
+    ctx.beginPath();
+    ctx.moveTo(-4.0 * s, -0.2 * s);
+    ctx.lineTo(4.0 * s, -0.2 * s);
+    ctx.lineTo(2.5 * s, 1.7 * s);
+    ctx.lineTo(-2.5 * s, 1.7 * s);
+    ctx.closePath();
+    ctx.fillStyle = "#2b5268";
+    ctx.fill();
+
+    // Crisp white mainsail
+    ctx.beginPath();
+    ctx.moveTo(0, -0.5 * s);
+    ctx.lineTo(0, -8.2 * s);
+    ctx.lineTo(4.2 * s * dir, -0.8 * s);
+    ctx.closePath();
+    ctx.fillStyle = "#fffdf7";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(20, 46, 42, 0.25)";
+    ctx.lineWidth = 0.55;
+    ctx.stroke();
+
+    // Foresail
+    ctx.beginPath();
+    ctx.moveTo(-0.7 * s * dir, -0.6 * s);
+    ctx.lineTo(-0.7 * s * dir, -5.9 * s);
+    ctx.lineTo(-3.0 * s * dir, -0.8 * s);
+    ctx.closePath();
+    ctx.fillStyle = "#efe9d8";
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function pushWaterItems(renderList, project, timeMs) {
+    // 1. Subdivided dotted ferry route segments embedded at water elevation (z = 198)
+    for (const route of FERRY_ROUTES) {
+      const steps = 6;
+      for (let i = 0; i < steps; i++) {
+        const [lonA, latA] = samplePolyline(route, i / steps);
+        const [lonB, latB] = samplePolyline(route, (i + 1) / steps);
+        const [uA, vA] = toUV(lonA, latA);
+        const [uB, vB] = toUV(lonB, latB);
+        const [ax, ay, dA] = project(uA, vA, 198);
+        const [bx, by, dB] = project(uB, vB, 198);
+        if (
+          Math.max(ax, bx) < -10 ||
+          Math.min(ax, bx) > width + 10 ||
+          Math.max(ay, by) < -10 ||
+          Math.min(ay, by) > height + 10
+        ) {
+          continue;
+        }
+        // Tiny +0.0025 bias keeps it above the flat water quad beneath it while foreground mountains occlude it
+        renderList.push({
+          type: "ferry",
+          depth: (dA + dB) * 0.5 + 0.0025,
+          ax,
+          ay,
+          bx,
+          by,
+        });
+      }
+    }
+
+    // 2. Open-water sailboats strictly constrained to curved Lake Como channel centerlines
     const tBase = reducedMotion.matches ? 0 : timeMs;
     for (const boat of SAILBOATS) {
       const cycle = (boat.phase + tBase * boat.speed) % 2;
       const forward = cycle <= 1;
       const t = forward ? cycle : 2 - cycle;
-      const lon = lerp(boat.a[0], boat.b[0], t);
-      const lat = lerp(boat.a[1], boat.b[1], t);
+      const [lon, lat] = samplePolyline(boat.path, t);
+      const [lonAhead, latAhead] = samplePolyline(
+        boat.path,
+        clamp(t + (forward ? 0.03 : -0.03), 0, 1)
+      );
       const [u, v] = toUV(lon, lat);
-      const [sx, sy] = project(u, v, 202);
-      if (sx < 10 || sy < 10 || sx > width - 10 || sy > height - 10) continue;
+      const [uAhead, vAhead] = toUV(lonAhead, latAhead);
+      const [sx, sy, depth] = project(u, v, 198);
+      if (sx < -16 || sy < -16 || sx > width + 16 || sy > height + 16) continue;
+      const [ax] = project(uAhead, vAhead, 198);
+      const dir = ax >= sx ? 1 : -1;
 
-      const s = boat.scale * clamp(camera.zoom, 0.85, 1.35);
-      const dir = forward ? 1 : -1;
+      renderList.push({
+        type: "boat",
+        depth: depth + 0.004,
+        sx,
+        sy,
+        dir,
+        scale: boat.scale,
+      });
+    }
+  }
 
-      ctx.save();
-      ctx.translate(sx, sy);
+  // --------------------------------------------------------------------------
+  // Perimeter Directional Route Arrows to Wider Destinations
+  // --------------------------------------------------------------------------
+  function updateRouteArrows(project) {
+    const cx = width * 0.5;
+    const cy = height * 0.52;
+    const padX = width < 640 ? 64 : 112;
+    const padTop = width < 640 ? 66 : 64;
+    const padBottom = width < 640 ? 62 : 34;
 
-      // Subtle wake shimmer
-      ctx.beginPath();
-      ctx.ellipse(-dir * 2.5 * s, 1.5 * s, 4.5 * s, 1.4 * s, 0, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(250, 246, 234, 0.42)";
-      ctx.fill();
+    // Hide south/southwest arrows on small screens if detail card is open
+    const cardOpen = !card.hidden;
 
-      // Tiny hull
-      ctx.beginPath();
-      ctx.moveTo(-4.2 * s, 0);
-      ctx.lineTo(4.2 * s, 0);
-      ctx.lineTo(2.7 * s, 2.0 * s);
-      ctx.lineTo(-2.7 * s, 2.0 * s);
-      ctx.closePath();
-      ctx.fillStyle = "#2b5268";
-      ctx.fill();
+    for (const item of routeEls.values()) {
+      const { el, chevron, route } = item;
+      const [u, v] = toUV(route.lon, route.lat);
+      const [px, py] = project(u, v, 240);
+      const dx = px - cx;
+      const dy = py - cy;
+      const dist = Math.hypot(dx, dy) || 1;
+      const ux = dx / dist;
+      const uy = dy / dist;
 
-      // Mainsail (crisp white)
-      ctx.beginPath();
-      ctx.moveTo(0, -0.4 * s);
-      ctx.lineTo(0, -8.5 * s);
-      ctx.lineTo(4.4 * s * dir, -0.8 * s);
-      ctx.closePath();
-      ctx.fillStyle = "#fffdf7";
-      ctx.fill();
-      ctx.strokeStyle = "rgba(20, 46, 42, 0.25)";
-      ctx.lineWidth = 0.6;
-      ctx.stroke();
+      // Intersect ray from center with inset viewport rectangle
+      const halfW = Math.max(40, width * 0.5 - padX);
+      const topLimit = Math.max(30, cy - padTop);
+      const bottomLimit = Math.max(30, height - padBottom - cy);
 
-      // Foresail
-      ctx.beginPath();
-      ctx.moveTo(-0.7 * s * dir, -0.6 * s);
-      ctx.lineTo(-0.7 * s * dir, -6.2 * s);
-      ctx.lineTo(-3.2 * s * dir, -0.8 * s);
-      ctx.closePath();
-      ctx.fillStyle = "#efe9d8";
-      ctx.fill();
+      const tx = ux !== 0 ? (ux > 0 ? halfW / ux : -halfW / ux) : Infinity;
+      const ty = uy !== 0 ? (uy > 0 ? bottomLimit / uy : -topLimit / uy) : Infinity;
+      const tHit = Math.min(Math.abs(tx), Math.abs(ty));
 
-      ctx.restore();
+      let rx = cx + ux * tHit;
+      let ry = cy + uy * tHit;
+
+      // Keep clear of top-left Cartouche, top-right Filters, and bottom-right Controls
+      if (ry < 84 && rx < 225) rx = 232;
+      if (ry < 62 && rx > width - 220) ry = 66;
+      if (ry > height - 140 && rx > width - 135) rx = width - 142;
+
+      const overlapsCard = cardOpen && rx < 345 && ry > height - 190;
+      el.classList.toggle("is-hidden", overlapsCard || width < 480);
+      el.style.left = `${clamp(rx, 74, width - 74).toFixed(1)}px`;
+      el.style.top = `${clamp(ry, 26, height - 24).toFixed(1)}px`;
+
+      // Rotate chevron SVG to point along true projected geographic bearing
+      const deg = (Math.atan2(uy, ux) * 180) / Math.PI + 90;
+      chevron.style.transform = `rotate(${deg.toFixed(1)}deg)`;
     }
   }
 
@@ -1686,7 +1934,8 @@ export function initLakeComoMap({
   // Proportionally Scaled 3D Illustrated Landmark Miniatures
   // --------------------------------------------------------------------------
   function drawLandmarkMiniature(key, place, project, x, y, u, v, z, active, timeMs) {
-    const s = clamp(Math.sqrt(camera.zoom), 0.85, 1.45) * (active ? 1.12 : 1.0);
+    const zoomNorm = camera.zoom / DEFAULT_CAMERA.zoom;
+    const s = clamp(Math.sqrt(zoomNorm), 0.84, 1.44) * (active ? 1.12 : 1.0);
     ctx.save();
     ctx.translate(x, y);
 
@@ -2093,7 +2342,7 @@ export function initLakeComoMap({
   }
 
   // --------------------------------------------------------------------------
-  // Main Frame Render Loop
+  // Main Frame Render Loop (Depth-Sorted Terrain + Embedded Boats & Ferries)
   // --------------------------------------------------------------------------
   function render(timeMs = 0) {
     if (!ctx || destroyed || width < 2 || height < 2) return;
@@ -2102,42 +2351,68 @@ export function initLakeComoMap({
     const { project } = makeProjector();
     const projected = mesh.map((pt) => project(pt.u, pt.v, pt.z));
 
-    // Build terrain quads and sort back-to-front
-    const quads = [];
+    // Collect visible terrain quads + depth-embedded ferry segments & sailboats
+    const renderList = [];
+    const pad = 42;
     for (let row = 0; row < GRID_SIZE - 1; row++) {
       for (let col = 0; col < GRID_SIZE - 1; col++) {
         const a = row * GRID_SIZE + col;
         const b = a + 1;
         const c = a + GRID_SIZE;
         const d = c + 1;
-        const depth = (projected[a][2] + projected[d][2]) * 0.5;
-        quads.push([a, b, d, c, depth]);
+
+        const pa = projected[a];
+        const pb = projected[b];
+        const pd = projected[d];
+        const pc = projected[c];
+
+        // Viewport frustum culling for 60fps across the wide alpine apron
+        const minX = Math.min(pa[0], pb[0], pd[0], pc[0]);
+        const maxX = Math.max(pa[0], pb[0], pd[0], pc[0]);
+        if (maxX < -pad || minX > width + pad) continue;
+        const minY = Math.min(pa[1], pb[1], pd[1], pc[1]);
+        const maxY = Math.max(pa[1], pb[1], pd[1], pc[1]);
+        if (maxY < -pad || minY > height + pad) continue;
+
+        const depth = (pa[2] + pb[2] + pd[2] + pc[2]) * 0.25;
+        renderList.push({ type: "quad", depth, a, b, d, c });
       }
     }
-    quads.sort((p1, p2) => p1[4] - p2[4]);
 
-    // Draw terrain relief
-    for (let i = 0; i < quads.length; i++) {
-      const [a, b, d, c] = quads[i];
-      const style = terrainQuadColor(mesh[a], mesh[b], mesh[d], mesh[c], timeMs);
-      ctx.beginPath();
-      ctx.moveTo(projected[a][0], projected[a][1]);
-      ctx.lineTo(projected[b][0], projected[b][1]);
-      ctx.lineTo(projected[d][0], projected[d][1]);
-      ctx.lineTo(projected[c][0], projected[c][1]);
-      ctx.closePath();
-      ctx.fillStyle = style.fill;
-      ctx.fill();
-      ctx.strokeStyle = style.stroke || style.fill;
-      ctx.lineWidth = style.stroke ? 0.9 : 0.6;
-      ctx.stroke();
+    // Interleave water-surface ferry segments and open-water sailboats in 3D depth
+    pushWaterItems(renderList, project, timeMs);
+
+    // Painter's algorithm back-to-front sort (foreground mountains naturally occlude boats!)
+    renderList.sort((item1, item2) => item1.depth - item2.depth);
+
+    for (let i = 0; i < renderList.length; i++) {
+      const item = renderList[i];
+      if (item.type === "quad") {
+        const { a, b, d, c } = item;
+        const style = terrainQuadColor(mesh[a], mesh[b], mesh[d], mesh[c], timeMs);
+        ctx.beginPath();
+        ctx.moveTo(projected[a][0], projected[a][1]);
+        ctx.lineTo(projected[b][0], projected[b][1]);
+        ctx.lineTo(projected[d][0], projected[d][1]);
+        ctx.lineTo(projected[c][0], projected[c][1]);
+        ctx.closePath();
+        ctx.fillStyle = style.fill;
+        ctx.fill();
+        ctx.strokeStyle = style.stroke || style.fill;
+        ctx.lineWidth = style.stroke ? 0.9 : 0.6;
+        ctx.stroke();
+      } else if (item.type === "ferry") {
+        drawFerrySegment(item.ax, item.ay, item.bx, item.by);
+      } else if (item.type === "boat") {
+        drawSingleSailboat(item.sx, item.sy, item.dir, item.scale);
+      }
     }
-
-    // Draw ferry routes and animated sailboats on Lake Como
-    drawLakeDetails(project, timeMs);
 
     // Draw proportionally scaled 3D landmarks & update ribbon positions
     drawLandmarks(project, timeMs);
+
+    // Update perimeter directional route arrows to wider destinations
+    updateRouteArrows(project);
 
     // Rotate minimalist compass rose to reflect camera azimuth
     const deg = (-camera.angle * 180) / Math.PI;
@@ -2148,10 +2423,10 @@ export function initLakeComoMap({
     rafId = 0;
     if (destroyed) return;
 
-    // Apply gentle drag inertia when released
+    // Apply gentle drag inertia when released (clamped to Lake Como core)
     if (!isDragging && (Math.abs(velU) > 1e-5 || Math.abs(velV) > 1e-5)) {
-      target.u = clamp(target.u + velU, 0.12, 0.88);
-      target.v = clamp(target.v + velV, 0.12, 0.88);
+      target.u = clamp(target.u + velU, PAN_LIMITS.uMin, PAN_LIMITS.uMax);
+      target.v = clamp(target.v + velV, PAN_LIMITS.vMin, PAN_LIMITS.vMax);
       velU *= 0.86;
       velV *= 0.86;
     }
@@ -2222,8 +2497,8 @@ export function initLakeComoMap({
       const sy = -dy / (scale * 0.62);
       const du = sx * cos + sy * sin;
       const dv = -sx * sin + sy * cos;
-      target.u = clamp(target.u + du, 0.12, 0.88);
-      target.v = clamp(target.v + dv, 0.12, 0.88);
+      target.u = clamp(target.u + du, PAN_LIMITS.uMin, PAN_LIMITS.uMax);
+      target.v = clamp(target.v + dv, PAN_LIMITS.vMin, PAN_LIMITS.vMax);
       camera.u = target.u;
       camera.v = target.v;
       velU = du * 0.45;
@@ -2262,7 +2537,7 @@ export function initLakeComoMap({
     e.preventDefault();
     markInteracted();
     const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
-    target.zoom = clamp(target.zoom * factor, 0.78, 2.65);
+    target.zoom = clamp(target.zoom * factor, ZOOM_LIMITS.min, ZOOM_LIMITS.max);
     requestRender();
   };
 
@@ -2304,7 +2579,7 @@ export function initLakeComoMap({
   // Live Mapzen Terrarium Elevation Tile Loading (Seamless Offline Fallback)
   // --------------------------------------------------------------------------
   async function loadTerrariumElevation() {
-    const zoom = 10;
+    const zoom = 9;
     const n = 2 ** zoom;
     const tiles = new Map();
 
@@ -2385,9 +2660,9 @@ export function initLakeComoMap({
     selectedKey = key;
     const place = MAP_CATALOG[key];
     const [u, v] = toUV(place.lon, place.lat);
-    target.u = clamp(u, 0.14, 0.86);
-    target.v = clamp(v, 0.14, 0.86);
-    target.zoom = place.kind === "food" || key === "villa" ? 1.68 : 1.42;
+    target.u = clamp(u, PAN_LIMITS.uMin, PAN_LIMITS.uMax);
+    target.v = clamp(v, PAN_LIMITS.vMin, PAN_LIMITS.vMax);
+    target.zoom = place.kind === "food" || key === "villa" ? 3.65 : 3.15;
     target.angle = -0.14;
     markInteracted();
     syncUI();

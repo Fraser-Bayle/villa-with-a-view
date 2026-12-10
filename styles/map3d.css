@@ -45,6 +45,78 @@
   cursor: grabbing;
 }
 
+/* Soft Warm Parchment Cartographic Vignette (Melts Distant Ridges into Border) */
+.map3d-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 78% 74% at 50% 50%,
+      rgba(250, 246, 234, 0) 56%,
+      rgba(241, 231, 203, 0.42) 82%,
+      rgba(227, 212, 174, 0.86) 100%
+    );
+  box-shadow:
+    inset 0 0 34px rgba(236, 224, 192, 0.88),
+    inset 0 0 0 5px rgba(250, 246, 234, 0.72),
+    inset 0 0 0 6px rgba(83, 142, 178, 0.34);
+}
+
+/* Perimeter Route Arrows to Wider Destinations */
+.map3d-routes {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.map3d-route-arrow {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px 3px 7px;
+  border-radius: 999px;
+  background: rgba(250, 246, 234, 0.88);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(20, 46, 42, 0.32);
+  box-shadow: 0 2px 8px rgba(20, 46, 42, 0.12);
+  font-family: var(--map-font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 0.78rem;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: var(--map-ink-soft);
+  white-space: nowrap;
+  transition: opacity 200ms ease;
+}
+
+.map3d-route-arrow.is-hidden {
+  opacity: 0;
+}
+
+.map3d-route-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  color: var(--map-terracotta);
+}
+
+.map3d-route-chevron svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+
 /* Illustrated Cartouche (Top-Left) */
 .map3d-cartouche {
   position: absolute;
@@ -630,6 +702,11 @@
   .map3d-chrome-br {
     right: 10px;
     bottom: 10px;
+  }
+
+  .map3d-route-arrow {
+    font-size: 0.68rem;
+    padding: 2px 7px 2px 5px;
   }
 
   .map3d-hint {
