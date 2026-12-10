@@ -533,15 +533,15 @@ function injectBookingStyles() {
 .vb-banner {
   margin-bottom: 18px;
   padding: 13px 16px;
-  border-radius: 12px;
-  border: 1px solid rgba(20, 46, 42, 0.22);
+  border-radius: 0;
+  border: 1px solid var(--rule-strong, rgba(20, 46, 42, 0.28));
   background: var(--lime, #e3f081);
   color: var(--ink, #142e2a);
   font-size: 0.9rem;
 }
 .vb-banner.is-cancelled {
   background: #f8ece6;
-  border-color: rgba(160, 67, 43, 0.3);
+  border-color: rgba(160, 67, 43, 0.38);
 }
 .vb-sync-left {
   display: flex;
@@ -558,15 +558,17 @@ function injectBookingStyles() {
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--rule-strong, rgba(20, 46, 42, 0.24));
+  border-radius: 0;
+  border: 1px solid var(--rule-strong, rgba(20, 46, 42, 0.28));
   background: transparent;
   color: var(--ink, #142e2a);
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   cursor: pointer;
 }
-.vb-refresh-btn:hover { background: var(--paper-warm, rgba(20, 46, 42, 0.06)); }
+.vb-refresh-btn:hover { background: var(--paper-warm, rgba(20, 46, 42, 0.06)); border-color: var(--ink, #142e2a); }
 .vb-refresh-btn[data-loading="true"] .vb-refresh-icon {
   display: inline-block;
   animation: vb-spin 0.9s linear infinite;
@@ -586,12 +588,14 @@ function injectBookingStyles() {
 .vb-clear-btn {
   height: 36px;
   padding: 0 12px;
-  border-radius: 999px;
-  border: 1px solid var(--rule-strong, rgba(20, 46, 42, 0.24));
-  font-size: 0.78rem;
-  font-weight: 600;
+  border-radius: 0;
+  border: 1px solid var(--rule-strong, rgba(20, 46, 42, 0.28));
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
-.vb-clear-btn:hover:not(:disabled) { background: var(--paper-warm, rgba(20, 46, 42, 0.06)); }
+.vb-clear-btn:hover:not(:disabled) { background: var(--paper-warm, rgba(20, 46, 42, 0.06)); border-color: var(--ink, #142e2a); }
 .vb-clear-btn:disabled,
 .cal-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
@@ -601,7 +605,7 @@ function injectBookingStyles() {
 .cal-month-title { text-transform: capitalize; }
 .cal-day.preview-range {
   background: rgba(227, 240, 129, 0.45);
-  border-radius: 6px;
+  border-radius: 0;
 }
 .cal-day.is-today:not(.selected) {
   box-shadow: inset 0 0 0 1px var(--rule-strong, rgba(20, 46, 42, 0.4));
@@ -616,10 +620,13 @@ function injectBookingStyles() {
 .vb-day-spacer { aspect-ratio: 1; }
 .vb-min-pill {
   padding: 5px 12px;
-  border-radius: 999px;
+  border-radius: 0;
+  border: 1px solid var(--rule-strong, rgba(20, 46, 42, 0.24));
   background: rgba(20, 46, 42, 0.06);
-  font-weight: 600;
-  font-size: 0.77rem;
+  font-weight: 650;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 .vb-min-pill.is-summer {
   background: var(--lime, #e3f081);
@@ -649,7 +656,7 @@ function injectBookingStyles() {
 .vb-stepper button {
   width: 32px;
   height: 32px;
-  border-radius: 50%;
+  border-radius: 0;
   border: 1px solid var(--rule-strong, rgba(20, 46, 42, 0.28));
   font-weight: 650;
 }
@@ -665,7 +672,8 @@ function injectBookingStyles() {
 }
 .vb-form-error {
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: 0;
+  border: 1px solid rgba(160, 67, 43, 0.35);
   background: #f8ece6;
   color: var(--red, #a0432b);
   font-size: 0.84rem;
@@ -706,16 +714,16 @@ function injectBookingStyles() {
 .vb-dialog-close {
   width: 34px;
   height: 34px;
-  border-radius: 50%;
-  border: 1px solid var(--rule-strong, rgba(20, 46, 42, 0.24));
+  border-radius: 0;
+  border: 1px solid var(--rule-strong, rgba(20, 46, 42, 0.28));
   font-size: 1.2rem;
   line-height: 1;
   flex: none;
 }
 .vb-dialog-summary {
   background: var(--paper, #f6f3e8);
-  border: 1px solid var(--rule, rgba(20, 46, 42, 0.16));
-  border-radius: 14px;
+  border: 1px solid var(--rule-strong, rgba(20, 46, 42, 0.24));
+  border-radius: 0;
   padding: 14px 16px;
   margin: 14px 0 18px;
   font-size: 0.88rem;
@@ -736,11 +744,13 @@ function injectBookingStyles() {
   align-items: center;
   justify-content: space-between;
   padding: 13px 18px;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 0.92rem;
+  border-radius: 0;
+  font-weight: 650;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   text-decoration: none;
-  border: 1px solid var(--rule-strong, rgba(20, 46, 42, 0.26));
+  border: 1px solid var(--rule-strong, rgba(20, 46, 42, 0.28));
   color: var(--ink, #142e2a);
   background: #ffffff;
 }
@@ -752,7 +762,7 @@ function injectBookingStyles() {
 .vb-dialog-btn.is-lime {
   background: var(--lime, #e3f081);
   color: var(--ink, #142e2a);
-  border-color: rgba(20, 46, 42, 0.2);
+  border-color: var(--ink, #142e2a);
 }
 `;
   document.head.appendChild(style);

@@ -22,12 +22,12 @@
   --rule: rgba(20, 46, 42, 0.16);
   --rule-strong: rgba(20, 46, 42, 0.28);
   --bar: 74px;
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 28px;
-  --shadow-sm: 0 2px 10px rgba(20, 46, 42, 0.06);
-  --shadow-md: 0 14px 36px rgba(20, 46, 42, 0.1);
-  --shadow-lg: 0 28px 64px rgba(10, 26, 23, 0.18);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --shadow-sm: 2px 2px 0 rgba(20, 46, 42, 0.09);
+  --shadow-md: 4px 4px 0 rgba(20, 46, 42, 0.12);
+  --shadow-lg: 8px 8px 0 rgba(10, 26, 23, 0.22);
   --print: url("../assets/images/hero-panorama.jpg");
 }
 
@@ -98,9 +98,9 @@ button {
 }
 
 :is(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
-  outline: 3px solid var(--red);
-  outline-offset: 3px;
-  border-radius: 4px;
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+  border-radius: 0;
 }
 
 .skip {
@@ -111,7 +111,8 @@ button {
   background: var(--ink);
   color: var(--paper);
   padding: 12px 18px;
-  border-radius: var(--radius-sm);
+  border-radius: 0;
+  border: 1px solid var(--paper);
   font-weight: 600;
 }
 .skip:focus {
@@ -164,46 +165,53 @@ button {
   justify-content: center;
   gap: 10px;
   padding: 15px 26px;
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--ink);
   color: var(--paper);
-  font-weight: 600;
-  font-size: 0.94rem;
-  letter-spacing: -0.01em;
-  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid var(--ink);
+  font-weight: 650;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
   white-space: nowrap;
 }
 
 .button:hover {
-  transform: translateY(-1px);
+  transform: translate(-1px, -1px);
   box-shadow: var(--shadow-sm);
 }
 
 .button.bright {
   background: var(--lime);
   color: var(--ink);
+  border-color: var(--lime);
 }
 .button.bright:hover {
   background: var(--lime-deep);
+  border-color: var(--lime-deep);
 }
 
 .button.terracotta {
   background: var(--red);
   color: #fffaf0;
+  border-color: var(--red);
 }
 .button.terracotta:hover {
   background: var(--red-deep);
+  border-color: var(--red-deep);
 }
 
 .button.light {
   background: var(--paper);
   color: var(--ink);
+  border-color: var(--paper);
 }
 
 .button.outline {
   background: transparent;
   color: var(--ink);
-  border: 1.5px solid var(--rule-strong);
+  border: 1px solid var(--rule-strong);
 }
 .button.outline:hover {
   background: rgba(20, 46, 42, 0.06);
@@ -212,7 +220,8 @@ button {
 
 .button.mini {
   padding: 10px 18px;
-  font-size: 0.84rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
 }
 
 .arrow, .textlink, .map-link, .quiet {
@@ -251,10 +260,10 @@ button {
 #mast.solid,
 body:has(#menu:not([hidden])) #mast {
   color: var(--ink);
-  background: rgba(246, 243, 232, 0.92);
+  background: rgba(246, 243, 232, 0.94);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule-strong);
 }
 
 .wordmark {
@@ -336,7 +345,7 @@ body:has(#menu:not([hidden])) #mast .brand-dot {
   align-items: center;
   gap: 5px;
   padding: 8px 11px;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1px solid currentColor;
   min-height: 36px;
 }
@@ -347,10 +356,10 @@ body:has(#menu:not([hidden])) #mast .brand-dot {
   right: 0;
   min-width: 168px;
   padding: 8px;
-  border-radius: 12px;
+  border-radius: 0;
   background: var(--paper-card);
   color: var(--ink);
-  border: 1px solid var(--rule);
+  border: 1px solid var(--rule-strong);
   box-shadow: var(--shadow-md);
   z-index: 60;
 }
@@ -373,7 +382,7 @@ body:has(#menu:not([hidden])) #mast .brand-dot {
   text-align: left;
   padding: 8px 10px;
   min-height: 38px;
-  border-radius: 8px;
+  border-radius: 0;
   font-weight: 550;
   font-size: 0.9rem;
 }
@@ -386,7 +395,7 @@ body:has(#menu:not([hidden])) #mast .brand-dot {
   display: none;
   width: 40px;
   height: 40px;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1px solid currentColor;
   font-size: 20px;
   align-items: center;
@@ -400,7 +409,7 @@ body:has(#menu:not([hidden])) #mast .brand-dot {
   background: var(--paper);
   color: var(--ink);
   padding: 16px var(--g) 28px;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule-strong);
   box-shadow: var(--shadow-md);
   display: grid;
   gap: 4px;
@@ -468,14 +477,15 @@ body:has(#menu:not([hidden])) #mast .brand-dot {
   align-items: center;
   gap: 7px;
   padding: 6px 13px;
-  border-radius: 999px;
+  border-radius: 0;
   background: rgba(246, 243, 232, 0.14);
-  border: 1px solid rgba(246, 243, 232, 0.28);
+  border: 1px solid rgba(246, 243, 232, 0.34);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: #f8f5eb;
 }
 
@@ -568,11 +578,12 @@ body:has(#menu:not([hidden])) #mast .brand-dot {
 
 .villa-facts span {
   padding: 7px 14px;
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--paper-warm);
-  border: 1px solid var(--rule);
-  font-size: 0.84rem;
-  font-weight: 600;
+  border: 1px solid var(--rule-strong);
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
 }
 
 .rating-strip {
@@ -587,11 +598,12 @@ body:has(#menu:not([hidden])) #mast .brand-dot {
   align-items: center;
   gap: 7px;
   padding: 8px 14px;
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--paper-card);
-  border: 1px solid var(--rule);
-  font-size: 0.85rem;
-  font-weight: 600;
+  border: 1px solid var(--rule-strong);
+  font-size: 0.82rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
   box-shadow: var(--shadow-sm);
 }
 
@@ -611,8 +623,8 @@ body:has(#menu:not([hidden])) #mast .brand-dot {
   isolation: isolate;
   height: clamp(340px, 38vw, 600px);
   background: var(--print) center/cover;
-  border-radius: var(--radius-lg);
-  border-top-left-radius: clamp(56px, 9vw, 150px);
+  border-radius: 0;
+  border: 1px solid var(--rule-strong);
   overflow: hidden;
   box-shadow: var(--shadow-md);
 }
@@ -622,8 +634,9 @@ body:has(#menu:not([hidden])) #mast .brand-dot {
   left: 20px;
   bottom: 18px;
   padding: 7px 14px;
-  border-radius: 999px;
-  background: rgba(20, 46, 42, 0.78);
+  border-radius: 0;
+  border: 1px solid rgba(246, 243, 232, 0.25);
+  background: rgba(20, 46, 42, 0.84);
   color: var(--paper);
   backdrop-filter: blur(8px);
 }
@@ -660,13 +673,15 @@ body:has(#menu:not([hidden])) #mast .brand-dot {
 
 .filter-pill {
   padding: 9px 16px;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1px solid var(--rule-strong);
   background: var(--paper-card);
   color: var(--ink);
-  font-size: 0.84rem;
-  font-weight: 600;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  font-size: 0.76rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background 0.18s, color 0.18s, border-color 0.18s;
 }
 
 .filter-pill:hover {
@@ -688,19 +703,20 @@ body:has(#menu:not([hidden])) #mast .brand-dot {
 .gallery-card {
   grid-column: span 4;
   position: relative;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   overflow: hidden;
   background: var(--paper-card);
-  border: 1px solid var(--rule);
+  border: 1px solid var(--rule-strong);
   aspect-ratio: 4 / 3;
   cursor: pointer;
   text-align: left;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .gallery-card:hover {
-  transform: translateY(-3px);
+  transform: translate(-2px, -2px);
   box-shadow: var(--shadow-md);
+  border-color: var(--ink);
 }
 
 .gallery-card.featured {
@@ -770,8 +786,9 @@ body:has(#menu:not([hidden])) #mast .brand-dot {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(20, 46, 42, 0.1);
+  border-radius: 0;
+  border: 1px solid var(--rule);
+  background: rgba(20, 46, 42, 0.08);
 }
 
 .photo-placeholder-art {
@@ -802,8 +819,8 @@ body:has(#menu:not([hidden])) #mast .brand-dot {
 /* Native <dialog> Lightbox */
 dialog.gallery-lightbox {
   padding: 0;
-  border: 0;
-  border-radius: var(--radius-lg);
+  border: 1px solid rgba(246, 243, 232, 0.22);
+  border-radius: 0;
   background: #102421;
   color: var(--paper);
   max-width: min(94vw, 1120px);
@@ -851,7 +868,8 @@ dialog.gallery-lightbox::backdrop {
   transform: translateY(-50%);
   width: 44px;
   height: 44px;
-  border-radius: 999px;
+  border-radius: 0;
+  border: 1px solid rgba(246, 243, 232, 0.28);
   background: rgba(246, 243, 232, 0.16);
   color: #fff;
   font-size: 20px;
@@ -868,7 +886,7 @@ dialog.gallery-lightbox::backdrop {
 .lightbox-close {
   width: 38px;
   height: 38px;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1px solid rgba(246, 243, 232, 0.28);
   color: var(--paper);
   font-size: 20px;
@@ -903,8 +921,8 @@ dialog.gallery-lightbox::backdrop {
 .booking-calendar-card,
 .booking-summary-card {
   background: var(--paper-card);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
   padding: clamp(20px, 2.8vw, 32px);
   box-shadow: var(--shadow-sm);
 }
@@ -932,15 +950,19 @@ dialog.gallery-lightbox::backdrop {
   align-items: center;
   gap: 8px;
   padding: 6px 13px;
-  border-radius: 999px;
+  border-radius: 0;
+  border: 1px solid rgba(28, 76, 47, 0.24);
   background: #e6efe2;
   color: #1c4c2f;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .sync-pill.demo {
   background: #f2ecd6;
+  border-color: rgba(107, 79, 29, 0.28);
   color: #6b4f1d;
 }
 
@@ -964,15 +986,16 @@ dialog.gallery-lightbox::backdrop {
 .cal-nav-btn {
   width: 38px;
   height: 38px;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1px solid var(--rule-strong);
   display: grid;
   place-items: center;
   font-size: 1.1rem;
-  transition: background 0.15s;
+  transition: background 0.15s, border-color 0.15s;
 }
 .cal-nav-btn:hover {
   background: var(--paper-warm);
+  border-color: var(--ink);
 }
 
 .cal-months {
@@ -1007,7 +1030,7 @@ dialog.gallery-lightbox::backdrop {
 
 .cal-day {
   aspect-ratio: 1;
-  border-radius: 10px;
+  border-radius: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1024,7 +1047,7 @@ dialog.gallery-lightbox::backdrop {
 
 .cal-day.in-range {
   background: rgba(227, 240, 129, 0.45);
-  border-radius: 6px;
+  border-radius: 0;
 }
 
 .cal-day.selected {
@@ -1084,7 +1107,7 @@ dialog.gallery-lightbox::backdrop {
 .legend-swatch {
   width: 12px;
   height: 12px;
-  border-radius: 3px;
+  border-radius: 0;
   border: 1px solid var(--rule-strong);
 }
 .legend-swatch.sel { background: var(--ink); border-color: var(--ink); }
@@ -1099,7 +1122,7 @@ dialog.gallery-lightbox::backdrop {
 
 .date-box {
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: 0;
   border: 1px solid var(--rule-strong);
   background: var(--paper);
 }
@@ -1132,7 +1155,7 @@ dialog.gallery-lightbox::backdrop {
 .booking-field :is(input, select, textarea) {
   width: 100%;
   padding: 11px 13px;
-  border-radius: 10px;
+  border-radius: 0;
   border: 1px solid var(--rule-strong);
   background: #fff;
   font-size: 0.92rem;
@@ -1146,7 +1169,7 @@ dialog.gallery-lightbox::backdrop {
 
 .payment-mode-btn {
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: 0;
   border: 1px solid var(--rule-strong);
   background: var(--paper);
   text-align: left;
@@ -1185,7 +1208,8 @@ dialog.gallery-lightbox::backdrop {
 
 .savings-banner {
   padding: 10px 14px;
-  border-radius: 12px;
+  border-radius: 0;
+  border: 1px solid var(--rule-strong);
   background: #e7f0c7;
   color: var(--ink);
   font-size: 0.84rem;
@@ -1206,18 +1230,20 @@ dialog.gallery-lightbox::backdrop {
 
 .pay-chip {
   padding: 4px 9px;
-  border-radius: 6px;
-  border: 1px solid var(--rule);
+  border-radius: 0;
+  border: 1px solid var(--rule-strong);
   background: var(--paper);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--ink-soft);
 }
 
 dialog.booking-modal {
   padding: 28px;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
   background: var(--paper-card);
   color: var(--ink);
   max-width: 520px;
@@ -1338,7 +1364,7 @@ dialog.booking-modal::backdrop {
   display: block;
   width: 3px;
   height: 26px;
-  border-radius: 99px;
+  border-radius: 0;
   background: rgba(255, 255, 255, 0.35);
   transition: background 0.3s, height 0.3s;
 }
@@ -1403,8 +1429,9 @@ dialog.booking-modal::backdrop {
   left: 20px;
   bottom: 18px;
   padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(28, 12, 8, 0.7);
+  border-radius: 0;
+  border: 1px solid rgba(255, 242, 220, 0.22);
+  background: rgba(28, 12, 8, 0.78);
   color: #fff2dc;
 }
 
@@ -1437,8 +1464,8 @@ dialog.booking-modal::backdrop {
 
 .brochure-card {
   background: var(--paper-card);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
   padding: 24px 22px;
   display: grid;
   gap: 12px;
@@ -1447,9 +1474,9 @@ dialog.booking-modal::backdrop {
 }
 
 .brochure-card:hover {
-  transform: translateY(-2px);
+  transform: translate(-2px, -2px);
   box-shadow: var(--shadow-sm);
-  border-color: var(--rule-strong);
+  border-color: var(--ink);
 }
 
 .brochure-num {
@@ -1518,7 +1545,7 @@ dialog.booking-modal::backdrop {
 
 .map-controls select {
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: 0;
   border: 1px solid var(--rule-strong);
   background: var(--paper-card);
   font-weight: 550;
@@ -1578,9 +1605,9 @@ dialog.booking-modal::backdrop {
   justify-content: space-between;
   gap: 16px;
   padding: 20px 24px;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   background: var(--paper-card);
-  border: 1px solid var(--rule);
+  border: 1px solid var(--rule-strong);
 }
 
 .ig-profile {
@@ -1592,7 +1619,8 @@ dialog.booking-modal::backdrop {
 .ig-avatar {
   width: 52px;
   height: 52px;
-  border-radius: 50%;
+  border-radius: 0;
+  border: 1px solid var(--ink);
   background: linear-gradient(135deg, var(--ink), var(--red));
   color: var(--lime);
   display: grid;
@@ -1612,9 +1640,9 @@ dialog.booking-modal::backdrop {
 .ig-tile {
   position: relative;
   aspect-ratio: 4 / 5;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   overflow: hidden;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--rule-strong);
   background: var(--paper-warm);
   display: block;
 }
@@ -1639,7 +1667,8 @@ dialog.booking-modal::backdrop {
 .ig-tag {
   align-self: flex-start;
   padding: 3px 9px;
-  border-radius: 999px;
+  border-radius: 0;
+  border: 1px solid rgba(246, 243, 232, 0.3);
   background: rgba(246, 243, 232, 0.2);
   backdrop-filter: blur(6px);
   font-size: 0.68rem;
@@ -1674,8 +1703,8 @@ dialog.booking-modal::backdrop {
 
 .event-card {
   background: var(--paper-card);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
   padding: 22px;
   display: grid;
   gap: 10px;
@@ -1720,9 +1749,9 @@ dialog.booking-modal::backdrop {
   justify-content: space-between;
   gap: 24px;
   padding: 24px 28px;
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   background: var(--paper-card);
-  border: 1px solid var(--rule);
+  border: 1px solid var(--rule-strong);
   box-shadow: var(--shadow-sm);
   margin-bottom: 28px;
 }
@@ -1736,9 +1765,9 @@ dialog.booking-modal::backdrop {
 .google-g {
   width: 46px;
   height: 46px;
-  border-radius: 12px;
+  border-radius: 0;
   background: #fff;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--rule-strong);
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -1776,8 +1805,8 @@ dialog.booking-modal::backdrop {
 
 .review-card {
   background: var(--paper-card);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
   padding: 24px;
   display: grid;
   gap: 14px;
@@ -1797,7 +1826,8 @@ dialog.booking-modal::backdrop {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: 0;
+  border: 1px solid var(--rule);
   background: var(--paper-warm);
 }
 
@@ -1903,8 +1933,8 @@ dialog.booking-modal::backdrop {
 
 .place, .card {
   background: var(--paper-card);
-  border: 1px solid var(--rule);
-  border-radius: 14px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
   padding: 18px;
   display: grid;
   gap: 8px;
@@ -1924,9 +1954,9 @@ dialog.booking-modal::backdrop {
 
 .bin-card {
   padding: 14px;
-  border-radius: 12px;
+  border-radius: 0;
   background: var(--paper-card);
-  border: 1px solid var(--rule);
+  border: 1px solid var(--rule-strong);
   font-size: 0.9rem;
 }
 
@@ -1938,11 +1968,13 @@ dialog.booking-modal::backdrop {
 
 .journey-tabs button {
   padding: 9px 15px;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1px solid var(--rule-strong);
   background: var(--paper-card);
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .journey-tabs button[aria-pressed="true"] {
@@ -2061,9 +2093,9 @@ footer {
   align-items: center;
   gap: 7px;
   padding: 5px 12px;
-  border-radius: 999px;
+  border-radius: 0;
   background: #f2ecd6;
-  border: 1px solid rgba(160, 67, 43, 0.25);
+  border: 1px solid rgba(160, 67, 43, 0.35);
   color: var(--red-deep);
   font-size: 0.72rem;
   font-weight: 700;
@@ -2079,8 +2111,8 @@ footer {
 
 .bedroom-card {
   background: var(--paper-card);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
   padding: 22px;
   display: grid;
   gap: 10px;
@@ -2101,7 +2133,8 @@ footer {
 
 .bedroom-guests {
   padding: 3px 9px;
-  border-radius: 999px;
+  border-radius: 0;
+  border: 1px solid var(--rule);
   background: var(--paper-warm);
   color: var(--ink);
 }
@@ -2125,9 +2158,10 @@ footer {
 }
 
 .bedroom-tags span {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   padding: 4px 9px;
-  border-radius: 6px;
+  border-radius: 0;
+  border: 1px solid var(--rule);
   background: var(--paper-warm);
   color: var(--ink-soft);
   font-weight: 600;
@@ -2138,8 +2172,8 @@ footer {
    ========================================================================== */
 dialog.legal-modal {
   padding: 0;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
   background: var(--paper-card);
   color: var(--ink);
   max-width: 680px;
@@ -2166,7 +2200,7 @@ dialog.legal-modal::backdrop {
   justify-content: space-between;
   gap: 16px;
   padding: 20px 26px;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule-strong);
   background: var(--paper-warm);
 }
 
@@ -2178,7 +2212,7 @@ dialog.legal-modal::backdrop {
 .legal-close {
   width: 36px;
   height: 36px;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1px solid var(--rule-strong);
   font-size: 20px;
   display: grid;
@@ -2251,7 +2285,7 @@ dialog.legal-modal::backdrop {
     padding: 20px;
     height: 300px;
     width: 100%;
-    border-radius: var(--radius-md);
+    border-radius: 0;
     margin-bottom: 24px;
   }
   .story {

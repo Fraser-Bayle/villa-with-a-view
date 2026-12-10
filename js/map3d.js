@@ -864,6 +864,12 @@ const REGIONAL_ROUTES = [
       fr: "Suisse · Lugano / St-Moritz",
       de: "Schweiz · Lugano / St. Moritz",
     },
+    shortLabels: {
+      en: "Switzerland",
+      it: "Svizzera",
+      fr: "Suisse",
+      de: "Schweiz",
+    },
   },
   {
     id: "valtellina",
@@ -874,6 +880,12 @@ const REGIONAL_ROUTES = [
       it: "Valtellina · Chiavenna",
       fr: "Valteline · Chiavenna",
       de: "Veltlin · Chiavenna",
+    },
+    shortLabels: {
+      en: "Valtellina",
+      it: "Valtellina",
+      fr: "Valteline",
+      de: "Veltlin",
     },
   },
   {
@@ -886,6 +898,12 @@ const REGIONAL_ROUTES = [
       fr: "Milan · MXP / LIN (50–55 min)",
       de: "Mailand · MXP / LIN (50–55 Min.)",
     },
+    shortLabels: {
+      en: "Milan",
+      it: "Milano",
+      fr: "Milan",
+      de: "Mailand",
+    },
   },
   {
     id: "bergamo",
@@ -897,6 +915,12 @@ const REGIONAL_ROUTES = [
       fr: "Bergame · BGY (50 min)",
       de: "Bergamo · BGY (50 Min.)",
     },
+    shortLabels: {
+      en: "Bergamo",
+      it: "Bergamo",
+      fr: "Bergame",
+      de: "Bergamo",
+    },
   },
   {
     id: "varese",
@@ -907,6 +931,12 @@ const REGIONAL_ROUTES = [
       it: "Varese · Lago Maggiore",
       fr: "Varèse · Lac Majeur",
       de: "Varese · Lago Maggiore",
+    },
+    shortLabels: {
+      en: "L. Maggiore",
+      it: "L. Maggiore",
+      fr: "Lac Majeur",
+      de: "L. Maggiore",
     },
   },
 ];
@@ -1555,9 +1585,11 @@ export function initLakeComoMap({
       btn.textContent = copy.filters[id];
     }
 
-    // Perimeter route arrow labels
+    // Perimeter route arrow labels (compact on narrow viewports)
+    const useShort = width > 1 && width < 560;
     for (const item of routeEls.values()) {
-      item.label.textContent = item.route.labels[locale] || item.route.labels.en;
+      const dict = useShort ? item.route.shortLabels : item.route.labels;
+      item.label.textContent = dict[locale] || dict.en;
     }
 
     // Button titles / aria-labels
@@ -1883,17 +1915,24 @@ export function initLakeComoMap({
   // Perimeter Directional Route Arrows to Wider Destinations
   // --------------------------------------------------------------------------
   function updateRouteArrows(project) {
+    if (width < 2 || height < 2) return;
     const cx = width * 0.5;
     const cy = height * 0.52;
-    const padX = width < 640 ? 64 : 112;
-    const padTop = width < 640 ? 66 : 64;
-    const padBottom = width < 640 ? 62 : 34;
+    const isNarrow = width < 560;
+    const padX = isNarrow ? 54 : 114;
+    const padTop = isNarrow ? 64 : 62;
+    const padBottom = isNarrow ? 58 : 34;
 
-    // Hide south/southwest arrows on small screens if detail card is open
     const cardOpen = !card.hidden;
 
     for (const item of routeEls.values()) {
-      const { el, chevron, route } = item;
+      const { el, chevron, label, route } = item;
+      const dict = isNarrow ? route.shortLabels : route.labels;
+      const nextText = dict[locale] || dict.en;
+      if (label.textContent !== nextText) {
+        label.textContent = nextText;
+      }
+
       const [u, v] = toUV(route.lon, route.lat);
       const [px, py] = project(u, v, 240);
       const dx = px - cx;
@@ -1904,8 +1943,8 @@ export function initLakeComoMap({
 
       // Intersect ray from center with inset viewport rectangle
       const halfW = Math.max(40, width * 0.5 - padX);
-      const topLimit = Math.max(30, cy - padTop);
-      const bottomLimit = Math.max(30, height - padBottom - cy);
+      const topLimit = Math.max(28, cy - padTop);
+      const bottomLimit = Math.max(28, height - padBottom - cy);
 
       const tx = ux !== 0 ? (ux > 0 ? halfW / ux : -halfW / ux) : Infinity;
       const ty = uy !== 0 ? (uy > 0 ? bottomLimit / uy : -topLimit / uy) : Infinity;
@@ -1915,14 +1954,15 @@ export function initLakeComoMap({
       let ry = cy + uy * tHit;
 
       // Keep clear of top-left Cartouche, top-right Filters, and bottom-right Controls
-      if (ry < 84 && rx < 225) rx = 232;
-      if (ry < 62 && rx > width - 220) ry = 66;
-      if (ry > height - 140 && rx > width - 135) rx = width - 142;
+      if (ry < 82 && rx < (isNarrow ? 155 : 225)) rx = isNarrow ? 162 : 232;
+      if (!isNarrow && ry < 62 && rx > width - 220) ry = 66;
+      if (ry > height - 135 && rx > width - (isNarrow ? 92 : 135)) rx = width - (isNarrow ? 96 : 142);
 
-      const overlapsCard = cardOpen && rx < 345 && ry > height - 190;
-      el.classList.toggle("is-hidden", overlapsCard || width < 480);
-      el.style.left = `${clamp(rx, 74, width - 74).toFixed(1)}px`;
-      el.style.top = `${clamp(ry, 26, height - 24).toFixed(1)}px`;
+      const overlapsCard = cardOpen && rx < (isNarrow ? width - 72 : 345) && ry > height - 190;
+      el.classList.toggle("is-hidden", overlapsCard);
+      const minX = isNarrow ? 48 : 74;
+      el.style.left = `${clamp(rx, minX, width - minX).toFixed(1)}px`;
+      el.style.top = `${clamp(ry, 24, height - (isNarrow ? 52 : 24)).toFixed(1)}px`;
 
       // Rotate chevron SVG to point along true projected geographic bearing
       const deg = (Math.atan2(uy, ux) * 180) / Math.PI + 90;
@@ -2673,6 +2713,8 @@ export function initLakeComoMap({
     locale = normalizeLocale(code);
     populatePicker();
     syncUI();
+    updateRouteArrows(makeProjector().project);
+    requestRender();
   }
 
   function resetView() {

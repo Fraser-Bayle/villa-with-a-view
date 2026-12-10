@@ -1,7 +1,7 @@
-import { initLakeComoMap } from './map3d.js';
-import { initVilla3D } from './villa3d.js';
-import { initBookingSystem } from './booking.js';
-import { initSections } from './sections.js';
+import { initLakeComoMap } from './map3d.js?v=3';
+import { initVilla3D } from './villa3d.js?v=3';
+import { initBookingSystem } from './booking.js?v=3';
+import { initSections } from './sections.js?v=3';
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => Array.from(document.querySelectorAll(selector));
@@ -332,27 +332,18 @@ sectionsController = initSections({
   getLocale,
 });
 
-// Lazy-init 3D architectural villa mockup when scrolled into view
+// Mount 3D architectural villa mockup eagerly so it always renders reliably
 const villa3dRoot = $('#villa3d-root');
 function ensureVilla3D() {
   if (villa3dController || !villa3dRoot) return villa3dController;
-  villa3dController = initVilla3D({ containerEl: villa3dRoot, getLocale });
+  try {
+    villa3dController = initVilla3D({ containerEl: villa3dRoot, getLocale });
+  } catch (err) {
+    console.error('Failed to initialize 3D villa mockup:', err);
+  }
   return villa3dController;
 }
-if (villa3dRoot && 'IntersectionObserver' in window) {
-  const villaObserver = new IntersectionObserver(
-    (entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        ensureVilla3D();
-        villaObserver.disconnect();
-      }
-    },
-    { rootMargin: '220px' }
-  );
-  villaObserver.observe(villa3dRoot);
-} else {
-  ensureVilla3D();
-}
+ensureVilla3D();
 
 // Lazy-init 3D map when scrolled into view
 const terrainSection = $('#terrain');

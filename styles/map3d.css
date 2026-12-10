@@ -22,7 +22,7 @@
   width: 100%;
   height: 100%;
   min-height: 520px;
-  border-radius: 16px;
+  border-radius: 0;
   overflow: hidden;
   background: radial-gradient(circle at 50% 42%, #f7f0dc 0%, #eadcb9 68%, #decba0 100%);
   border: 1px solid rgba(20, 46, 42, 0.18);
@@ -68,7 +68,7 @@
 .map3d-routes {
   position: absolute;
   inset: 0;
-  z-index: 5;
+  z-index: 12;
   pointer-events: none;
   overflow: hidden;
 }
@@ -80,19 +80,18 @@
   align-items: center;
   gap: 5px;
   padding: 3px 9px 3px 7px;
-  border-radius: 999px;
-  background: rgba(250, 246, 234, 0.88);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  border: 1px solid rgba(20, 46, 42, 0.32);
-  box-shadow: 0 2px 8px rgba(20, 46, 42, 0.12);
+  border-radius: 0;
+  background: #faf6ea;
+  border: 1.5px solid #142e2a;
+  box-shadow: 2px 2px 0 rgba(20, 46, 42, 0.18);
   font-family: var(--map-font-serif);
   font-style: italic;
-  font-weight: 600;
-  font-size: 0.78rem;
+  font-weight: 700;
+  font-size: 0.8rem;
   line-height: 1.15;
   letter-spacing: 0.01em;
-  color: var(--map-ink-soft);
+  color: #142e2a;
+  opacity: 1;
   white-space: nowrap;
   transition: opacity 200ms ease;
 }
@@ -128,11 +127,11 @@
   background: rgba(250, 246, 234, 0.92);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1.5px solid rgba(20, 46, 42, 0.42);
-  outline: 1px solid rgba(20, 46, 42, 0.18);
+  border: 1.5px solid #142e2a;
+  outline: 1px solid rgba(20, 46, 42, 0.25);
   outline-offset: -4px;
-  border-radius: 4px;
-  box-shadow: var(--map-shadow-sm);
+  border-radius: 0;
+  box-shadow: 2px 2px 0 rgba(20, 46, 42, 0.18);
   text-align: center;
 }
 
@@ -192,8 +191,8 @@
 
 .map3d-filter-btn {
   appearance: none;
-  border: 1px solid rgba(20, 46, 42, 0.24);
-  background: rgba(250, 246, 234, 0.9);
+  border: 1px solid #142e2a;
+  background: rgba(250, 246, 234, 0.94);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: var(--map-ink);
@@ -202,9 +201,9 @@
   font-weight: 600;
   letter-spacing: 0.02em;
   padding: 5px 10px;
-  border-radius: 999px;
+  border-radius: 0;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(20, 46, 42, 0.08);
+  box-shadow: 2px 2px 0 rgba(20, 46, 42, 0.14);
   transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 140ms ease;
 }
 
@@ -239,7 +238,7 @@
   transform: translate(-50%, -100%);
   pointer-events: auto;
   appearance: none;
-  border: 1px solid rgba(20, 46, 42, 0.55);
+  border: 1px solid #142e2a;
   background: var(--map-parchment);
   color: var(--map-ink);
   font-family: var(--map-font-sans);
@@ -249,9 +248,9 @@
   letter-spacing: 0.01em;
   white-space: nowrap;
   padding: 3px 8px;
-  border-radius: 3px;
+  border-radius: 0;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(20, 46, 42, 0.16), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  box-shadow: 2px 2px 0 rgba(20, 46, 42, 0.18);
   transition: transform 150ms ease, background-color 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
 }
 
@@ -399,13 +398,13 @@
 .map3d-controls {
   display: flex;
   flex-direction: column;
-  border-radius: 10px;
+  border-radius: 0;
   overflow: hidden;
-  border: 1px solid rgba(20, 46, 42, 0.26);
-  background: rgba(250, 246, 234, 0.92);
+  border: 1px solid #142e2a;
+  background: rgba(250, 246, 234, 0.94);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  box-shadow: var(--map-shadow-sm);
+  box-shadow: 2px 2px 0 rgba(20, 46, 42, 0.18);
 }
 
 .map3d-ctrl-btn {
@@ -445,15 +444,15 @@
   position: absolute;
   left: 14px;
   bottom: 14px;
-  z-index: 8;
+  z-index: 14;
   width: min(326px, calc(100% - 76px));
   padding: 14px 16px 13px;
-  border-radius: 12px;
-  background: rgba(250, 246, 234, 0.96);
+  border-radius: 0;
+  background: rgba(250, 246, 234, 0.97);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(20, 46, 42, 0.24);
-  box-shadow: var(--map-shadow);
+  border: 1.5px solid #142e2a;
+  box-shadow: 3px 3px 0 rgba(20, 46, 42, 0.2);
   color: var(--map-ink);
   animation: map3dCardIn 190ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -492,7 +491,7 @@
   display: inline-flex;
   align-items: center;
   padding: 2px 7px;
-  border-radius: 999px;
+  border-radius: 0;
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -533,8 +532,8 @@
   flex: 0 0 auto;
   width: 24px;
   height: 24px;
-  border-radius: 50%;
-  border: 1px solid rgba(20, 46, 42, 0.18);
+  border-radius: 0;
+  border: 1px solid rgba(20, 46, 42, 0.35);
   background: transparent;
   color: var(--map-ink-soft);
   font-size: 0.95rem;
@@ -585,11 +584,11 @@
   align-items: center;
   gap: 4px;
   padding: 5px 11px;
-  border-radius: 999px;
+  border-radius: 0;
   font-size: 0.74rem;
   font-weight: 600;
   text-decoration: none;
-  border: 1px solid rgba(20, 46, 42, 0.25);
+  border: 1px solid #142e2a;
   color: var(--map-ink);
   background: #ffffff;
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
@@ -614,11 +613,11 @@
 .map3d-card-btn {
   appearance: none;
   padding: 5px 10px;
-  border-radius: 999px;
+  border-radius: 0;
   font-family: var(--map-font-sans);
   font-size: 0.72rem;
   font-weight: 600;
-  border: 1px solid rgba(20, 46, 42, 0.2);
+  border: 1px solid rgba(20, 46, 42, 0.35);
   background: transparent;
   color: var(--map-ink-soft);
   cursor: pointer;
@@ -638,9 +637,9 @@
   z-index: 5;
   pointer-events: none;
   padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(250, 246, 234, 0.82);
-  border: 1px solid rgba(20, 46, 42, 0.14);
+  border-radius: 0;
+  background: rgba(250, 246, 234, 0.9);
+  border: 1px solid rgba(20, 46, 42, 0.28);
   font-size: 0.68rem;
   font-weight: 500;
   color: var(--map-ink-soft);
@@ -656,7 +655,7 @@
 @media (max-width: 720px) {
   .map3d-root {
     min-height: 460px;
-    border-radius: 12px;
+    border-radius: 0;
   }
 
   .map3d-cartouche {
