@@ -57,7 +57,7 @@ export function getSeasonTier(date) {
 export const SITE_CONFIG = Object.freeze({
   property: Object.freeze({
     name: 'Villa with a View',
-    location: 'Longone al Segrino, Lake Como, Italy',
+    location: 'Via Giuseppe Parini 23, 22030 Longone al Segrino CO, Italy',
     cin: 'IT013134C2GLITHAA3',
     maxGuests: 16,
     bedrooms: 5,
@@ -80,7 +80,7 @@ export const SITE_CONFIG = Object.freeze({
     // Find it via https://developers.google.com/maps/documentation/places/web-service/place-id
     placeId: '',
     businessProfileUrl:
-      'https://www.google.com/maps/search/?api=1&query=Villa+with+a+View+Longone+al+Segrino',
+      'https://www.google.com/maps/place/Villa+with+a+View+-+Longone+al+Segrino/@45.8134748,9.2511016,782m/data=!3m1!1e3!4m15!1m8!3m7!1s0x4786a180eb386f25:0x1e08bf1e690697ef!2sVilla+with+a+View+-+Longone+al+Segrino!8m2!3d45.8134575!4d9.2512265!10e5!16s%2Fg%2F11rgc0xk4q!3m5!1s0x4786a180eb386f25:0x1e08bf1e690697ef!8m2!3d45.8134575!4d9.2512265!16s%2Fg%2F11rgc0xk4q',
     writeReviewUrl:
       'https://search.google.com/local/writereview?placeid=YOUR_GOOGLE_PLACE_ID',
     reviewsEndpoint: '/api/google-reviews',

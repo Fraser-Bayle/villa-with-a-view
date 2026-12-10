@@ -6,9 +6,9 @@
 export const MAP_CATALOG = {
   villa: {
     name: "Villa with a View",
-    lat: 45.81588,
-    lon: 9.25036,
-    area: "Longone al Segrino",
+    lat: 45.8134575,
+    lon: 9.2512265,
+    area: "Via Giuseppe Parini 23 · Longone al Segrino",
     kind: "villa",
     distanceFromVilla: { en: "Home base", it: "La villa", fr: "Votre villa", de: "Ihre Villa" },
     summary: {
