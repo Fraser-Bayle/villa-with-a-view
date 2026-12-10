@@ -1,7 +1,7 @@
-import { initLakeComoMap } from './map3d.js?v=5';
-import { initVilla3D } from './villa3d.js?v=5';
-import { initBookingSystem } from './booking.js?v=5';
-import { initSections } from './sections.js?v=5';
+import { initLakeComoMap } from './map3d.js?v=6';
+import { initVilla3D } from './villa3d.js?v=6';
+import { initBookingSystem } from './booking.js?v=6';
+import { initSections } from './sections.js?v=6';
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => Array.from(document.querySelectorAll(selector));
@@ -62,11 +62,17 @@ function getLocale() {
 const menu = $('#menu');
 const menuButton = $('#menu-btn');
 
-function showMenu(open) {
+function showMenu(open, returnFocus = false) {
   if (!menu || !menuButton) return;
+  if (open) toggleLocales(false);
   menu.hidden = !open;
   menuButton.setAttribute('aria-expanded', String(open));
   menuButton.textContent = open ? '×' : '☰';
+  document.body.classList.toggle('menu-open', open);
+  document.documentElement.classList.toggle('menu-open', open);
+  if (!open && returnFocus) {
+    menuButton.focus();
+  }
 }
 
 menuButton?.addEventListener('click', () => showMenu(menu.hidden));
@@ -75,8 +81,7 @@ menu?.addEventListener('click', (event) => {
 });
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && menu && !menu.hidden) {
-    showMenu(false);
-    menuButton?.focus();
+    showMenu(false, true);
   }
 });
 matchMedia('(min-width: 1121px)').addEventListener('change', (event) => {
@@ -153,6 +158,7 @@ function initialLocale() {
 
 function toggleLocales(open, returnFocus = false) {
   if (!localeList || !languageButton) return;
+  if (open && menu && !menu.hidden) showMenu(false);
   localeList.hidden = !open;
   languageButton.setAttribute('aria-expanded', String(open));
   if (open) {
@@ -180,6 +186,9 @@ localeOptions.forEach((option) => {
 });
 
 document.addEventListener('click', (event) => {
+  if (menu && !menu.hidden && !event.target.closest('#menu') && !event.target.closest('#menu-btn')) {
+    showMenu(false);
+  }
   if (localeList && !localeList.hidden && !event.target.closest('.locale-control')) {
     toggleLocales(false);
   }

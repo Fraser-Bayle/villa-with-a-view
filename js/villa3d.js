@@ -10,10 +10,13 @@ const LOCALE_STRINGS = {
     legendTitle: 'Architectural Study',
     legendScale: 'Longone al Segrino',
     legendSolid: 'Modelled from exterior photo & villa guide',
+    legendSolidShort: 'Verified solid',
     legendWire: 'Wireframe · Pending full exterior photography',
+    legendWireShort: 'CAD wireframe',
     modeHybrid: 'Hybrid (Verified + Wireframe)',
     modeHybridShort: 'Hybrid',
     modeWire: 'Full Wireframe',
+    modeWireShort: 'Wireframe',
     presets: {
       pool: 'Infinity Pool & Portico',
       garden: '30° Bank & Loungers',
@@ -24,10 +27,13 @@ const LOCALE_STRINGS = {
       zoomIn: 'Zoom in',
       zoomOut: 'Zoom out',
       reset: 'Reset',
+      resetShort: 'Reset',
       orbit: 'Auto-Orbit',
+      orbitShort: 'Orbit',
       close: 'Close details',
     },
     hint: 'Drag to orbit · Scroll to zoom · Click markers to inspect',
+    hintTouch: 'Drag to orbit · Pinch to zoom · Tap markers to inspect',
     badgeVerified: 'Verified from satellite & photos',
     badgeMassing: 'Verified architecture',
     badgeWireframe: 'Wireframe · Woodland side',
@@ -75,10 +81,13 @@ const LOCALE_STRINGS = {
     legendTitle: 'Studio Architettonico',
     legendScale: 'Longone al Segrino',
     legendSolid: 'Modellato da foto esterna e guida della villa',
+    legendSolidShort: 'Solido',
     legendWire: 'Wireframe · In attesa di fotografie esterne complete',
+    legendWireShort: 'Wireframe',
     modeHybrid: 'Ibrido (Verificato + Wireframe)',
     modeHybridShort: 'Ibrido',
     modeWire: 'Solo Wireframe',
+    modeWireShort: 'Wireframe',
     presets: {
       pool: 'Vista Foto / Piscina',
       garden: 'Portico & Scale',
@@ -89,10 +98,13 @@ const LOCALE_STRINGS = {
       zoomIn: 'Ingrandisci',
       zoomOut: 'Riduci',
       reset: 'Ripristina',
+      resetShort: 'Reset',
       orbit: 'Auto-Orbita',
+      orbitShort: 'Orbita',
       close: 'Chiudi dettagli',
     },
     hint: 'Trascina per ruotare · Scorri per zoom · Tocca i punti',
+    hintTouch: 'Trascina per ruotare · Pizzica per zoom · Tocca i punti',
     badgeVerified: 'Verificato da foto',
     badgeMassing: 'Architettura verificata',
     badgeWireframe: 'Wireframe · In attesa di foto',
@@ -140,10 +152,13 @@ const LOCALE_STRINGS = {
     legendTitle: 'Étude Architecturale',
     legendScale: 'Longone al Segrino',
     legendSolid: 'Modélisé d’après la photo extérieure et le guide',
+    legendSolidShort: 'Plein',
     legendWire: 'Fil de fer · En attente de photos extérieures complètes',
+    legendWireShort: 'Fil de fer',
     modeHybrid: 'Hybride (Confirmé + Fil de fer)',
     modeHybridShort: 'Hybride',
     modeWire: 'Tout Fil de fer',
+    modeWireShort: 'Fil de fer',
     presets: {
       pool: 'Angle Photo / Piscine',
       garden: 'Portique & Escalier',
@@ -154,10 +169,13 @@ const LOCALE_STRINGS = {
       zoomIn: 'Zoomer',
       zoomOut: 'Dézoomer',
       reset: 'Réinitialiser',
+      resetShort: 'Réinit.',
       orbit: 'Auto-Orbite',
+      orbitShort: 'Orbite',
       close: 'Fermer les détails',
     },
     hint: 'Glissez pour pivoter · Molette pour zoomer · Cliquez les repères',
+    hintTouch: 'Glissez pour pivoter · Pincez pour zoomer · Touchez les repères',
     badgeVerified: 'Confirmé par photo',
     badgeMassing: 'Architecture confirmée',
     badgeWireframe: 'Fil de fer · Photos à venir',
@@ -205,10 +223,13 @@ const LOCALE_STRINGS = {
     legendTitle: 'Architekturstudie',
     legendScale: 'Longone al Segrino',
     legendSolid: 'Nach Außenfoto & Hausguide modelliert',
+    legendSolidShort: 'Massiv',
     legendWire: 'Wireframe · Vollständige Außenfotos ausstehend',
+    legendWireShort: 'Wireframe',
     modeHybrid: 'Hybrid (Bestätigt + Wireframe)',
     modeHybridShort: 'Hybrid',
     modeWire: 'Komplett Wireframe',
+    modeWireShort: 'Wireframe',
     presets: {
       pool: 'Fotowinkel / Pool',
       garden: 'Portikus & Treppe',
@@ -219,10 +240,13 @@ const LOCALE_STRINGS = {
       zoomIn: 'Vergrößern',
       zoomOut: 'Verkleinern',
       reset: 'Zurücksetzen',
+      resetShort: 'Zurück',
       orbit: 'Auto-Orbit',
+      orbitShort: 'Orbit',
       close: 'Details schließen',
     },
     hint: 'Ziehen zum Drehen · Scrollen zum Zoomen · Marker anklicken',
+    hintTouch: 'Ziehen zum Drehen · Zoomen per Geste · Marker antippen',
     badgeVerified: 'Durch Foto bestätigt',
     badgeMassing: 'Architektur bestätigt',
     badgeWireframe: 'Wireframe · Fotos ausstehend',
@@ -1294,8 +1318,46 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
   }
 
   // ==========================================================================
-  // Localization & HUD Sync
+  // Localization, Cached HUD Exclusion Boxes & HUD Sync
   // ==========================================================================
+  let hudExclusionRects = [];
+  const pinSizeCache = new Map();
+
+  function updateHudExclusionRects() {
+    const pad = 6;
+    hudExclusionRects = [];
+    const rootRect = containerEl.getBoundingClientRect();
+    if (rootRect.width > 0 && rootRect.height > 0) {
+      const topRect = hudTop.getBoundingClientRect();
+      const botRect = hudBottom.getBoundingClientRect();
+      const hudTopBottom = Math.max(0, topRect.bottom - rootRect.top);
+      const hudBottomTop = Math.min(rootRect.height, botRect.top - rootRect.top);
+      const calloutTop = Math.ceil(hudTopBottom + 8);
+      const calloutMaxH = Math.max(120, Math.floor(hudBottomTop - hudTopBottom - 16));
+      containerEl.style.setProperty('--v3d-callout-top', `${calloutTop}px`);
+      containerEl.style.setProperty('--v3d-callout-max-h', `${calloutMaxH}px`);
+
+      for (const el of [legend, modeToggle, presetsWrap, controlsWrap, calloutEl]) {
+        if (!el || el.hidden) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0) continue;
+        hudExclusionRects.push({
+          left: r.left - rootRect.left - pad,
+          top: r.top - rootRect.top - pad,
+          right: r.right - rootRect.left + pad,
+          bottom: r.bottom - rootRect.top + pad,
+        });
+      }
+    }
+    for (const hs of HOTSPOT_DEFS) {
+      const pin = pinElements.get(hs.id);
+      if (!pin) continue;
+      const pw = pin.offsetWidth || 120;
+      const ph = pin.offsetHeight || 28;
+      pinSizeCache.set(hs.id, { w: pw, h: ph });
+    }
+  }
+
   function getStrings() {
     return LOCALE_STRINGS[locale] || LOCALE_STRINGS.en;
   }
@@ -1351,7 +1413,9 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
     for (const [hid, pin] of pinElements.entries()) {
       pin.classList.toggle('is-active', hid === id);
     }
+    updateHudExclusionRects();
     renderCallout();
+    updateHudExclusionRects();
   }
 
   function closeCallout() {
@@ -1360,6 +1424,7 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
     for (const pin of pinElements.values()) {
       pin.classList.remove('is-active');
     }
+    updateHudExclusionRects();
   }
 
   function syncPresetButtons() {
@@ -1374,12 +1439,22 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
     canvas.setAttribute('aria-label', s.ariaCanvas);
     legend.querySelector('[data-v3d="legendTitle"]').textContent = s.legendTitle;
     legend.querySelector('[data-v3d="legendScale"]').textContent = s.legendScale;
-    legend.querySelector('[data-v3d="legendSolid"]').textContent = s.legendSolid;
-    legend.querySelector('[data-v3d="legendWire"]').textContent = s.legendWire;
 
-    const compact = containerEl.clientWidth > 0 && containerEl.clientWidth < 680;
-    btnHybrid.textContent = compact ? s.modeHybridShort : s.modeHybrid;
-    btnWire.textContent = s.modeWire;
+    const cw = containerEl.clientWidth || width;
+    const ch = containerEl.clientHeight || height;
+    const compactMode = (cw > 0 && cw < 760) || (ch > 0 && ch < 460);
+    const compactOrbit = cw > 0 && cw < 460;
+    const compactReset = cw > 0 && cw < 400;
+
+    legend.querySelector('[data-v3d="legendSolid"]').textContent = compactMode
+      ? s.legendSolidShort
+      : s.legendSolid;
+    legend.querySelector('[data-v3d="legendWire"]').textContent = compactMode
+      ? s.legendWireShort
+      : s.legendWire;
+
+    btnHybrid.textContent = compactMode ? s.modeHybridShort : s.modeHybrid;
+    btnWire.textContent = compactMode ? s.modeWireShort : s.modeWire;
 
     for (const [key, btn] of Object.entries(presetButtons)) {
       btn.textContent = s.presets[key];
@@ -1387,9 +1462,15 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
 
     btnZoomIn.setAttribute('aria-label', s.controls.zoomIn);
     btnZoomOut.setAttribute('aria-label', s.controls.zoomOut);
-    btnReset.textContent = s.controls.reset;
-    btnOrbit.textContent = s.controls.orbit;
-    hintEl.textContent = s.hint;
+    btnReset.textContent = compactReset ? s.controls.resetShort : s.controls.reset;
+    btnReset.setAttribute('aria-label', s.controls.reset);
+    btnOrbit.textContent = compactOrbit ? s.controls.orbitShort : s.controls.orbit;
+    btnOrbit.setAttribute('aria-label', s.controls.orbit);
+
+    const isTouchDevice =
+      Boolean(window.matchMedia?.('(pointer: coarse)')?.matches) ||
+      (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0);
+    hintEl.textContent = isTouchDevice ? s.hintTouch || s.hint : s.hint;
 
     for (const hs of HOTSPOT_DEFS) {
       const pin = pinElements.get(hs.id);
@@ -1400,6 +1481,7 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
     }
 
     renderCallout();
+    updateHudExclusionRects();
   }
 
   let hintDismissed = false;
@@ -1481,17 +1563,55 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
 
   const MIN_PITCH = (12 * Math.PI) / 180;
   const MAX_PITCH = (68 * Math.PI) / 180;
-  let dragging = false;
-  let pointerId = null;
+  const activePointers = new Map();
+  let gestureMode = 'none'; // 'none' | 'orbit' | 'pinch'
   let lastX = 0;
   let lastY = 0;
+  let pinchPrevDist = 0;
+  let pinchPrevMidX = 0;
+  let pinchPrevMidY = 0;
+  let tapCandidate = false;
+  let tapMoved = false;
+
+  function getTwoPointers() {
+    const iter = activePointers.values();
+    return [iter.next().value, iter.next().value];
+  }
+
+  function panTargetBy(dx, dy) {
+    const cosP = Math.cos(cam.pitch);
+    const sinP = Math.sin(cam.pitch);
+    const sinY = Math.sin(cam.yaw);
+    const cosY = Math.cos(cam.yaw);
+    const rightX = cosY;
+    const rightZ = -sinY;
+    const upX = -sinP * sinY;
+    const upY = cosP;
+    const upZ = -sinP * cosY;
+    const panScale = 0.032 / Math.max(0.5, cam.zoom);
+
+    cam.targetGoal[0] = clamp(
+      cam.targetGoal[0] - dx * panScale * rightX + dy * panScale * upX,
+      -12,
+      12
+    );
+    cam.targetGoal[1] = clamp(cam.targetGoal[1] + dy * panScale * upY, -2, 6);
+    cam.targetGoal[2] = clamp(
+      cam.targetGoal[2] - dx * panScale * rightZ + dy * panScale * upZ,
+      -8,
+      16
+    );
+  }
 
   const onPointerDown = (e) => {
-    if (e.button !== 0 && e.pointerType === 'mouse') return;
-    dragging = true;
-    pointerId = e.pointerId;
-    lastX = e.clientX;
-    lastY = e.clientY;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    activePointers.set(e.pointerId, {
+      x: e.clientX,
+      y: e.clientY,
+      startX: e.clientX,
+      startY: e.clientY,
+      type: e.pointerType,
+    });
     cam.velYaw = 0;
     cam.velPitch = 0;
     if (autoOrbit) {
@@ -1500,39 +1620,109 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
     }
     canvas.classList.add('is-dragging');
     try {
-      canvas.setPointerCapture(pointerId);
+      canvas.setPointerCapture(e.pointerId);
     } catch {
       // ignore
     }
     dismissHint();
+
+    if (activePointers.size === 1) {
+      gestureMode = 'orbit';
+      lastX = e.clientX;
+      lastY = e.clientY;
+      tapCandidate = true;
+      tapMoved = false;
+    } else if (activePointers.size >= 2) {
+      gestureMode = 'pinch';
+      tapCandidate = false;
+      tapMoved = true;
+      const [p1, p2] = getTwoPointers();
+      pinchPrevDist = Math.max(10, Math.hypot(p2.x - p1.x, p2.y - p1.y));
+      pinchPrevMidX = (p1.x + p2.x) * 0.5;
+      pinchPrevMidY = (p1.y + p2.y) * 0.5;
+    }
   };
 
   const onPointerMove = (e) => {
-    if (!dragging || e.pointerId !== pointerId) return;
-    const dx = e.clientX - lastX;
-    const dy = e.clientY - lastY;
-    lastX = e.clientX;
-    lastY = e.clientY;
+    const ptr = activePointers.get(e.pointerId);
+    if (!ptr) return;
+    ptr.x = e.clientX;
+    ptr.y = e.clientY;
 
-    const rotScale = 0.0068;
-    cam.yawTarget -= dx * rotScale;
-    cam.pitchTarget = clamp(cam.pitchTarget + dy * rotScale * 0.85, MIN_PITCH, MAX_PITCH);
-    cam.velYaw = -dx * rotScale * 0.42;
-    cam.velPitch = dy * rotScale * 0.3;
-    activePreset = '';
-    syncPresetButtons();
+    if (activePointers.size === 1 && gestureMode === 'orbit') {
+      const totalDist = Math.hypot(ptr.x - ptr.startX, ptr.y - ptr.startY);
+      if (totalDist >= 6) tapMoved = true;
+
+      const dx = ptr.x - lastX;
+      const dy = ptr.y - lastY;
+      lastX = ptr.x;
+      lastY = ptr.y;
+
+      const rotScale = 0.0068;
+      cam.yawTarget -= dx * rotScale;
+      cam.pitchTarget = clamp(cam.pitchTarget + dy * rotScale * 0.85, MIN_PITCH, MAX_PITCH);
+      cam.velYaw = -dx * rotScale * 0.42;
+      cam.velPitch = dy * rotScale * 0.3;
+      if (tapMoved) {
+        activePreset = '';
+        syncPresetButtons();
+      }
+    } else if (activePointers.size >= 2) {
+      const [p1, p2] = getTwoPointers();
+      const dist = Math.max(10, Math.hypot(p2.x - p1.x, p2.y - p1.y));
+      const midX = (p1.x + p2.x) * 0.5;
+      const midY = (p1.y + p2.y) * 0.5;
+      const ratio = dist / Math.max(10, pinchPrevDist);
+
+      cam.zoomTarget = clamp(cam.zoomTarget * ratio, 0.65, 1.95);
+      panTargetBy(midX - pinchPrevMidX, midY - pinchPrevMidY);
+
+      pinchPrevDist = dist;
+      pinchPrevMidX = midX;
+      pinchPrevMidY = midY;
+      activePreset = '';
+      syncPresetButtons();
+    }
   };
 
   const onPointerUp = (e) => {
-    if (!dragging || e.pointerId !== pointerId) return;
-    dragging = false;
-    canvas.classList.remove('is-dragging');
+    if (!activePointers.has(e.pointerId)) return;
+    const wasTap =
+      e.type === 'pointerup' &&
+      activePointers.size === 1 &&
+      gestureMode === 'orbit' &&
+      tapCandidate &&
+      !tapMoved;
+
+    activePointers.delete(e.pointerId);
     try {
-      canvas.releasePointerCapture(pointerId);
+      canvas.releasePointerCapture(e.pointerId);
     } catch {
       // ignore
     }
-    pointerId = null;
+
+    if (activePointers.size >= 2) {
+      const [p1, p2] = getTwoPointers();
+      pinchPrevDist = Math.max(10, Math.hypot(p2.x - p1.x, p2.y - p1.y));
+      pinchPrevMidX = (p1.x + p2.x) * 0.5;
+      pinchPrevMidY = (p1.y + p2.y) * 0.5;
+      gestureMode = 'pinch';
+    } else if (activePointers.size === 1) {
+      const remaining = activePointers.values().next().value;
+      lastX = remaining.x;
+      lastY = remaining.y;
+      gestureMode = 'orbit';
+      tapCandidate = false;
+      cam.velYaw = 0;
+      cam.velPitch = 0;
+    } else {
+      gestureMode = 'none';
+      tapCandidate = false;
+      canvas.classList.remove('is-dragging');
+      if (wasTap && activeHotspotId) {
+        closeCallout();
+      }
+    }
   };
 
   const onWheel = (e) => {
@@ -1599,8 +1789,8 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
 
   function resize() {
     const rect = containerEl.getBoundingClientRect();
-    width = Math.max(320, Math.round(rect.width));
-    height = Math.max(320, Math.round(rect.height));
+    width = Math.max(160, Math.round(rect.width));
+    height = Math.max(200, Math.round(rect.height));
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
@@ -1630,11 +1820,12 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
     const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
     lastTime = now;
 
-    if (autoOrbit && !dragging && !prefersReducedMotion) {
+    const isInteracting = activePointers.size > 0;
+    if (autoOrbit && !isInteracting && !prefersReducedMotion) {
       cam.yawTarget += dt * 0.14;
     }
 
-    if (!dragging) {
+    if (!isInteracting) {
       if (Math.abs(cam.velYaw) > 0.0002 || Math.abs(cam.velPitch) > 0.0002) {
         cam.yawTarget += cam.velYaw;
         cam.pitchTarget = clamp(cam.pitchTarget + cam.velPitch, MIN_PITCH, MAX_PITCH);
@@ -1851,16 +2042,116 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
       }
     }
 
+    const edgeMargin = 8;
+    const siblingGap = 4;
+    const maxDrift = Math.max(110, width * 0.34);
+    const rectsOverlap = (a, b) =>
+      !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
+
+    const projectedPins = [];
     for (const hs of HOTSPOT_DEFS) {
       const pin = pinElements.get(hs.id);
       if (!pin) continue;
       const pr = project(hs.pos);
-      if (!pr || pr.x < 16 || pr.x > width - 16 || pr.y < 16 || pr.y > height - 16) {
+      if (!pr || pr.x < -36 || pr.x > width + 36 || pr.y < -36 || pr.y > height + 36) {
         pin.classList.add('is-hidden');
         continue;
       }
+      projectedPins.push({ hs, pin, pr });
+    }
+
+    projectedPins.sort((a, b) => {
+      if (a.hs.id === activeHotspotId) return -1;
+      if (b.hs.id === activeHotspotId) return 1;
+      return a.pr.z - b.pr.z;
+    });
+
+    const placedPinRects = [];
+    for (const { hs, pin, pr } of projectedPins) {
+      const size = pinSizeCache.get(hs.id) || { w: 120, h: 28 };
+      const hw = size.w * 0.5;
+      const hh = size.h * 0.5;
+      const minX = hw + edgeMargin;
+      const maxX = Math.max(minX, width - hw - edgeMargin);
+      const minY = hh + edgeMargin;
+      const maxY = Math.max(minY, height - hh - edgeMargin);
+
+      const baseX = clamp(pr.x, minX, maxX);
+      const baseY = clamp(pr.y, minY, maxY);
+
+      const candidates = [
+        [baseX, baseY],
+        [baseX, baseY - (size.h + 6)],
+        [baseX, baseY + (size.h + 6)],
+        [baseX, baseY - (size.h + 6) * 1.85],
+        [baseX, baseY + (size.h + 6) * 1.85],
+        [baseX + size.w * 0.52, baseY],
+        [baseX - size.w * 0.52, baseY],
+        [baseX + size.w * 0.42, baseY - (size.h + 6)],
+        [baseX - size.w * 0.42, baseY - (size.h + 6)],
+        [baseX + size.w * 0.42, baseY + (size.h + 6)],
+        [baseX - size.w * 0.42, baseY + (size.h + 6)],
+      ];
+
+      for (const box of hudExclusionRects) {
+        const probe = {
+          left: baseX - hw,
+          top: baseY - hh,
+          right: baseX + hw,
+          bottom: baseY + hh,
+        };
+        if (rectsOverlap(probe, box)) {
+          candidates.push([baseX, box.top - hh - 2], [baseX, box.bottom + hh + 2]);
+        }
+      }
+
+      let chosen = null;
+      for (const [rawX, rawY] of candidates) {
+        const cx = clamp(rawX, minX, maxX);
+        const cy = clamp(rawY, minY, maxY);
+        if (Math.hypot(cx - pr.x, cy - pr.y) > maxDrift) continue;
+
+        const candRect = {
+          left: cx - hw,
+          top: cy - hh,
+          right: cx + hw,
+          bottom: cy + hh,
+        };
+
+        let blocked = false;
+        for (const box of hudExclusionRects) {
+          if (rectsOverlap(candRect, box)) {
+            blocked = true;
+            break;
+          }
+        }
+        if (blocked) continue;
+
+        for (const prev of placedPinRects) {
+          if (rectsOverlap(candRect, prev)) {
+            blocked = true;
+            break;
+          }
+        }
+        if (!blocked) {
+          chosen = { cx, cy, rect: candRect };
+          break;
+        }
+      }
+
+      if (!chosen) {
+        pin.classList.add('is-hidden');
+        continue;
+      }
+
+      placedPinRects.push({
+        left: chosen.rect.left - siblingGap,
+        top: chosen.rect.top - siblingGap,
+        right: chosen.rect.right + siblingGap,
+        bottom: chosen.rect.bottom + siblingGap,
+      });
       pin.classList.remove('is-hidden');
-      pin.style.transform = `translate3d(${pr.x.toFixed(1)}px, ${pr.y.toFixed(1)}px, 0) translate(-50%, -50%)`;
+      pin.style.transform = `translate3d(${chosen.cx.toFixed(1)}px, ${chosen.cy.toFixed(1)}px, 0) translate(-50%, -50%)`;
       const isFar = pr.z > camDist + 4.8 && activeHotspotId !== hs.id;
       pin.classList.toggle('is-occluded', isFar);
     }
@@ -1887,6 +2178,7 @@ export function initVilla3D({ containerEl, getLocale } = {}) {
   }
 
   applyLocale(locale);
+  requestAnimationFrame(() => updateHudExclusionRects());
   rafId = requestAnimationFrame(render);
 
   // ==========================================================================

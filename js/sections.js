@@ -1062,12 +1062,19 @@ function injectSupplementalStyles() {
       left: 12px;
       z-index: 2;
       padding: 4px 10px;
-      border-radius: 999px;
+      border-radius: 0;
       background: rgba(16, 36, 33, 0.8);
       color: #f6f3e8;
       font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.08em;
+    }
+    dialog.gallery-lightbox {
+      border-radius: 0;
+      overscroll-behavior: contain;
+    }
+    .lightbox-stage {
+      touch-action: pan-y;
     }
     .vwv-ig-likes {
       display: flex;
@@ -1084,6 +1091,15 @@ function injectSupplementalStyles() {
       align-items: center;
       gap: 10px;
     }
+    @media (max-width: 1024px) {
+      .vwv-ig-actions button,
+      .vwv-ig-actions a {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
     @media (max-width: 940px) {
       .vwv-previews-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1096,8 +1112,97 @@ function injectSupplementalStyles() {
       .vwv-previews-grid {
         grid-template-columns: 1fr;
       }
+      .gallery-card,
+      .gallery-card.featured,
+      .gallery-card.tall,
       .gallery-card.vwv-span-6 {
         grid-column: span 12;
+        width: 100%;
+        min-width: 0;
+        aspect-ratio: auto;
+        min-height: 248px;
+      }
+      .gallery-card img {
+        min-height: 248px;
+        max-height: 320px;
+      }
+      .gallery-card .photo-placeholder {
+        min-height: 248px;
+        padding: 14px;
+        gap: 8px;
+      }
+      .gallery-card .photo-placeholder-top {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .gallery-card .photo-slot-badge {
+        font-size: 0.62rem;
+        padding: 3px 8px;
+      }
+      .gallery-card .photo-placeholder-art.vwv-art {
+        max-height: 90px;
+        width: auto;
+        max-width: 72%;
+      }
+      .gallery-card .photo-placeholder-meta strong {
+        font-size: clamp(0.98rem, 4vw, 1.15rem);
+        line-height: 1.2;
+      }
+      .photo-placeholder-meta code {
+        overflow-wrap: anywhere;
+      }
+      .gallery-card-overlay {
+        padding: 14px 14px 12px;
+      }
+      .ig-tile-overlay {
+        padding: 10px;
+      }
+      .ig-caption {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        font-size: 0.75rem;
+        line-height: 1.32;
+      }
+      .ig-tile .photo-placeholder-art.vwv-art {
+        max-height: 72px;
+        width: auto;
+        max-width: 72%;
+      }
+    }
+    @media (max-width: 680px), (max-height: 540px) {
+      .lightbox-stage .photo-placeholder {
+        min-height: 210px;
+        padding: 18px 14px;
+        gap: 10px;
+      }
+      .lightbox-stage .photo-placeholder-art.vwv-art {
+        width: min(210px, 64%);
+        max-height: 110px;
+      }
+    }
+    @media (max-width: 520px) {
+      .vwv-ig-actions {
+        width: 100%;
+      }
+      .vwv-ig-actions button,
+      .vwv-ig-actions a {
+        flex: 1 1 auto;
+        white-space: normal;
+        text-align: center;
+        max-width: 100%;
+      }
+    }
+    @media (max-width: 420px) {
+      .gallery-card-overlay span {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .vwv-ig-likes span:last-child {
+        display: none;
       }
     }
   `;
@@ -1196,7 +1301,95 @@ export function initSections({ galleryEl, googleEl, instagramEl, getLocale } = {
       }
     });
 
+    let swipeState = null;
+    let lastTouchSwipeAt = 0;
+
+    dialog.addEventListener(
+      'touchstart',
+      (event) => {
+        if (event.touches.length !== 1) {
+          swipeState = null;
+          return;
+        }
+        const stage = event.target.closest('.lightbox-stage');
+        if (!stage || event.target.closest('[data-lightbox-action]')) {
+          swipeState = null;
+          return;
+        }
+        const touch = event.touches[0];
+        swipeState = {
+          mode: 'touch',
+          startX: touch.clientX,
+          startY: touch.clientY,
+        };
+      },
+      { passive: true }
+    );
+
+    dialog.addEventListener(
+      'touchmove',
+      (event) => {
+        if (swipeState && swipeState.mode === 'touch' && event.touches.length > 1) {
+          swipeState = null;
+        }
+      },
+      { passive: true }
+    );
+
+    dialog.addEventListener(
+      'touchend',
+      (event) => {
+        if (!swipeState || swipeState.mode !== 'touch' || !event.changedTouches.length) return;
+        const touch = event.changedTouches[0];
+        const dx = touch.clientX - swipeState.startX;
+        const dy = touch.clientY - swipeState.startY;
+        swipeState = null;
+        lastTouchSwipeAt = Date.now();
+        if (Math.abs(dx) >= 40 && Math.abs(dy) < 40) {
+          stepLightbox(dx < 0 ? 1 : -1);
+        }
+      },
+      { passive: true }
+    );
+
+    dialog.addEventListener('touchcancel', () => {
+      if (swipeState && swipeState.mode === 'touch') {
+        swipeState = null;
+      }
+    });
+
+    dialog.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse') return;
+      if (swipeState && swipeState.mode === 'touch') return;
+      const stage = event.target.closest('.lightbox-stage');
+      if (!stage || event.target.closest('[data-lightbox-action]')) return;
+      swipeState = {
+        mode: 'pointer',
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+      };
+    });
+
+    dialog.addEventListener('pointerup', (event) => {
+      if (Date.now() - lastTouchSwipeAt < 250) return;
+      if (!swipeState || swipeState.mode !== 'pointer' || swipeState.pointerId !== event.pointerId) return;
+      const dx = event.clientX - swipeState.startX;
+      const dy = event.clientY - swipeState.startY;
+      swipeState = null;
+      if (Math.abs(dx) >= 40 && Math.abs(dy) < 40) {
+        stepLightbox(dx < 0 ? 1 : -1);
+      }
+    });
+
+    dialog.addEventListener('pointercancel', (event) => {
+      if (swipeState && swipeState.mode === 'pointer' && swipeState.pointerId === event.pointerId) {
+        swipeState = null;
+      }
+    });
+
     dialog.addEventListener('close', () => {
+      swipeState = null;
       if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
         lastTriggerEl.focus({ preventScroll: true });
       }

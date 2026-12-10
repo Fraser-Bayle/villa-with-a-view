@@ -1298,14 +1298,32 @@ export function initLakeComoMap({
   // Camera state (current + target for smooth glide + drag inertia)
   const camera = { ...DEFAULT_CAMERA };
   const target = { ...DEFAULT_CAMERA };
+  const activePointers = new Map();
   let isDragging = false;
   let dragMode = "pan"; // 'pan' or 'orbit'
   let dragStartX = 0;
   let dragStartY = 0;
+  let pointerDownX = 0;
+  let pointerDownY = 0;
   let dragMoved = false;
+  let gestureHadMulti = false;
+  let pinchPrevDist = 1;
+  let pinchPrevAngle = 0;
+  let pinchPrevMidX = 0;
+  let pinchPrevMidY = 0;
   let velU = 0;
   let velV = 0;
   let hasInteracted = false;
+
+  // Cached HUD/card exclusion boxes & element dimensions (updated on resize/syncUI, never in render())
+  const hudCache = {
+    cartouche: null,
+    filters: null,
+    chromeBR: null,
+    card: null,
+  };
+  const arrowSizes = new Map();
+  const nodeSizes = new Map();
 
   // --------------------------------------------------------------------------
   // Build DOM inside stageEl
@@ -1577,6 +1595,64 @@ export function initLakeComoMap({
   // --------------------------------------------------------------------------
   // Sync Localized Copy, Floating Detail Card & External Host Elements
   // --------------------------------------------------------------------------
+  function localBox(el) {
+    if (!el || el.hidden) return null;
+    const w = el.offsetWidth;
+    const h = el.offsetHeight;
+    if (!w || !h) return null;
+    const left = el.offsetLeft;
+    const top = el.offsetTop;
+    return { left, top, right: left + w, bottom: top + h, width: w, height: h };
+  }
+
+  function syncRouteArrowLabels() {
+    if (width < 2 || height < 2) return;
+    const useShort = width < 760 || height < 520;
+    for (const item of routeEls.values()) {
+      const dict = useShort ? item.route.shortLabels : item.route.labels;
+      const nextText = dict[locale] || dict.en;
+      if (item.label.textContent !== nextText) {
+        item.label.textContent = nextText;
+      }
+    }
+  }
+
+  function measureHudCache(remeasureNodes = false) {
+    if (width < 2 || height < 2) return;
+    hudCache.cartouche = localBox(cartouche);
+    hudCache.filters = localBox(filtersBar);
+    hudCache.chromeBR = localBox(chromeBR);
+
+    if (hudCache.cartouche && hudCache.filters && hudCache.filters.top > hudCache.cartouche.bottom + 40) {
+      const safeMaxH = Math.max(120, Math.floor(hudCache.filters.top - hudCache.cartouche.bottom - 20));
+      card.style.setProperty("--m3d-card-max-h", `${safeMaxH}px`);
+    } else {
+      card.style.removeProperty("--m3d-card-max-h");
+    }
+
+    hudCache.card = localBox(card);
+
+    for (const [id, item] of routeEls) {
+      const w = item.el.offsetWidth || 96;
+      const h = item.el.offsetHeight || 24;
+      arrowSizes.set(id, { w, h });
+    }
+
+    if (remeasureNodes || !nodeSizes.size) {
+      const prevVis = nodesLayer.style.visibility;
+      nodesLayer.style.visibility = "hidden";
+      for (const [key, btn] of nodeButtons) {
+        const wasHidden = btn.hidden;
+        if (wasHidden) btn.hidden = false;
+        const w = btn.offsetWidth;
+        const h = btn.offsetHeight;
+        if (w && h) nodeSizes.set(key, { w, h });
+        if (wasHidden) btn.hidden = true;
+      }
+      nodesLayer.style.visibility = prevVis;
+    }
+  }
+
   function syncUI() {
     const copy = UI_COPY[locale];
 
@@ -1585,12 +1661,8 @@ export function initLakeComoMap({
       btn.textContent = copy.filters[id];
     }
 
-    // Perimeter route arrow labels (compact on narrow viewports)
-    const useShort = width > 1 && width < 560;
-    for (const item of routeEls.values()) {
-      const dict = useShort ? item.route.shortLabels : item.route.labels;
-      item.label.textContent = dict[locale] || dict.en;
-    }
+    // Perimeter route arrow labels (compact on narrow/landscape viewports)
+    syncRouteArrowLabels();
 
     // Button titles / aria-labels
     zoomInBtn.setAttribute("aria-label", copy.zoomIn);
@@ -1683,6 +1755,8 @@ export function initLakeComoMap({
     if (pickerEl) {
       pickerEl.value = selectedKey || "";
     }
+
+    measureHudCache(false);
   }
 
   // --------------------------------------------------------------------------
@@ -1914,24 +1988,38 @@ export function initLakeComoMap({
   // --------------------------------------------------------------------------
   // Perimeter Directional Route Arrows to Wider Destinations
   // --------------------------------------------------------------------------
+  function rectsOverlap(left, top, right, bottom, obs, padX = 0, padY = padX) {
+    return (
+      left < obs.right + padX &&
+      right > obs.left - padX &&
+      top < obs.bottom + padY &&
+      bottom > obs.top - padY
+    );
+  }
+
   function updateRouteArrows(project) {
     if (width < 2 || height < 2) return;
     const cx = width * 0.5;
     const cy = height * 0.52;
-    const isNarrow = width < 560;
-    const padX = isNarrow ? 54 : 114;
-    const padTop = isNarrow ? 64 : 62;
-    const padBottom = isNarrow ? 58 : 34;
 
-    const cardOpen = !card.hidden;
+    const hudObstacles = [];
+    if (hudCache.cartouche) hudObstacles.push(hudCache.cartouche);
+    if (hudCache.filters) hudObstacles.push(hudCache.filters);
+    if (hudCache.chromeBR) hudObstacles.push(hudCache.chromeBR);
+    if (hudCache.card) hudObstacles.push(hudCache.card);
+
+    const placedArrows = [];
 
     for (const item of routeEls.values()) {
-      const { el, chevron, label, route } = item;
-      const dict = isNarrow ? route.shortLabels : route.labels;
-      const nextText = dict[locale] || dict.en;
-      if (label.textContent !== nextText) {
-        label.textContent = nextText;
-      }
+      const { el, chevron, route } = item;
+      const size = arrowSizes.get(route.id) || { w: 96, h: 24 };
+      const halfW = size.w * 0.5;
+      const halfH = size.h * 0.5;
+
+      const minX = halfW + 8;
+      const maxX = Math.max(minX, width - halfW - 8);
+      const minY = halfH + 8;
+      const maxY = Math.max(minY, height - halfH - 8);
 
       const [u, v] = toUV(route.lon, route.lat);
       const [px, py] = project(u, v, 240);
@@ -1941,28 +2029,88 @@ export function initLakeComoMap({
       const ux = dx / dist;
       const uy = dy / dist;
 
-      // Intersect ray from center with inset viewport rectangle
-      const halfW = Math.max(40, width * 0.5 - padX);
-      const topLimit = Math.max(28, cy - padTop);
-      const bottomLimit = Math.max(28, height - padBottom - cy);
+      // Intersect ray from center with clamped safe perimeter rectangle
+      const tx = ux > 1e-6 ? (maxX - cx) / ux : ux < -1e-6 ? (minX - cx) / ux : Infinity;
+      const ty = uy > 1e-6 ? (maxY - cy) / uy : uy < -1e-6 ? (minY - cy) / uy : Infinity;
+      const tHit = Math.min(tx, ty);
 
-      const tx = ux !== 0 ? (ux > 0 ? halfW / ux : -halfW / ux) : Infinity;
-      const ty = uy !== 0 ? (uy > 0 ? bottomLimit / uy : -topLimit / uy) : Infinity;
-      const tHit = Math.min(Math.abs(tx), Math.abs(ty));
+      const hitX = clamp(cx + ux * tHit, minX, maxX);
+      const hitY = clamp(cy + uy * tHit, minY, maxY);
 
-      let rx = cx + ux * tHit;
-      let ry = cy + uy * tHit;
+      const isClear = (x, y) => {
+        if (x < minX - 0.5 || x > maxX + 0.5 || y < minY - 0.5 || y > maxY + 0.5) return false;
+        const left = x - halfW;
+        const right = x + halfW;
+        const top = y - halfH;
+        const bottom = y + halfH;
+        for (let i = 0; i < hudObstacles.length; i++) {
+          if (rectsOverlap(left, top, right, bottom, hudObstacles[i], 6)) return false;
+        }
+        for (let i = 0; i < placedArrows.length; i++) {
+          if (rectsOverlap(left, top, right, bottom, placedArrows[i], 6)) return false;
+        }
+        return true;
+      };
 
-      // Keep clear of top-left Cartouche, top-right Filters, and bottom-right Controls
-      if (ry < 82 && rx < (isNarrow ? 155 : 225)) rx = isNarrow ? 162 : 232;
-      if (!isNarrow && ry < 62 && rx > width - 220) ry = 66;
-      if (ry > height - 135 && rx > width - (isNarrow ? 92 : 135)) rx = width - (isNarrow ? 96 : 142);
+      let finalX = hitX;
+      let finalY = hitY;
+      let visible = isClear(hitX, hitY);
 
-      const overlapsCard = cardOpen && rx < (isNarrow ? width - 72 : 345) && ry > height - 190;
-      el.classList.toggle("is-hidden", overlapsCard);
-      const minX = isNarrow ? 48 : 74;
-      el.style.left = `${clamp(rx, minX, width - minX).toFixed(1)}px`;
-      el.style.top = `${clamp(ry, 24, height - (isNarrow ? 52 : 24)).toFixed(1)}px`;
+      if (!visible) {
+        const candidates = [];
+        const allObs = hudObstacles.concat(placedArrows);
+        const xAnchors = [minX, hitX, maxX];
+        const yAnchors = [minY, hitY, maxY];
+
+        for (let i = 0; i < allObs.length; i++) {
+          const obs = allObs[i];
+          xAnchors.push(obs.left - 6 - halfW, obs.right + 6 + halfW);
+          yAnchors.push(obs.top - 6 - halfH, obs.bottom + 6 + halfH);
+        }
+
+        for (const yEdge of [minY, maxY]) {
+          for (let i = 0; i < xAnchors.length; i++) {
+            const xCand = xAnchors[i];
+            if (xCand >= minX && xCand <= maxX) candidates.push([xCand, yEdge]);
+          }
+        }
+        for (const xEdge of [minX, maxX]) {
+          for (let i = 0; i < yAnchors.length; i++) {
+            const yCand = yAnchors[i];
+            if (yCand >= minY && yCand <= maxY) candidates.push([xEdge, yCand]);
+          }
+        }
+
+        let bestDist = Infinity;
+        const maxSlideDist = Math.max(width, height) * 0.45;
+        for (let i = 0; i < candidates.length; i++) {
+          const [cxCand, cyCand] = candidates[i];
+          const vx = cxCand - cx;
+          const vy = cyCand - cy;
+          const vLen = Math.hypot(vx, vy) || 1;
+          if ((vx * ux + vy * uy) / vLen < 0.25) continue;
+          const slideDist = Math.hypot(cxCand - hitX, cyCand - hitY);
+          if (slideDist > maxSlideDist || slideDist >= bestDist) continue;
+          if (isClear(cxCand, cyCand)) {
+            bestDist = slideDist;
+            finalX = cxCand;
+            finalY = cyCand;
+            visible = true;
+          }
+        }
+      }
+
+      el.classList.toggle("is-hidden", !visible);
+      if (visible) {
+        el.style.left = `${finalX.toFixed(1)}px`;
+        el.style.top = `${finalY.toFixed(1)}px`;
+        placedArrows.push({
+          left: finalX - halfW,
+          right: finalX + halfW,
+          top: finalY - halfH,
+          bottom: finalY + halfH,
+        });
+      }
 
       // Rotate chevron SVG to point along true projected geographic bearing
       const deg = (Math.atan2(uy, ux) * 180) / Math.PI + 90;
@@ -2316,9 +2464,12 @@ export function initLakeComoMap({
     }
 
     const placed = [];
-    const occupiedLabels = [];
-    const minDistX = width < 640 ? 64 : 74;
-    const minDistY = width < 640 ? 22 : 25;
+    const occupiedBoxes = [];
+    const hudObstacles = [];
+    if (hudCache.cartouche) hudObstacles.push(hudCache.cartouche);
+    if (hudCache.filters) hudObstacles.push(hudCache.filters);
+    if (hudCache.chromeBR) hudObstacles.push(hudCache.chromeBR);
+    if (hudCache.card) hudObstacles.push(hudCache.card);
 
     for (const [key, place] of filtered) {
       const [u, v] = toUV(place.lon, place.lat);
@@ -2326,27 +2477,30 @@ export function initLakeComoMap({
       const [x, y, depth] = project(u, v, z);
 
       // Clip to visible viewport margins
-      if (x < 24 || x > width - 24 || y < 56 || y > height - 24) continue;
+      if (x < 16 || x > width - 16 || y < 24 || y > height - 12) continue;
 
       const active = key === selectedKey;
       const isHome = key === "villa";
-
-      // Check ribbon collision (active & home always show)
       const labelY = y - (isHome ? 14 : 13);
-      const collides =
-        !active &&
-        !isHome &&
-        occupiedLabels.some(
-          ([ox, oy]) => Math.abs(x - ox) < minDistX && Math.abs(labelY - oy) < minDistY
-        );
 
-      // Still draw miniature if zoomed in or filtered, even if label is suppressed
-      const showLabel = !collides;
+      const size = nodeSizes.get(key) || { w: 84, h: 22 };
+      const alignLeft = x < 78;
+      const alignRight = !alignLeft && x > width - 78;
+      const left = alignLeft ? x - size.w * 0.18 : alignRight ? x - size.w * 0.82 : x - size.w * 0.5;
+      const right = left + size.w;
+      const top = labelY - size.h;
+      const bottom = labelY + 4;
+
+      const fitsViewport = left >= 6 && right <= width - 6 && top >= 6 && bottom <= height - 6;
+      const hitsHud = hudObstacles.some((obs) => rectsOverlap(left, top, right, bottom, obs, 6));
+      const hitsSibling = occupiedBoxes.some((occ) => rectsOverlap(left, top, right, bottom, occ, 6, 5));
+
+      const showLabel = fitsViewport && !hitsHud && !hitsSibling;
       if (showLabel) {
-        occupiedLabels.push([x, labelY]);
+        occupiedBoxes.push({ left, top, right, bottom });
       }
 
-      placed.push({ key, place, u, v, z, x, y, depth, active, isHome, showLabel, labelY });
+      placed.push({ key, place, u, v, z, x, y, depth, active, isHome, showLabel, labelY, alignLeft, alignRight });
     }
 
     // Painter's order back-to-front for 3D miniatures
@@ -2372,8 +2526,8 @@ export function initLakeComoMap({
         if (btn) {
           btn.style.left = `${item.x.toFixed(1)}px`;
           btn.style.top = `${item.labelY.toFixed(1)}px`;
-          btn.classList.toggle("align-left", item.x < 78);
-          btn.classList.toggle("align-right", item.x > width - 78);
+          btn.classList.toggle("align-left", item.alignLeft);
+          btn.classList.toggle("align-right", item.alignRight);
           btn.setAttribute("aria-pressed", String(item.active));
           btn.hidden = false;
         }
@@ -2499,29 +2653,117 @@ export function initLakeComoMap({
   }
 
   // --------------------------------------------------------------------------
-  // Pointer Drag (Pan / Orbit), Wheel Zoom & Canvas Hit-Testing
+  // Pointer Drag (Pan / Orbit), Multi-Touch Pinch/Rotate & Canvas Hit-Testing
   // --------------------------------------------------------------------------
+  function applyPanDelta(dx, dy, applyInertia) {
+    const scale = Math.min(width * 0.94, height * 1.38) * camera.zoom;
+    const cos = Math.cos(camera.angle);
+    const sin = Math.sin(camera.angle);
+    const sx = -dx / scale;
+    const sy = -dy / (scale * 0.62);
+    const du = sx * cos + sy * sin;
+    const dv = -sx * sin + sy * cos;
+    target.u = clamp(target.u + du, PAN_LIMITS.uMin, PAN_LIMITS.uMax);
+    target.v = clamp(target.v + dv, PAN_LIMITS.vMin, PAN_LIMITS.vMax);
+    camera.u = target.u;
+    camera.v = target.v;
+    if (applyInertia) {
+      velU = du * 0.45;
+      velV = dv * 0.45;
+    } else {
+      velU = 0;
+      velV = 0;
+    }
+  }
+
   const onPointerDown = (e) => {
-    if (e.button !== 0 && e.button !== 2) return;
-    isDragging = true;
-    dragMoved = false;
-    dragMode = e.button === 2 || e.shiftKey ? "orbit" : "pan";
-    dragStartX = e.clientX;
-    dragStartY = e.clientY;
+    if (e.pointerType === "mouse" && e.button !== 0 && e.button !== 2) return;
+    activePointers.set(e.pointerId, {
+      x: e.clientX,
+      y: e.clientY,
+      pointerType: e.pointerType || "mouse",
+    });
+    try {
+      canvas.setPointerCapture?.(e.pointerId);
+    } catch {
+      // Ignore capture errors on synthetic events
+    }
+
     velU = 0;
     velV = 0;
-    canvas.classList.add("is-dragging");
-    canvas.setPointerCapture?.(e.pointerId);
+
+    if (activePointers.size === 1) {
+      isDragging = true;
+      dragMoved = false;
+      gestureHadMulti = false;
+      dragMode = e.pointerType === "mouse" && (e.button === 2 || e.shiftKey) ? "orbit" : "pan";
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      pointerDownX = e.clientX;
+      pointerDownY = e.clientY;
+      canvas.classList.add("is-dragging");
+    } else if (activePointers.size >= 2) {
+      isDragging = true;
+      dragMoved = true;
+      gestureHadMulti = true;
+      markInteracted();
+      const [p1, p2] = activePointers.values();
+      pinchPrevDist = Math.max(1, Math.hypot(p2.x - p1.x, p2.y - p1.y));
+      pinchPrevAngle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+      pinchPrevMidX = (p1.x + p2.x) * 0.5;
+      pinchPrevMidY = (p1.y + p2.y) * 0.5;
+      canvas.classList.add("is-dragging");
+    }
   };
 
   const onPointerMove = (e) => {
+    if (!activePointers.has(e.pointerId)) return;
+    activePointers.set(e.pointerId, {
+      x: e.clientX,
+      y: e.clientY,
+      pointerType: e.pointerType || "mouse",
+    });
+
+    if (activePointers.size >= 2) {
+      const [p1, p2] = activePointers.values();
+      const dist = Math.max(1, Math.hypot(p2.x - p1.x, p2.y - p1.y));
+      const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+      const midX = (p1.x + p2.x) * 0.5;
+      const midY = (p1.y + p2.y) * 0.5;
+
+      // Simultaneous pinch-zoom
+      const scaleRatio = dist / (pinchPrevDist || dist);
+      target.zoom = clamp(target.zoom * scaleRatio, ZOOM_LIMITS.min, ZOOM_LIMITS.max);
+      camera.zoom = target.zoom;
+
+      // Simultaneous two-finger azimuth orbit/rotate
+      let dAngle = angle - pinchPrevAngle;
+      if (dAngle > Math.PI) dAngle -= Math.PI * 2;
+      if (dAngle < -Math.PI) dAngle += Math.PI * 2;
+      target.angle = clamp(target.angle + dAngle, -0.78, 0.58);
+      camera.angle = target.angle;
+
+      // Simultaneous midpoint pan
+      applyPanDelta(midX - pinchPrevMidX, midY - pinchPrevMidY, false);
+
+      pinchPrevDist = dist;
+      pinchPrevAngle = angle;
+      pinchPrevMidX = midX;
+      pinchPrevMidY = midY;
+      markInteracted();
+      requestRender();
+      return;
+    }
+
     if (!isDragging) return;
     const dx = e.clientX - dragStartX;
     const dy = e.clientY - dragStartY;
     dragStartX = e.clientX;
     dragStartY = e.clientY;
 
-    if (Math.abs(dx) + Math.abs(dy) > 2) {
+    const totalDist = Math.hypot(e.clientX - pointerDownX, e.clientY - pointerDownY);
+    const moveThreshold = e.pointerType === "touch" ? 6 : 3;
+    if (totalDist > moveThreshold) {
       dragMoved = true;
       markInteracted();
     }
@@ -2530,36 +2772,54 @@ export function initLakeComoMap({
       target.angle = clamp(target.angle + dx * 0.0045, -0.78, 0.58);
       camera.angle = target.angle;
     } else {
-      const scale = Math.min(width * 0.94, height * 1.38) * camera.zoom;
-      const cos = Math.cos(camera.angle);
-      const sin = Math.sin(camera.angle);
-      const sx = -dx / scale;
-      const sy = -dy / (scale * 0.62);
-      const du = sx * cos + sy * sin;
-      const dv = -sx * sin + sy * cos;
-      target.u = clamp(target.u + du, PAN_LIMITS.uMin, PAN_LIMITS.uMax);
-      target.v = clamp(target.v + dv, PAN_LIMITS.vMin, PAN_LIMITS.vMax);
-      camera.u = target.u;
-      camera.v = target.v;
-      velU = du * 0.45;
-      velV = dv * 0.45;
+      applyPanDelta(dx, dy, dragMoved);
     }
     requestRender();
   };
 
   const onPointerUp = (e) => {
-    if (!isDragging) return;
+    const wasActive = activePointers.has(e.pointerId);
+    const hadMulti = gestureHadMulti || activePointers.size >= 2;
+    activePointers.delete(e.pointerId);
+    try {
+      if (canvas.hasPointerCapture?.(e.pointerId)) {
+        canvas.releasePointerCapture?.(e.pointerId);
+      }
+    } catch {
+      // Ignore capture errors on synthetic events
+    }
+    if (!wasActive) return;
+
+    // Explicit 2 -> 1 pointer re-anchoring so camera never jumps when lifting one finger
+    if (activePointers.size === 1) {
+      const rem = activePointers.values().next().value;
+      dragStartX = rem.x;
+      dragStartY = rem.y;
+      pointerDownX = rem.x;
+      pointerDownY = rem.y;
+      dragMode = "pan";
+      dragMoved = true;
+      velU = 0;
+      velV = 0;
+      isDragging = true;
+      return;
+    }
+
     isDragging = false;
     canvas.classList.remove("is-dragging");
-    canvas.releasePointerCapture?.(e.pointerId);
 
-    // If it was a clean click (not a drag), hit-test nearby 3D landmark miniatures
-    if (!dragMoved) {
+    // If it was a clean tap/click (not a drag or multi-touch gesture), hit-test nearby 3D landmarks
+    if (
+      e.type === "pointerup" &&
+      !dragMoved &&
+      !hadMulti &&
+      (e.pointerType !== "mouse" || e.button === 0)
+    ) {
       const rect = canvas.getBoundingClientRect();
       const cx = e.clientX - rect.left;
       const cy = e.clientY - rect.top;
       let hit = null;
-      let bestDist = 20;
+      let bestDist = e.pointerType === "touch" ? 30 : 20;
       for (const item of lastPlaced) {
         const d = Math.hypot(item.x - cx, item.y - 4 - cy);
         if (d < bestDist) {
@@ -2571,6 +2831,8 @@ export function initLakeComoMap({
         selectPlace(hit);
       }
     }
+
+    gestureHadMulti = false;
   };
 
   const onWheel = (e) => {
@@ -2597,12 +2859,14 @@ export function initLakeComoMap({
     if (destroyed) return;
     const rect = root.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
-    width = rect.width;
-    height = rect.height;
+    width = root.clientWidth || rect.width;
+    height = root.clientHeight || rect.height;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    syncRouteArrowLabels();
+    measureHudCache(true);
     render(performance.now());
     requestRender();
   }
@@ -2713,7 +2977,7 @@ export function initLakeComoMap({
     locale = normalizeLocale(code);
     populatePicker();
     syncUI();
-    updateRouteArrows(makeProjector().project);
+    render(performance.now());
     requestRender();
   }
 
@@ -2730,6 +2994,7 @@ export function initLakeComoMap({
 
   function destroy() {
     destroyed = true;
+    activePointers.clear();
     if (rafId) cancelAnimationFrame(rafId);
     if (resizeObserver) resizeObserver.disconnect();
     else window.removeEventListener("resize", resize);

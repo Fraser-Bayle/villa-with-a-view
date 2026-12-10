@@ -31,7 +31,7 @@
   color: var(--map-ink);
   user-select: none;
   -webkit-user-select: none;
-  touch-action: none;
+  touch-action: pan-y;
 }
 
 .map3d-canvas {
@@ -39,6 +39,7 @@
   width: 100%;
   height: 100%;
   cursor: grab;
+  touch-action: none;
 }
 
 .map3d-canvas.is-dragging {
@@ -161,7 +162,7 @@
 .map3d-cartouche-dot {
   width: 4px;
   height: 4px;
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--map-terracotta);
   opacity: 0.8;
 }
@@ -187,6 +188,7 @@
   justify-content: flex-end;
   gap: 6px;
   max-width: calc(100% - 210px);
+  touch-action: pan-x pan-y;
 }
 
 .map3d-filter-btn {
@@ -366,7 +368,7 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border-radius: 50%;
+  border-radius: 0;
   border: 1px solid rgba(20, 46, 42, 0.28);
   background: rgba(250, 246, 234, 0.9);
   backdrop-filter: blur(8px);
@@ -455,6 +457,7 @@
   box-shadow: 3px 3px 0 rgba(20, 46, 42, 0.2);
   color: var(--map-ink);
   animation: map3dCardIn 190ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  touch-action: pan-y;
 }
 
 .map3d-card[hidden] {
@@ -477,6 +480,11 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
+}
+
+.map3d-card-head > div {
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .map3d-card-meta {
@@ -530,6 +538,7 @@
 .map3d-card-close {
   appearance: none;
   flex: 0 0 auto;
+  flex-shrink: 0;
   width: 24px;
   height: 24px;
   border-radius: 0;
@@ -556,6 +565,7 @@
   font-weight: 600;
   line-height: 1.15;
   color: var(--map-ink);
+  overflow-wrap: break-word;
 }
 
 .map3d-card-area {
@@ -563,6 +573,7 @@
   font-size: 0.74rem;
   font-weight: 500;
   color: var(--map-ink-soft);
+  overflow-wrap: break-word;
 }
 
 .map3d-card-desc {
@@ -570,6 +581,7 @@
   font-size: 0.81rem;
   line-height: 1.48;
   color: #263d38;
+  overflow-wrap: break-word;
 }
 
 .map3d-card-actions {
@@ -652,9 +664,43 @@
 }
 
 /* Responsive adjustments */
-@media (max-width: 720px) {
+@media (max-width: 1024px), (max-height: 520px) {
+  .map3d-filter-btn {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+  }
+
+  .map3d-ctrl-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .map3d-compass {
+    width: 44px;
+    height: 44px;
+  }
+
+  .map3d-card-close {
+    width: 44px;
+    height: 44px;
+  }
+
+  .map3d-card-link,
+  .map3d-card-btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+@media (max-width: 720px), (max-height: 520px) {
   .map3d-root {
-    min-height: 460px;
+    height: clamp(380px, 64svh, 480px);
+    min-height: 360px;
     border-radius: 0;
   }
 
@@ -662,6 +708,7 @@
     top: 10px;
     left: 10px;
     padding: 6px 10px 5px;
+    max-width: calc(100% - 20px);
   }
 
   .map3d-cartouche-title {
@@ -672,13 +719,13 @@
     top: auto;
     bottom: 10px;
     left: 10px;
-    right: 58px;
+    right: 64px;
     max-width: none;
     justify-content: flex-start;
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
-    padding-bottom: 2px;
+    padding-bottom: 0;
   }
 
   .map3d-filters::-webkit-scrollbar {
@@ -687,14 +734,17 @@
 
   .map3d-filter-btn {
     flex: 0 0 auto;
-    font-size: 0.69rem;
-    padding: 4px 9px;
+    font-size: 0.7rem;
+    padding: 6px 11px;
   }
 
   .map3d-card {
     left: 10px;
-    bottom: 52px;
-    width: calc(100% - 68px);
+    bottom: 64px;
+    width: calc(100% - 74px);
+    max-height: var(--m3d-card-max-h, calc(100% - 148px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 12px 13px;
   }
 
@@ -710,6 +760,60 @@
 
   .map3d-hint {
     display: none;
+  }
+}
+
+@media (max-width: 520px), (max-height: 520px) {
+  .map3d-chrome-br {
+    gap: 6px;
+  }
+
+  .map3d-controls {
+    display: grid;
+    grid-template-columns: repeat(2, 44px);
+  }
+
+  .map3d-controls .map3d-ctrl-btn {
+    border-bottom: 1px solid rgba(20, 46, 42, 0.14);
+    border-right: 1px solid rgba(20, 46, 42, 0.14);
+  }
+
+  .map3d-controls .map3d-ctrl-btn:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .map3d-controls .map3d-ctrl-btn:nth-child(n + 3) {
+    border-bottom: 0;
+  }
+
+  .map3d-filters {
+    right: 108px;
+  }
+
+  .map3d-card {
+    left: 10px;
+    bottom: 64px;
+    width: min(326px, calc(100% - 114px));
+    max-height: var(--m3d-card-max-h, calc(100% - 148px));
+    padding: 10px 12px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .map3d-card-head {
+    gap: 6px;
+  }
+
+  .map3d-card-title {
+    font-size: 1.02rem;
+    line-height: 1.15;
+  }
+}
+
+@media (max-height: 520px) {
+  .map3d-root {
+    height: clamp(290px, 76svh, 380px);
+    min-height: 280px;
   }
 }
 

@@ -578,10 +578,13 @@ function injectBookingStyles() {
 .vb-cal-status {
   font-size: 0.92rem;
   font-weight: 550;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 .vb-cal-status.is-error { color: var(--red, #a0432b); }
 .vb-cal-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
@@ -627,6 +630,8 @@ function injectBookingStyles() {
   font-size: 0.72rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 .vb-min-pill.is-summer {
   background: var(--lime, #e3f081);
@@ -640,9 +645,13 @@ function injectBookingStyles() {
 
 .vb-row-control {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px 12px;
+}
+.vb-row-control > div:first-child {
+  min-width: 0;
 }
 .vb-subhint {
   font-size: 0.75rem;
@@ -659,6 +668,8 @@ function injectBookingStyles() {
   border-radius: 0;
   border: 1px solid var(--rule-strong, rgba(20, 46, 42, 0.28));
   font-weight: 650;
+  display: inline-grid;
+  place-items: center;
 }
 .vb-stepper button:disabled { opacity: 0.35; cursor: not-allowed; }
 .vb-stepper span { min-width: 24px; text-align: center; font-weight: 650; }
@@ -689,6 +700,15 @@ function injectBookingStyles() {
 }
 
 /* Fallback Modal Internals */
+dialog.booking-modal,
+.vb-dialog {
+  border-radius: 0;
+  max-height: 92svh;
+  max-height: 92dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: auto;
+}
 .vb-dialog-head {
   display: flex;
   align-items: flex-start;
@@ -719,6 +739,8 @@ function injectBookingStyles() {
   font-size: 1.2rem;
   line-height: 1;
   flex: none;
+  display: inline-grid;
+  place-items: center;
 }
 .vb-dialog-summary {
   background: var(--paper, #f6f3e8);
@@ -732,8 +754,13 @@ function injectBookingStyles() {
 }
 .vb-dialog-summary-row {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 12px;
+  gap: 4px 12px;
+}
+.vb-dialog-summary-row > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .vb-dialog-actions {
   display: grid;
@@ -743,6 +770,7 @@ function injectBookingStyles() {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   padding: 13px 18px;
   border-radius: 0;
   font-weight: 650;
@@ -763,6 +791,36 @@ function injectBookingStyles() {
   background: var(--lime, #e3f081);
   color: var(--ink, #142e2a);
   border-color: var(--ink, #142e2a);
+}
+@media (max-width: 1024px) {
+  .vb-clear-btn,
+  .vb-refresh-btn {
+    height: auto;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 6px 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .vb-stepper button,
+  .vb-dialog-close {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .vb-dialog-btn {
+    min-height: 44px;
+  }
+}
+@media (max-width: 520px), (max-height: 520px) {
+  dialog.booking-modal,
+  .vb-dialog {
+    width: calc(100vw - 16px);
+    max-width: calc(100vw - 16px);
+    padding: 18px 16px;
+  }
 }
 `;
   document.head.appendChild(style);
