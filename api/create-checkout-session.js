@@ -16,7 +16,7 @@ import { parseICS } from './airbnb-ical.js';
 const PRICING = Object.freeze({
   currency: 'eur',
   cleaningFee: 220,
-  touristTaxPerGuestNight: 2,
+  touristTaxPerGuestNight: 0,
   depositPercent: 30,
   minNights: 3,
   maxNights: 90,
@@ -315,9 +315,11 @@ export default async function handler(req, res) {
     `${guests} ${guests === 1 ? 'guest' : 'guests'}`,
     `Accommodation €${pricing.accommodationTotal}`,
     `Cleaning €${pricing.cleaningFee}`,
-    `Tourist tax €${pricing.touristTax}`,
-    `Total stay €${pricing.totalEur}`,
   ];
+  if (pricing.touristTax > 0) {
+    descriptionParts.push(`Tourist tax €${pricing.touristTax}`);
+  }
+  descriptionParts.push(`Total stay €${pricing.totalEur}`);
   if (isDeposit) {
     descriptionParts.push(`Remaining balance €${pricing.remainingEur} due prior to arrival`);
   }

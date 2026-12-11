@@ -1,7 +1,6 @@
-import { initLakeComoMap } from './map3d.js?v=6';
-import { initVilla3D } from './villa3d.js?v=6';
-import { initBookingSystem } from './booking.js?v=6';
-import { initSections } from './sections.js?v=6';
+import { initLakeComoMap } from './map3d.js?v=7';
+import { initBookingSystem } from './booking.js?v=7';
+import { initSections } from './sections.js?v=7';
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => Array.from(document.querySelectorAll(selector));
@@ -47,7 +46,6 @@ const LOCALES = {
 
 let currentLocale = 'en';
 let mapController = null;
-let villa3dController = null;
 let bookingController = null;
 let sectionsController = null;
 let returnTarget = null;
@@ -138,7 +136,6 @@ function setLocale(code) {
   bookingController?.setLocale?.(safeCode);
   sectionsController?.setLocale?.(safeCode);
   mapController?.setLocale?.(safeCode);
-  villa3dController?.setLocale?.(safeCode);
 }
 
 function initialLocale() {
@@ -276,7 +273,6 @@ document.addEventListener('click', (event) => {
   event.preventDefault();
   revealGuide(hash);
   if (hash === '#terrain') ensureMap();
-  if (hash === '#villa-3d') ensureVilla3D();
   if (menu && !menu.hidden) showMenu(false);
 
   const barHeight = mast?.offsetHeight || 74;
@@ -340,19 +336,6 @@ sectionsController = initSections({
   instagramEl: $('#whats-on-root'),
   getLocale,
 });
-
-// Mount 3D architectural villa mockup eagerly so it always renders reliably
-const villa3dRoot = $('#villa3d-root');
-function ensureVilla3D() {
-  if (villa3dController || !villa3dRoot) return villa3dController;
-  try {
-    villa3dController = initVilla3D({ containerEl: villa3dRoot, getLocale });
-  } catch (err) {
-    console.error('Failed to initialize 3D villa mockup:', err);
-  }
-  return villa3dController;
-}
-ensureVilla3D();
 
 // Lazy-init 3D map when scrolled into view
 const terrainSection = $('#terrain');

@@ -661,6 +661,21 @@ export const MAP_CATALOG = {
     },
     directions: "https://www.google.com/maps/search/?api=1&query=Iperal%2C+Erba%2C+Italy",
   },
+  "the-plate": {
+    name: "The Plate · Pizzeria & Mini-Golf",
+    lat: 45.8147,
+    lon: 9.2508,
+    area: "Longone al Segrino",
+    kind: "food",
+    distanceFromVilla: { en: "2 min walk / 1 min drive", it: "2 min a piedi", fr: "2 min à pied", de: "2 Min. zu Fuß" },
+    summary: {
+      en: "Friendly local pizzeria and outdoor mini-golf course right in Longone al Segrino — ideal for relaxed family dinners and an evening round.",
+      it: "Pizzeria locale con mini-golf all’aperto proprio a Longone al Segrino, ideale per cene in famiglia e serate informali.",
+      fr: "Pizzeria conviviale avec mini-golf en plein air à Longone al Segrino — idéale pour les dîners en famille.",
+      de: "Gemütliche Pizzeria mit Minigolfplatz direkt in Longone al Segrino — ideal für Familienabende.",
+    },
+    directions: "https://www.google.com/maps/search/?api=1&query=The+Plate+Longone+al+Segrino%2C+Italy",
+  },
 };
 
 // ============================================================================

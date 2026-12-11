@@ -40,8 +40,6 @@ jobs:
           test -f booking-confirmed.html
           test -f styles/main.css
           test -f styles/map3d.css
-          test -f styles/villa3d.css
-          test -f js/villa3d.js
           test -f assets/images/favicon.svg
           test -f assets/images/hero-panorama.jpg
 

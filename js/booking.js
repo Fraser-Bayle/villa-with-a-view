@@ -1244,7 +1244,9 @@ export function initBookingSystem({ rootEl, getLocale } = {}) {
             <span>${escapeHtml(strings.cleaningLine)}</span>
             <span>${escapeHtml(formatEur(pricing.cleaningFee, state.locale))}</span>
           </div>
-          <div class="price-row">
+          ${
+            pricing.touristTax > 0
+              ? `<div class="price-row">
             <span>${escapeHtml(
               strings.touristTaxLine(
                 formatEur(SITE_CONFIG.pricing.touristTaxPerGuestNight, state.locale),
@@ -1253,7 +1255,9 @@ export function initBookingSystem({ rootEl, getLocale } = {}) {
               ),
             )}</span>
             <span>${escapeHtml(formatEur(pricing.touristTax, state.locale))}</span>
-          </div>
+          </div>`
+              : ''
+          }
           <div class="price-row total">
             <span>${escapeHtml(strings.totalLine)}</span>
             <span>${escapeHtml(formatEur(pricing.total, state.locale))}</span>

@@ -56,7 +56,7 @@ export function getSeasonTier(date) {
 
 export const SITE_CONFIG = Object.freeze({
   property: Object.freeze({
-    name: 'Villa with a View',
+    name: 'Villa With A View, Longone al Segrino',
     location: 'Via Giuseppe Parini 23, 22030 Longone al Segrino CO, Italy',
     cin: 'IT013134C2GLITHAA3',
     maxGuests: 16,
@@ -103,7 +103,7 @@ export const SITE_CONFIG = Object.freeze({
     currency: 'EUR',
     symbol: '€',
     cleaningFee: 220,
-    touristTaxPerGuestNight: 2,
+    touristTaxPerGuestNight: 0,
     depositPercent: 30,
     airbnbFeeSavingsPercent: 15,
     seasonalRates: SEASONAL_RATES,
