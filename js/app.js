@@ -1,6 +1,6 @@
-import { initLakeComoMap } from './map3d.js?v=7';
-import { initBookingSystem } from './booking.js?v=7';
-import { initSections } from './sections.js?v=7';
+import { initLakeComoMap } from './map3d.js?v=9';
+import { initBookingSystem } from './booking.js?v=9';
+import { initSections } from './sections.js?v=9';
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => Array.from(document.querySelectorAll(selector));

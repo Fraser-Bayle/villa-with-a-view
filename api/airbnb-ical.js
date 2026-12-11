@@ -100,6 +100,9 @@ export function parseICS(icsText) {
   return Array.from(blocked).sort();
 }
 
+const DEFAULT_AIRBNB_ICAL_URL =
+  'https://www.airbnb.co.uk/calendar/ical/31345194.ics?t=e733317c7a4e452ca0ea2c49def8b66c';
+
 export default async function handler(req, res) {
   if (req.method === 'OPTIONS') {
     res.setHeader('Allow', 'GET, OPTIONS');
@@ -111,15 +114,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const icalUrl = process.env.AIRBNB_ICAL_URL;
-  if (!icalUrl) {
-    res.setHeader('Cache-Control', 'no-store');
-    return res.status(503).json({
-      configured: false,
-      source: 'unconfigured',
-      message: 'AIRBNB_ICAL_URL is not configured yet',
-    });
-  }
+  const icalUrl = process.env.AIRBNB_ICAL_URL || DEFAULT_AIRBNB_ICAL_URL;
 
   try {
     const upstream = await fetch(icalUrl, {

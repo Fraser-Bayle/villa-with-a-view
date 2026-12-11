@@ -73,8 +73,8 @@ const I18N = {
       igTitle: '@villa_with_a_view',
       igSubtitle: 'Golden-hour swims, morning espresso over Lago del Segrino, and long dinners under the pergola.',
       followBtn: 'Follow @villa_with_a_view on Instagram ↗',
-      tagBtn: 'Tag #VillaWithAViewComo',
-      tagCopied: 'Copied #VillaWithAViewComo',
+      tagBtn: 'Tag #VillaWithAView',
+      tagCopied: 'Copied #VillaWithAView',
       eventsHeading: 'What’s On Around the Lakes',
       eventsFilterLabel: 'Filter events by season',
       seasons: {
@@ -120,8 +120,8 @@ const I18N = {
       igTitle: '@villa_with_a_view',
       igSubtitle: 'Bagni al tramonto, caffè del mattino sul Lago del Segrino e lunghe tavolate sotto il pergolato.',
       followBtn: 'Segui @villa_with_a_view su Instagram ↗',
-      tagBtn: 'Tagga #VillaWithAViewComo',
-      tagCopied: 'Copiato #VillaWithAViewComo',
+      tagBtn: 'Tagga #VillaWithAView',
+      tagCopied: 'Copiato #VillaWithAView',
       eventsHeading: 'Cosa succede intorno ai laghi',
       eventsFilterLabel: 'Filtra gli eventi per stagione',
       seasons: {
@@ -167,8 +167,8 @@ const I18N = {
       igTitle: '@villa_with_a_view',
       igSubtitle: 'Bains au coucher du soleil, espresso face au lac du Segrino et grandes tablées sous la pergola.',
       followBtn: 'Suivre @villa_with_a_view sur Instagram ↗',
-      tagBtn: 'Taguer #VillaWithAViewComo',
-      tagCopied: '#VillaWithAViewComo copié',
+      tagBtn: 'Taguer #VillaWithAView',
+      tagCopied: '#VillaWithAView copié',
       eventsHeading: 'À voir autour des lacs',
       eventsFilterLabel: 'Filtrer les événements par saison',
       seasons: {
@@ -214,8 +214,8 @@ const I18N = {
       igTitle: '@villa_with_a_view',
       igSubtitle: 'Abendschwimmen im goldenen Licht, Espresso über dem Lago del Segrino und lange Tafeln unter der Pergola.',
       followBtn: '@villa_with_a_view auf Instagram folgen ↗',
-      tagBtn: '#VillaWithAViewComo markieren',
-      tagCopied: '#VillaWithAViewComo kopiert',
+      tagBtn: '#VillaWithAView markieren',
+      tagCopied: '#VillaWithAView kopiert',
       eventsHeading: 'Veranstaltungen rund um die Seen',
       eventsFilterLabel: 'Veranstaltungen nach Jahreszeit filtern',
       seasons: {
@@ -556,7 +556,7 @@ const FALLBACK_REVIEWS = [
     id: 'rev-1',
     source: 'Google',
     rating: 5,
-    author: 'Marco & Elena Ferretti',
+    author: 'Marco',
     origin: { en: 'Milan, Italy', it: 'Milano, Italia', fr: 'Milan, Italie', de: 'Mailand, Italien' },
     date: { en: 'September 2025', it: 'Settembre 2025', fr: 'Septembre 2025', de: 'September 2025' },
     quote: {
@@ -570,7 +570,7 @@ const FALLBACK_REVIEWS = [
     id: 'rev-2',
     source: 'Airbnb',
     rating: 5,
-    author: 'Charlotte & James Mercer',
+    author: 'Charlotte',
     origin: { en: 'London, UK', it: 'Londra, Regno Unito', fr: 'Londres, Royaume-Uni', de: 'London, Großbritannien' },
     date: { en: 'August 2025', it: 'Agosto 2025', fr: 'Août 2025', de: 'August 2025' },
     quote: {
@@ -584,7 +584,7 @@ const FALLBACK_REVIEWS = [
     id: 'rev-3',
     source: 'Google',
     rating: 5,
-    author: 'Sophie Laurent',
+    author: 'Sophie',
     origin: { en: 'Lyon, France', it: 'Lione, Francia', fr: 'Lyon, France', de: 'Lyon, Frankreich' },
     date: { en: 'July 2025', it: 'Luglio 2025', fr: 'Juillet 2025', de: 'Juli 2025' },
     quote: {
@@ -598,7 +598,7 @@ const FALLBACK_REVIEWS = [
     id: 'rev-4',
     source: 'Google',
     rating: 5,
-    author: 'Thomas & Katrin Weber',
+    author: 'Thomas',
     origin: { en: 'Munich, Germany', it: 'Monaco, Germania', fr: 'Munich, Allemagne', de: 'München, Deutschland' },
     date: { en: 'October 2025', it: 'Ottobre 2025', fr: 'Octobre 2025', de: 'Oktober 2025' },
     quote: {
@@ -612,7 +612,7 @@ const FALLBACK_REVIEWS = [
     id: 'rev-5',
     source: 'Airbnb',
     rating: 5,
-    author: 'Giulia & Davide Rinaldi',
+    author: 'Giulia',
     origin: { en: 'Zurich, Switzerland', it: 'Zurigo, Svizzera', fr: 'Zurich, Suisse', de: 'Zürich, Schweiz' },
     date: { en: 'June 2025', it: 'Giugno 2025', fr: 'Juin 2025', de: 'Juni 2025' },
     quote: {
@@ -626,7 +626,7 @@ const FALLBACK_REVIEWS = [
     id: 'rev-6',
     source: 'Google',
     rating: 5,
-    author: 'Hendrik & Lotte Visser',
+    author: 'Hendrik',
     origin: { en: 'Amsterdam, Netherlands', it: 'Amsterdam, Paesi Bassi', fr: 'Amsterdam, Pays-Bas', de: 'Amsterdam, Niederlande' },
     date: { en: 'May 2025', it: 'Maggio 2025', fr: 'Mai 2025', de: 'Mai 2025' },
     quote: {
@@ -1221,8 +1221,8 @@ export function initSections({ galleryEl, googleEl, instagramEl, getLocale } = {
   let activeCategory = 'all';
   let activeSeason = 'all';
   let liveReviewsState = {
-    rating: 4.98,
-    reviewCount: 48,
+    rating: SITE_CONFIG?.google?.rating || 5.0,
+    reviewCount: SITE_CONFIG?.google?.reviewCount || 6,
     reviews: FALLBACK_REVIEWS,
   };
   let liveInstagramPosts = FALLBACK_INSTAGRAM_POSTS;
@@ -1623,7 +1623,7 @@ export function initSections({ galleryEl, googleEl, instagramEl, getLocale } = {
 
     if (!normalized.length) return null;
     return {
-      rating: Number(payload.rating ?? payload.result?.rating) || 4.98,
+      rating: Number(payload.rating ?? payload.result?.rating) || 5.0,
       reviewCount:
         Number(payload.reviewCount ?? payload.user_ratings_total ?? payload.result?.user_ratings_total) ||
         normalized.length,
@@ -1663,8 +1663,10 @@ export function initSections({ galleryEl, googleEl, instagramEl, getLocale } = {
     const text = t().google;
     const links = getGoogleLinks();
     const locationLine = SITE_CONFIG?.property?.location || 'Via Dante Alighieri · Longone al Segrino, CO';
-    const ratingDisplay = Number(liveReviewsState.rating || 4.98).toFixed(2);
-    const countDisplay = liveReviewsState.reviewCount || 48;
+    const ratingDisplay = Number(liveReviewsState.rating || 5.0).toFixed(1);
+    const countDisplay = liveReviewsState.reviewCount || 6;
+    const airbnbRating = Number(SITE_CONFIG?.property?.airbnbRating || 4.85).toFixed(2);
+    const airbnbCount = SITE_CONFIG?.property?.airbnbReviewCount || 84;
 
     const cardsHtml = liveReviewsState.reviews
       .map((rev) => {
@@ -1701,7 +1703,7 @@ export function initSections({ galleryEl, googleEl, instagramEl, getLocale } = {
               <span class="google-stars" aria-label="${escapeHtml(text.starsLabel)}">★★★★★</span>
             </div>
             <p class="lead" style="font-size:0.88rem;">
-              ${escapeHtml(countDisplay)} ${escapeHtml(text.reviewsLabel)} · ${escapeHtml(locationLine)}
+              ${escapeHtml(countDisplay)} ${escapeHtml(text.reviewsLabel)} · ★ ${escapeHtml(airbnbRating)} Airbnb (${escapeHtml(airbnbCount)}) · ${escapeHtml(locationLine)}
             </p>
           </div>
         </div>
@@ -1841,7 +1843,7 @@ export function initSections({ galleryEl, googleEl, instagramEl, getLocale } = {
               </div>
             </div>
             <div class="vwv-ig-actions">
-              <button type="button" class="filter-pill" data-copy-hashtag="#VillaWithAViewComo">${escapeHtml(text.tagBtn)}</button>
+              <button type="button" class="filter-pill" data-copy-hashtag="#VillaWithAView">${escapeHtml(text.tagBtn)}</button>
               <a class="button mini" href="${escapeHtml(igUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(text.followBtn)}</a>
             </div>
           </div>
@@ -1890,7 +1892,7 @@ export function initSections({ galleryEl, googleEl, instagramEl, getLocale } = {
 
       const copyBtn = event.target.closest('[data-copy-hashtag]');
       if (copyBtn) {
-        const tag = copyBtn.dataset.copyHashtag || '#VillaWithAViewComo';
+        const tag = copyBtn.dataset.copyHashtag || '#VillaWithAView';
         try {
           if (navigator.clipboard?.writeText) {
             await navigator.clipboard.writeText(tag);
